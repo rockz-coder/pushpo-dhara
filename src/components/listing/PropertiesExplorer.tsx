@@ -1,17 +1,20 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import React, { useEffect, useMemo, useState } from 'react'
 
 import { Media } from '@/components/Media'
 import type { ListingCard } from '@/lib/property/listingData'
 import {
   type BaseType,
+  projectStatusLabelsBn,
   type ProjectStatus,
   projectStatusOptions,
   SITE_BASE_TYPE,
 } from '@/lib/property/constants'
 import { formatTaka } from '@/lib/property/section'
+import type { Locale } from '@/i18n'
+import { useLocale } from '@/i18n/client'
 import { cn } from '@/utilities/ui'
 
 import { readRecent } from './recent'
@@ -36,10 +39,16 @@ const STATUS_STYLE: Record<ProjectStatus, string> = {
   construction: 'bg-ge-warn-bg text-ge-warn',
   upcoming: 'bg-white text-ge-ink',
 }
-const statusLabel = (s: ProjectStatus) =>
-  projectStatusOptions.find((o) => o.value === s)?.label ?? s
+const statusLabel = (s: ProjectStatus, locale: Locale = 'en') =>
+  locale === 'bn'
+    ? projectStatusLabelsBn[s]
+    : (projectStatusOptions.find((o) => o.value === s)?.label ?? s)
 
-const t = {
+const EN = {
+  types: TYPE_LABELS,
+  home: 'Home',
+  crumb: 'Land projects',
+  breadcrumb: 'Breadcrumb',
   filters: 'Filters',
   clearAll: 'Clear all',
   keyword: 'Keyword',
@@ -68,6 +77,43 @@ const t = {
   upTo: (p: string) => `Up to ${p}`,
   by: (y: number) => `By ${y}`,
 }
+
+/** Pushpodhara: Bangla labels of the listing page */
+const BN: typeof EN = {
+  types: { land: 'জমি', flat: 'ফ্ল্যাট', hotel: 'হোটেল শেয়ার' },
+  home: 'হোম',
+  crumb: 'ভূমি প্রকল্প',
+  breadcrumb: 'ব্রেডক্রাম্ব',
+  filters: 'ফিল্টার',
+  clearAll: 'সব মুছুন',
+  keyword: 'খুঁজুন',
+  keywordPlaceholder: 'প্রকল্প, এলাকা বা শব্দ',
+  category: 'ধরন',
+  all: 'সব',
+  maxPrice: 'সর্বোচ্চ দাম',
+  any: 'যেকোনো',
+  bedrooms: 'বেডরুম',
+  status: 'অবস্থা',
+  handoverBy: 'হস্তান্তর যে বছরের মধ্যে',
+  showResults: (n: number) => `${n}টি ফলাফল দেখুন`,
+  closeFilters: 'ফিল্টার বন্ধ করুন',
+  removeFilter: (label: string) => `ফিল্টার সরান: ${label}`,
+  view: 'দেখার ধরন',
+  grid: 'গ্রিড',
+  list: 'তালিকা',
+  from: 'শুরু',
+  priceOnRequest: 'দাম জানতে যোগাযোগ করুন',
+  details: 'বিস্তারিত',
+  handover: 'হস্তান্তর',
+  showing: (a: number, b: number) => `${b}টির মধ্যে ${a}টি দেখানো হচ্ছে`,
+  loadMore: 'আরও দেখুন',
+  clearFilters: 'ফিল্টার মুছুন',
+  bed: 'বেড',
+  upTo: (p: string) => `${p} পর্যন্ত`,
+  by: (y: number) => `${y} সালের মধ্যে`,
+}
+
+const useLabels = () => (useLocale() === 'bn' ? BN : EN)
 
 type Filters = {
   q: string
@@ -101,6 +147,8 @@ export const PropertiesExplorer: React.FC<Props> = ({
   recentHeading,
   showRecent,
 }) => {
+  const t = useLabels()
+  const locale = useLocale()
   const [f, setF] = useState<Filters>(EMPTY)
   const [view, setView] = useState<'grid' | 'list'>('grid')
   const [shown, setShown] = useState(PAGE_SIZE)
@@ -202,7 +250,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
   if (f.q) chips.push({ label: `“${f.q}”`, remove: () => update({ q: '' }) })
   if (f.type && types.length > 1)
     chips.push({
-      label: TYPE_LABELS[f.type],
+      label: t.types[f.type],
       remove: () => update({ type: null, beds: 0, status: [] }),
     })
   if (f.maxPrice !== null)
@@ -215,7 +263,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
   if (showStatus)
     f.status.forEach((s) =>
       chips.push({
-        label: statusLabel(s),
+        label: statusLabel(s, locale),
         remove: () => update({ status: f.status.filter((x) => x !== s) }),
       }),
     )
@@ -308,7 +356,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
                 onClick={() => update({ type: f.type === b ? null : b, beds: 0, status: [] })}
                 type="button"
               >
-                {TYPE_LABELS[b]}
+                {t.types[b]}
               </button>
             ))}
           </div>
@@ -381,7 +429,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
                 }
                 type="checkbox"
               />
-              <span className="flex-1">{o.label}</span>
+              <span className="flex-1">{statusLabel(o.value, locale)}</span>
               <span className="text-[13px] tabular-nums text-ge-muted">
                 {ofType.filter((c) => c.status === o.value).length}
               </span>
@@ -424,14 +472,14 @@ export const PropertiesExplorer: React.FC<Props> = ({
     <>
       {/* Page header: breadcrumb, heading, count, Grid / List */}
       <section className="ge-wrap pb-8 pt-10">
-        <nav aria-label="Breadcrumb" className="text-[13.5px] text-ge-muted">
+        <nav aria-label={t.breadcrumb} className="text-[13.5px] text-ge-muted">
           <Link className="text-ge-muted no-underline hover:underline" href="/">
-            Home
+            {t.home}
           </Link>{' '}
           <span aria-hidden="true">/</span>{' '}
           {/* Pushpodhara: land wording */}
           <span aria-current="page" className="font-semibold text-ge-ink">
-            Land projects
+            {t.crumb}
           </span>
         </nav>
         <div className="mt-[18px] flex flex-wrap items-end justify-between gap-6">
@@ -637,7 +685,7 @@ export const PropertiesExplorer: React.FC<Props> = ({
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">{c.title}</span>
                   <span className="block truncate text-[13px] text-ge-muted">
-                    {[c.cardLabel || c.location, priceText(c)].filter(Boolean).join(' · ')}
+                    {[c.cardLabel || c.location, priceText(c, t)].filter(Boolean).join(' · ')}
                   </span>
                 </span>
               </Link>
@@ -651,14 +699,15 @@ export const PropertiesExplorer: React.FC<Props> = ({
 
 /* ---------- cards ---------- */
 
-const priceText = (c: ListingCard) =>
+const priceText = (c: ListingCard, t: typeof EN) =>
   c.minPrice !== null ? `${t.from} ${formatTaka(c.minPrice)}` : c.startingPrice
 
 const StatusBadge: React.FC<{ status: ProjectStatus | null; className?: string }> = ({
   status,
   className,
-}) =>
-  status ? (
+}) => {
+  const locale = useLocale()
+  return status ? (
     <span
       className={cn(
         'absolute left-3.5 top-3.5 rounded-full px-2.5 py-[5px] text-xs font-bold',
@@ -666,11 +715,14 @@ const StatusBadge: React.FC<{ status: ProjectStatus | null; className?: string }
         className,
       )}
     >
-      {statusLabel(status)}
+      {statusLabel(status, locale)}
     </span>
   ) : null
+}
 
-const Price: React.FC<{ card: ListingCard; big?: boolean }> = ({ card, big }) => (
+const Price: React.FC<{ card: ListingCard; big?: boolean }> = ({ card, big }) => {
+  const t = useLabels()
+  return (
   <div className={big ? 'text-right' : undefined}>
     {card.minPrice !== null ? (
       <>
@@ -690,9 +742,11 @@ const Price: React.FC<{ card: ListingCard; big?: boolean }> = ({ card, big }) =>
       </span>
     )}
   </div>
-)
+  )
+}
 
 const GridCard: React.FC<{ card: ListingCard }> = ({ card }) => {
+  const t = useLabels()
   const href = `/projects/${card.slug}`
   return (
     <article className="ge-lift flex flex-col overflow-hidden rounded-[22px] border border-ge-line bg-white">
@@ -739,6 +793,7 @@ const GridCard: React.FC<{ card: ListingCard }> = ({ card }) => {
 }
 
 const ListCard: React.FC<{ card: ListingCard }> = ({ card }) => {
+  const t = useLabels()
   const href = `/projects/${card.slug}`
   return (
     <article className="ge-lift flex flex-col overflow-hidden rounded-[22px] border border-ge-line bg-white sm:flex-row">

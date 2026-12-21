@@ -1,4 +1,6 @@
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
+import { pick } from '@/i18n'
+import { getRequestLocale } from '@/i18n/server'
 import React from 'react'
 
 import type {
@@ -64,10 +66,10 @@ export const ProgressSection: React.FC<{
             const photo = asMedia(stage.photo)
             const when =
               stage.status === 'inProgress'
-                ? `${monthYear(stage.date)}${stage.date ? ' · ' : ''}${t.now.toUpperCase()}`
+                ? `${monthYear(stage.date, getRequestLocale())}${stage.date ? ' · ' : ''}${t.now.toUpperCase()}`
                 : stage.status === 'upcoming'
-                  ? `${t.target.toUpperCase()}${stage.date ? ` · ${monthYear(stage.date)}` : ''}`
-                  : monthYear(stage.date)
+                  ? `${t.target.toUpperCase()}${stage.date ? ` · ${monthYear(stage.date, getRequestLocale())}` : ''}`
+                  : monthYear(stage.date, getRequestLocale())
             return (
               <li
                 className={cn(
@@ -120,7 +122,7 @@ export const ProgressSection: React.FC<{
               >
                 <div className="flex-[1_1_240px]">
                   <p className="m-0 text-[13px] font-bold text-ge-gold-ink">
-                    {dayMonthYear(update.date)}
+                    {dayMonthYear(update.date, getRequestLocale())}
                   </p>
                   {update.text && <p className="m-0 mt-1 text-[15px]">{update.text}</p>}
                 </div>
@@ -268,7 +270,7 @@ export const PaperworkSection: React.FC<{ block: PaperworkBlock; t: PropertyStri
             rel="noopener noreferrer"
             target="_blank"
           >
-            {block.checklistLabel || 'Checklist'}
+            {block.checklistLabel || pick(getRequestLocale())('Checklist', 'চেকলিস্ট')}
           </a>
         )}
       </div>

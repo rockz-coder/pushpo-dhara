@@ -1,78 +1,15 @@
 import type { Metadata } from 'next'
 
-import { cn } from '@/utilities/ui'
-import { GeistMono } from 'geist/font/mono'
-import { GeistSans } from 'geist/font/sans'
-import { Hind_Siliguri, Manrope, Playfair_Display } from 'next/font/google'
 import React from 'react'
 
-import { AdminBar } from '@/components/AdminBar'
-import { Footer } from '@/Footer/Component'
-import { Header } from '@/Header/Component'
-import { Providers } from '@/providers'
-import { InitTheme } from '@/providers/Theme/InitTheme'
+import { SiteDocument } from '@/components/SiteDocument'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import { draftMode } from 'next/headers'
-
-import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
-// Pushpo fonts (Phase 2): Playfair Display headings, Manrope text — kept for Pushpodhara.
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-playfair',
-  display: 'swap',
-})
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: 'variable',
-  variable: '--font-manrope',
-  display: 'swap',
-})
-const hind = Hind_Siliguri({
-  subsets: ['bengali', 'latin'],
-  weight: ['400', '600'],
-  variable: '--font-hind',
-  display: 'swap',
-})
-
+// Pushpodhara: the document (fonts, header, footer) moved to components/SiteDocument,
+// shared with the Bangla root layout in app/(bangla)/layout.tsx.
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { isEnabled } = await draftMode()
-
-  return (
-    <html
-      className={cn(
-        GeistSans.variable,
-        GeistMono.variable,
-        playfair.variable,
-        manrope.variable,
-        hind.variable,
-      )}
-      lang="en"
-      suppressHydrationWarning
-    >
-      <head>
-        <InitTheme />
-        <link href="/favicon.ico" rel="icon" sizes="32x32" />
-        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
-      </head>
-      <body>
-        <Providers>
-          <AdminBar
-            adminBarProps={{
-              preview: isEnabled,
-            }}
-          />
-
-          <Header />
-          {children}
-          <Footer />
-        </Providers>
-      </body>
-    </html>
-  )
+  return <SiteDocument locale="en">{children}</SiteDocument>
 }
 
 export const metadata: Metadata = {

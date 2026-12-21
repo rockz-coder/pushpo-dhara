@@ -16,6 +16,7 @@ import { cn } from '@/utilities/ui'
 
 import { usePlotSelection } from './PlotSelection'
 import { getPropertyStrings } from './strings'
+import { useLocale } from '@/i18n/client'
 
 type Box = Extract<PlotCell, { kind: 'box' }>
 
@@ -36,12 +37,12 @@ const plotTotal = (box: Box, corner: boolean) =>
 const taka = (n: number) => `৳${Math.round(n).toLocaleString('en-IN')}`
 
 /** "3 katha · 2,160 sqft" for land, "1,200 sqft" otherwise. */
-const sizeText = (size: number | null, isLand: boolean) => {
+const sizeText = (size: number | null, isLand: boolean, bn = false) => {
   if (size === null) return '—'
-  const sqft = `${size.toLocaleString('en-IN')} sqft`
+  const sqft = `${size.toLocaleString('en-IN')} ${bn ? 'বর্গফুট' : 'sqft'}`
   if (!isLand) return sqft
   const katha = +(size / SQFT_PER_KATHA).toFixed(2)
-  return `${katha} katha · ${sqft}`
+  return `${katha} ${bn ? 'কাঠা' : 'katha'} · ${sqft}`
 }
 
 /**
@@ -52,7 +53,8 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
   tabs,
   baseType,
 }) => {
-  const t = getPropertyStrings(baseType)
+  const locale = useLocale()
+  const t = getPropertyStrings(baseType, locale)
   const isLand = baseType === 'land'
   const { setSelected } = usePlotSelection()
   const [tabIndex, setTabIndex] = useState(0)
@@ -126,7 +128,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
         <div className="flex flex-wrap justify-between gap-2.5">
           {tabs.length > 1 ? (
             <div
-              aria-label="Block"
+              aria-label={locale === 'bn' ? 'ব্লক' : 'Block'}
               className="flex flex-wrap gap-1 rounded-full bg-ge-paper-2 p-1"
               role="tablist"
             >
@@ -150,7 +152,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
             <span />
           )}
           {sizes.length > 1 && (
-            <div aria-label="Plot size" className="flex flex-wrap gap-1.5" role="group">
+            <div aria-label={t.plotSize} className="flex flex-wrap gap-1.5" role="group">
               {[[null, t.all] as [string | null, string], ...sizes].map(([id, label]) => {
                 const on = sizeFilter === id
                 return (
@@ -208,7 +210,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
                     const sold = cell.status === 'sold'
                     return (
                       <button
-                        aria-label={`Plot ${cell.label}, ${cell.title}, ${t.status[cell.status]}${
+                        aria-label={`${locale === 'bn' ? 'প্লট' : 'Plot'} ${cell.label}, ${cell.title}, ${t.status[cell.status]}${
                           cell.cornerPremium ? `, ${t.corner}` : ''
                         }`}
                         aria-pressed={isSel}
@@ -295,7 +297,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
                 <div>
                   <dt className="text-[12.5px] text-[#dcc4c0]">{t.size}</dt>
                   <dd className="m-0 mt-0.5 font-semibold tabular-nums">
-                    {sizeText(selected.size, isLand)}
+                    {sizeText(selected.size, isLand, locale === 'bn')}
                   </dd>
                 </div>
                 <div>
@@ -309,7 +311,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
                   <div>
                     <dt className="text-[12.5px] text-[#dcc4c0]">{t.roadWidth}</dt>
                     <dd className="m-0 mt-0.5 font-semibold">
-                      {selected.roadFt !== null ? `${selected.roadFt} ft` : '—'}
+                      {selected.roadFt !== null ? `${selected.roadFt} ${locale === 'bn' ? 'ফুট' : 'ft'}` : '—'}
                     </dd>
                   </div>
                 )}
@@ -367,7 +369,7 @@ export const PlotExplorer: React.FC<{ tabs: PlotTab[]; baseType: BaseType | null
               <span>
                 <span className="block font-semibold">{t.plotSize}</span>
                 <span className="text-[13px] tabular-nums text-ge-muted">
-                  {sizeText(selected.size, isLand)}
+                  {sizeText(selected.size, isLand, locale === 'bn')}
                   {selected.price !== null ? ` · ${formatTaka(selected.price)}` : ''}
                 </span>
               </span>

@@ -1,5 +1,7 @@
 import configPromise from '@payload-config'
-import Link from 'next/link'
+import { pick } from '@/i18n'
+import { getRequestLocale } from '@/i18n/server'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
@@ -56,17 +58,26 @@ const idOf = (value: unknown): string | null =>
       ? String(value)
       : null
 
+// Pushpodhara: page language (English / Bangla) and a `tr('English', 'বাংলা')` picker
+const lang = () => getRequestLocale()
+const trFor = () => pick(lang())
+const dateLocale = () => (lang() === 'bn' ? 'bn-BD' : 'en-GB')
+
 const monthYear = (iso?: string | null) =>
-  iso ? new Date(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : null
+  iso ? new Date(iso).toLocaleDateString(dateLocale(), { month: 'short', year: 'numeric' }) : null
 const dayMonth = (iso?: string | null) =>
   iso
-    ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    ? new Date(iso).toLocaleDateString(dateLocale(), {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      })
     : null
 
 /** The resolved section of a property page (template + property's own version). */
 const sectionOf = async (slug: string | null, type: string) => {
   if (!slug) return null
-  const data = await getProjectPageData(slug, false)
+  const data = await getProjectPageData(slug, false, lang())
   if (!data) return null
   return {
     project: data.project,
@@ -78,7 +89,7 @@ const sectionOf = async (slug: string | null, type: string) => {
 
 export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
   const img = asMedia(block.image)
-  const cards = await getListingCards()
+  const cards = await getListingCards(lang())
   const featuredSlug = slugOf(block.featured)
   // Pushpodhara: the card shows plot availability and the longest instalment plan
   const featured = featuredSlug ? await sectionOf(featuredSlug, 'paymentPlans') : null
@@ -92,12 +103,19 @@ export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
     []) as { months?: number | null }[]
   const months = Math.max(0, ...plans.map((p) => Number(p.months) || 0))
   const price = project?.startingPrice || (fCard?.minPrice ? formatTaka(fCard.minPrice) : null)
-  const perKatha = !!price && /\/\s*katha\s*$/i.test(price)
+  const perKatha = !!price && /\/\s*(katha|কাঠা)\s*$/i.test(price)
+  const tr = trFor()
   const facts: [string, string | null | undefined][] = [
-    ['Plots available', total ? `${available} of ${total}` : String(available)],
-    [perKatha ? 'Price per katha' : 'Price from', price?.replace(/\s*\/\s*katha\s*$/i, '')],
-    ['Plot sizes', project?.plotSizes],
-    ['Installment', months > 2 ? `Up to ${months} mo` : null],
+    [
+      tr('Plots available', 'খালি প্লট'),
+      total ? tr(`${available} of ${total}`, `${total}টির মধ্যে ${available}টি`) : String(available),
+    ],
+    [
+      perKatha ? tr('Price per katha', 'প্রতি কাঠার দাম') : tr('Price from', 'দাম শুরু'),
+      price?.replace(/\s*\/\s*(katha|কাঠা)\s*$/i, ''),
+    ],
+    [tr('Plot sizes', 'প্লটের মাপ'), project?.plotSizes],
+    [tr('Installment', 'কিস্তি'), months > 2 ? tr(`Up to ${months} mo`, `${months} মাস পর্যন্ত`) : null],
   ]
   const pct = (n: number) => (total ? `${(n / total) * 100}%` : '0%')
 
@@ -146,7 +164,7 @@ export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
           <div className="ge-rise w-full rounded-[26px] border-t-4 border-ge-gold bg-white p-[30px] text-ge-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)] sm:w-[400px] sm:shrink-0">
             <p className="m-0 flex items-center gap-[9px] text-xs font-extrabold uppercase tracking-[.16em] text-ge-gold-ink">
               <span className="h-[9px] w-[9px] rounded-full bg-ge-ok shadow-[0_0_0_5px_rgba(31,107,74,.18)]" />
-              {block.featuredLabel || 'Now selling'}
+              {block.featuredLabel || tr('Now selling', 'এখন বিক্রি হচ্ছে')}
             </p>
             <h2 className="ge-disp m-0 mt-2.5 text-[34px] leading-tight">{project.title}</h2>
             <p className="m-0 mb-[18px] mt-1 text-[14.5px] text-ge-muted">
@@ -160,9 +178,9 @@ export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
                   <span className="block h-full flex-1 bg-[#d9cbbb]" />
                 </span>
                 <span className="mb-[18px] mt-2 flex justify-between text-[12.5px] font-bold text-ge-muted">
-                  <span>{available} available</span>
-                  <span>{reserved} reserved</span>
-                  <span>{sold} sold</span>
+                  <span>{tr(`${available} available`, `${available}টি খালি`)}</span>
+                  <span>{tr(`${reserved} reserved`, `${reserved}টি বুকড`)}</span>
+                  <span>{tr(`${sold} sold`, `${sold}টি বিক্রি`)}</span>
                 </span>
               </>
             )}
@@ -180,7 +198,7 @@ export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
               className="ge-btn mt-6 inline-flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-ge-navy-2 font-bold text-white no-underline"
               href={`/projects/${featuredSlug}#plots`}
             >
-              Pick your plot <Arrow />
+              {tr('Pick your plot', 'আপনার প্লট বেছে নিন')} <Arrow />
             </Link>
           </div>
         )}
@@ -202,7 +220,7 @@ export const HomeHeroBlock: React.FC<GeHomeHeroBlock> = async (block) => {
 /* ------------------------------ Properties slider ------------------------------ */
 
 export const ProjectsBlock: React.FC<GeProjectsBlock> = async (block) => {
-  const all = await getListingCards()
+  const all = await getListingCards(lang())
   const picked = (block.properties || []).map(idOf).filter(Boolean) as string[]
   const cards = picked.length
     ? (picked.map((id) => all.find((c) => String(c.id) === id)).filter(Boolean) as typeof all)
@@ -383,9 +401,14 @@ export const MasterPlanTeaserBlock: React.FC<GeMasterPlanBlock> = async (block) 
     x: Number(h.x) || 50,
     y: Number(h.y) || 50,
   }))
+  const tr = trFor()
   const stats: { label: string; value: string; green?: boolean }[] = [
-    { label: 'Total plots', value: String(project.totalCount ?? 0) },
-    { label: 'Available', value: String(project.availableCount ?? 0), green: true },
+    { label: tr('Total plots', 'মোট প্লট'), value: String(project.totalCount ?? 0) },
+    {
+      label: tr('Available', 'খালি'),
+      value: String(project.availableCount ?? 0),
+      green: true,
+    },
     ...(block.extraLabel && block.extraValue
       ? [{ label: block.extraLabel, value: block.extraValue }]
       : []),
@@ -429,7 +452,13 @@ export const MasterPlanTeaserBlock: React.FC<GeMasterPlanBlock> = async (block) 
             items={
               block.buttons?.length
                 ? block.buttons
-                : [{ label: 'Explore plots', url: `/projects/${slug}#plots`, style: 'solid' }]
+                : [
+                    {
+                      label: tr('Explore plots', 'প্লট দেখুন'),
+                      url: `/projects/${slug}#plots`,
+                      style: 'solid',
+                    },
+                  ]
             }
           />
         </div>
@@ -446,7 +475,7 @@ export const VideoBannerBlock: React.FC<GeVideoBlock> = (block) => {
     <section className="relative flex min-h-[560px] items-end overflow-hidden bg-ge-ink text-white md:min-h-[680px]">
       {img && <Media fill imgClassName="object-cover" resource={img} size="100vw" />}
       <div className="absolute inset-0 bg-[rgba(43,16,21,.55)]" />
-      {block.videoUrl && <VideoPlay title={block.heading || 'Video'} url={block.videoUrl} />}
+      {block.videoUrl && <VideoPlay title={block.heading || trFor()('Video', 'ভিডিও')} url={block.videoUrl} />}
       <div className="ge-wrap relative flex w-full flex-wrap items-end justify-between gap-7 pb-12 md:pb-16">
         <div className="max-w-[640px]">
           <Eyebrow className="text-ge-gold-soft" text={block.eyebrow} />
@@ -596,7 +625,11 @@ const TrackerStrip: React.FC<{ block: GeTrackerBlock; project: TrackerProject | 
     (s, i, all): s is NonNullable<typeof s> => !!s && all.indexOf(s) === i,
   )
   const word = (s: { status: string }) =>
-    s.status === 'done' ? 'Done' : s.status === 'inProgress' ? 'Now' : 'Target'
+    s.status === 'done'
+      ? trFor()('Done', 'সম্পন্ন')
+      : s.status === 'inProgress'
+        ? trFor()('Now', 'এখন')
+        : trFor()('Target', 'লক্ষ্য')
   const pct = Math.max(0, Math.min(100, p?.percent ?? 0))
   return (
     <section
@@ -639,7 +672,7 @@ const TrackerStrip: React.FC<{ block: GeTrackerBlock; project: TrackerProject | 
         {p && (
           <div className="mt-7 grid items-center gap-8 rounded-[28px] border border-ge-line bg-white p-6 md:px-[34px] md:py-[30px] lg:grid-cols-[170px_1fr_300px] lg:gap-10">
             <div
-              aria-label={`${p.name}: ${pct} percent ${block.percentWord || 'ready'}`}
+              aria-label={`${p.name}: ${pct}% ${block.percentWord || trFor()('ready', 'প্রস্তুত')}`}
               className="grid size-[150px] place-items-center rounded-full"
               role="img"
               style={{
@@ -652,7 +685,7 @@ const TrackerStrip: React.FC<{ block: GeTrackerBlock; project: TrackerProject | 
                     {pct}%
                   </b>
                   <small className="block text-xs font-bold text-ge-muted">
-                    {p.name.replace(/^(Pushpodhara|Pushpo|GCL)\s+/i, '')} {block.percentWord || 'ready'}
+                    {p.name.replace(/^(Pushpodhara|Pushpo|GCL)\s+/i, '')} {block.percentWord || trFor()('ready', 'প্রস্তুত')}
                   </small>
                 </span>
               </span>
@@ -686,7 +719,7 @@ const TrackerStrip: React.FC<{ block: GeTrackerBlock; project: TrackerProject | 
                 className="mt-4 inline-block text-sm font-bold text-ge-gold-ink"
                 href={`/projects/${p.slug}`}
               >
-                See {p.name} →
+                {trFor()(`See ${p.name} →`, `${p.name} দেখুন →`)}
               </Link>
             </div>
             {block.quote && (
@@ -774,7 +807,7 @@ export const FlatSizesBlock: React.FC<GeFlatSizesBlock> = (block) => {
                 <span className="ge-disp block text-[38px] leading-none">
                   {s.size}
                   <small className="ml-1.5 font-sans text-[15px] font-bold text-[#d8bdb8]">
-                    {s.unit || 'katha'}
+                    {s.unit || trFor()('katha', 'কাঠা')}
                   </small>
                 </span>
                 {s.tag && (
@@ -977,7 +1010,7 @@ export const MarqueeBlock: React.FC<GeMarqueeBlock> = ({ items }) => {
     ))
   return (
     <section
-      aria-label="Awards and partners"
+      aria-label={trFor()('Awards and partners', 'পুরস্কার ও অংশীদার')}
       className="overflow-hidden border-y border-ge-line bg-white py-[30px]"
     >
       <div className="ge-marquee whitespace-nowrap text-[17px] font-semibold text-ge-muted">
@@ -990,7 +1023,7 @@ export const MarqueeBlock: React.FC<GeMarqueeBlock> = ({ items }) => {
 
 /* ------------------------------ Enquiry form (site visit) ------------------------------ */
 
-const getPropertyTitles = cache(async () => (await getListingCards()).map((c) => c.title))
+const getPropertyTitles = cache(async () => (await getListingCards(lang())).map((c) => c.title))
 
 const FIELD_TYPES = ['text', 'email', 'textarea', 'select', 'number', 'checkbox']
 
@@ -1099,6 +1132,7 @@ export const NewsBlock: React.FC<GeNewsBlock> = async (block) => {
     draft: false,
     overrideAccess: false,
     depth: 1,
+    locale: lang(),
     limit: block.count || 3,
     sort: '-publishedAt',
     select: {

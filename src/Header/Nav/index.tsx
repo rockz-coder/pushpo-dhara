@@ -4,7 +4,8 @@ import React from 'react'
 
 import type { Header as HeaderType } from '@/payload-types'
 
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
+import { useT } from '@/i18n/client'
 import { linkHref } from '@/utilities/linkHref'
 import { cn } from '@/utilities/ui'
 import { ChevronIcon } from '../icons'
@@ -22,10 +23,11 @@ const isActive = (pathname: string, href: string) =>
 /** Goldeneye: desktop menu. Items come from Header → Navigation in the admin. */
 export const HeaderNav: React.FC<Props> = ({ data, pathname, projectsOpen, onToggleProjects }) => {
   const navItems = data?.navItems || []
+  const t = useT()
 
   return (
     <nav
-      aria-label="Primary"
+      aria-label={t('Primary', 'প্রধান মেনু')}
       className="hidden items-center gap-[34px] text-[15px] font-medium min-[1101px]:flex"
     >
       {navItems.map(({ link, opensProjectsMenu, id }, i) => {

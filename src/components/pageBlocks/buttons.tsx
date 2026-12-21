@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import React from 'react'
 
 import { cn } from '@/utilities/ui'

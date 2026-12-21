@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import React from 'react'
 
 import type { Header } from '@/payload-types'

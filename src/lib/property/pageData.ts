@@ -49,7 +49,7 @@ export type ProjectPageData = {
   availableByCategory: Record<string, number>
 }
 
-const findProject = cache(async (slug: string, draft: boolean) => {
+const findProject = cache(async (slug: string, draft: boolean, locale: Locale) => {
   const payload = await getPayload({ config: configPromise })
   const result = await payload.find({
     collection: 'projects',
@@ -57,7 +57,7 @@ const findProject = cache(async (slug: string, draft: boolean) => {
     limit: 1,
     // depth 2: the template (propertyType) AND the images inside its sections
     depth: 2,
-    locale: 'en',
+    locale, // Pushpodhara: Bangla page → Bangla texts (fallback English)
     overrideAccess: draft,
     pagination: false,
     where: { slug: { equals: slug } },
@@ -67,7 +67,7 @@ const findProject = cache(async (slug: string, draft: boolean) => {
 
 export const getProjectPageData = cache(
   async (slug: string, draft: boolean, locale: Locale = 'en'): Promise<ProjectPageData | null> => {
-    const project = await findProject(slug, draft)
+    const project = await findProject(slug, draft, locale)
     if (!project) return null
 
     const payload = await getPayload({ config: configPromise })
@@ -171,14 +171,19 @@ export const getPublishedProjectSlugs = async (): Promise<string[]> => {
 
 /** Other published properties for "You may also like" (same base type first). */
 export const getRelatedProjects = cache(
-  async (currentId: number | string, baseType: BaseType | null, limit: number) => {
+  async (
+    currentId: number | string,
+    baseType: BaseType | null,
+    limit: number,
+    locale: Locale = 'en',
+  ) => {
     const payload = await getPayload({ config: configPromise })
     const result = await payload.find({
       collection: 'projects',
       draft: false,
       depth: 1,
       limit: 24,
-      locale: 'en',
+      locale,
       overrideAccess: false,
       pagination: false,
       sort: '-updatedAt',

@@ -1,4 +1,5 @@
 import type { Media as MediaType } from '@/payload-types'
+import { type Locale, intlLocale } from '@/i18n'
 
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 
@@ -23,18 +24,18 @@ export const mediaURL = (
 }
 
 /** "2026-10-01" → "OCT 2026" (Dhaka time, so server and browser agree). */
-export const monthYear = (iso?: string | null) =>
+export const monthYear = (iso?: string | null, locale: Locale = 'en') =>
   iso
     ? new Date(iso)
-        .toLocaleString('en-GB', { month: 'short', year: 'numeric', timeZone: 'Asia/Dhaka' })
+        .toLocaleString(intlLocale(locale), { month: 'short', year: 'numeric', timeZone: 'Asia/Dhaka' })
         .toUpperCase()
     : ''
 
 /** "2026-10-22" → "22 OCT 2026". */
-export const dayMonthYear = (iso?: string | null) =>
+export const dayMonthYear = (iso?: string | null, locale: Locale = 'en') =>
   iso
     ? new Date(iso)
-        .toLocaleString('en-GB', {
+        .toLocaleString(intlLocale(locale), {
           day: 'numeric',
           month: 'short',
           year: 'numeric',

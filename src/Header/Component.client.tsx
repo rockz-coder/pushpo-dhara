@@ -1,12 +1,14 @@
 'use client'
 import { useHeaderTheme } from '@/providers/HeaderTheme'
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import { usePathname } from 'next/navigation'
 import React, { useCallback, useEffect, useState } from 'react'
 
 import type { Header } from '@/payload-types'
 
 import { PushpodharaLogo } from '@/components/PushpodharaLogo'
+import { pathFor, stripLocale } from '@/i18n'
+import { useLocale, useT } from '@/i18n/client'
 import { linkHref, telHref } from '@/utilities/linkHref'
 import { cn } from '@/utilities/ui'
 import { HeaderNav } from './Nav'
@@ -29,6 +31,10 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
   const [theme, setTheme] = useState<string | null>(null)
   const { headerTheme, setHeaderTheme } = useHeaderTheme()
   const pathname = usePathname()
+  // Pushpodhara: language of this page + the same page in the other language
+  const locale = useLocale()
+  const t = useT()
+  const enPath = stripLocale(pathname || '/')
   // The menus remember the page they were opened on, so they close by themselves
   // when the visitor goes to another page.
   const [projectsOpenOn, setProjectsOpenOn] = useState<string | null>(null)
@@ -120,29 +126,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
                   WhatsApp
                 </a>
               )}
-              {/* Language switch: the Bangla front end is built later, so বাংলা is disabled for now. */}
-              <div
-                aria-label="Language"
-                className="inline-flex rounded-full border border-[rgba(240,226,223,.3)] p-0.5"
-                role="group"
-              >
-                <button
-                  aria-pressed="true"
-                  className="rounded-full bg-[#f0e2df] px-2.5 py-0.5 text-xs font-bold text-ge-ink"
-                  type="button"
-                >
-                  EN
-                </button>
-                <button
-                  aria-pressed="false"
-                  className="cursor-not-allowed rounded-full bg-transparent px-2.5 py-0.5 font-bangla text-xs opacity-60"
-                  disabled
-                  title="Bangla version coming soon"
-                  type="button"
-                >
-                  বাংলা
-                </button>
-              </div>
+              <LanguageSwitch locale={locale} pathname={pathname} />
             </div>
           </div>
         </div>
@@ -158,14 +142,18 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
         )}
       >
         <div className="ge-wrap flex h-20 items-center justify-between gap-6">
-          <Link aria-label="Pushpodhara Properties — home" className="no-underline" href="/">
+          <Link
+            aria-label={t('Pushpodhara Properties — home', 'পুষ্পধারা প্রপার্টিজ — হোম')}
+            className="no-underline"
+            href="/"
+          >
             <PushpodharaLogo height={62} variant={overlay ? 'light' : 'color'} />
           </Link>
 
           <HeaderNav
             data={data}
             onToggleProjects={() => setProjectsOpenOn(projectsOpen ? null : pathname)}
-            pathname={pathname}
+            pathname={enPath}
             projectsOpen={projectsOpen}
           />
 
@@ -183,7 +171,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
               </Link>
             )}
             <button
-              aria-label="Open menu"
+              aria-label={t('Open menu', 'মেনু খুলুন')}
               className={cn(
                 'flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border bg-transparent min-[1101px]:hidden',
                 overlay ? 'border-white/20' : 'border-ge-line',
@@ -204,11 +192,66 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
           cta={cta}
           navItems={data?.navItems}
           onClose={closeMenu}
+          languageSwitch={<LanguageSwitch locale={locale} pathname={pathname} />}
           phoneHref={telHref(contact?.phone)}
           projectsHref={linkHref(data?.navItems?.find((item) => item.opensProjectsMenu)?.link)}
           whatsappHref={whatsappHref}
         />
       )}
     </header>
+  )
+}
+
+/**
+ * Pushpodhara: EN | বাংলা switch. Goes to the same page in the other language
+ * (/projects/x ↔ /bn/projects/x). Query and #anchor are kept.
+ */
+export const LanguageSwitch: React.FC<{ locale: string; pathname: string | null }> = ({
+  locale,
+  pathname,
+}) => {
+  const [suffix, setSuffix] = useState('')
+  useEffect(() => {
+    // the address after the path (?status=… #plots) — only known in the browser
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSuffix(window.location.search + window.location.hash)
+  }, [pathname])
+  const base = pathname || '/'
+  const item = (target: 'en' | 'bn', label: string, extra: string) => {
+    const active = locale === target
+    const className = cn(
+      'rounded-full px-2.5 py-0.5 text-xs no-underline',
+      active ? 'bg-[#f0e2df] font-bold text-ge-ink' : 'bg-transparent hover:text-white',
+      extra,
+    )
+    if (active)
+      return (
+        <span aria-current="true" className={className}>
+          {label}
+        </span>
+      )
+    return (
+      <a
+        className={className}
+        href={pathFor(base, target) + suffix}
+        hrefLang={target}
+        lang={target}
+        onClick={() => {
+          document.cookie = `lang=${target}; path=/; max-age=31536000; samesite=lax`
+        }}
+      >
+        {label}
+      </a>
+    )
+  }
+  return (
+    <div
+      aria-label={locale === 'bn' ? 'ভাষা' : 'Language'}
+      className="inline-flex rounded-full border border-[rgba(240,226,223,.3)] p-0.5"
+      role="group"
+    >
+      {item('en', 'EN', '')}
+      {item('bn', 'বাংলা', 'font-bangla')}
+    </div>
   )
 }

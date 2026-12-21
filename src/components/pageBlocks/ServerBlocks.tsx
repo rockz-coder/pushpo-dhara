@@ -1,4 +1,6 @@
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
+import { pick } from '@/i18n'
+import { getRequestLocale } from '@/i18n/server'
 import React from 'react'
 
 import { Media } from '@/components/Media'
@@ -23,6 +25,9 @@ import { cn } from '@/utilities/ui'
 import { ButtonLink, ButtonRow } from './buttons'
 import { BG, Eyebrow, HeadingText, Paragraphs, asMedia, h2Big, isExternal } from './text'
 
+// Pushpodhara: `trFor()('English', 'বাংলা')` — picks the page language
+const trFor = () => pick(getRequestLocale())
+
 /* Goldeneye: full-width page blocks (server components). Design: About + Contact. */
 
 const ext = (url?: string | null) =>
@@ -40,9 +45,9 @@ export const HeroBlock: React.FC<GeHeroBlock> = ({
   const main = asMedia(image)
   const side = asMedia(sideImage)
   const crumb = breadcrumb ? (
-    <nav aria-label="Breadcrumb" className="text-[13.5px] text-ge-muted">
+    <nav aria-label={trFor()('Breadcrumb', 'ব্রেডক্রাম্ব')} className="text-[13.5px] text-ge-muted">
       <Link className="text-ge-muted no-underline hover:underline" href="/">
-        Home
+        {trFor()('Home', 'হোম')}
       </Link>{' '}
       /{' '}
       <span aria-current="page" className="font-semibold text-ge-ink">
@@ -199,7 +204,7 @@ export const ContactCardsBlock: React.FC<GeContactCardsBlock> = ({ cards, mobile
         <>
           <div aria-hidden="true" className="h-20 md:hidden" />
           <nav
-            aria-label="Quick actions"
+            aria-label={trFor()('Quick actions', 'দ্রুত যোগাযোগ')}
             className="fixed inset-x-3 bottom-3 z-50 flex gap-2 rounded-[22px] bg-ge-ink p-2 md:hidden"
           >
             {bar.map((card, i) => (
@@ -409,7 +414,7 @@ export const StatsBlock: React.FC<GeStatsBlock> = ({ items, style }) => {
   if (!list.length) return null
   if (style === 'big') {
     return (
-      <section aria-label="Numbers" className="bg-ge-navy text-white">
+      <section aria-label={trFor()('Numbers', 'সংখ্যায়')} className="bg-ge-navy text-white">
         <div className="ge-wrap grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-y-10 py-16 md:py-[88px]">
           {list.map((s, i) => (
             <div
@@ -436,7 +441,7 @@ export const StatsBlock: React.FC<GeStatsBlock> = ({ items, style }) => {
   const dark = style === 'dark'
   return (
     <section
-      aria-label="Numbers"
+      aria-label={trFor()('Numbers', 'সংখ্যায়')}
       // Pushpo: dark style = wine strip with coral numbers and a red line on top (Bay Icon style)
       className={
         dark
@@ -513,7 +518,7 @@ export const TeamBlock: React.FC<GeTeamBlock> = ({ eyebrow, leader, members }) =
   if (!hasLeader && !people.length) return null
   const photo = asMedia(leader?.photo)
   return (
-    <section aria-label={eyebrow || 'Team'} className="ge-wrap py-16 md:py-[120px]">
+    <section aria-label={eyebrow || trFor()('Team', 'টিম')} className="ge-wrap py-16 md:py-[120px]">
       <Eyebrow text={eyebrow} />
       {hasLeader && (
         <div className="flex flex-wrap items-center gap-10 md:gap-14">

@@ -5,6 +5,7 @@ import React, { useState } from 'react'
 import type { Media as MediaType, VirtualTourBlock } from '@/payload-types'
 
 import { Media } from '@/components/Media'
+import { useT } from '@/i18n/client'
 
 import { asMedia, h2Class, sectionClass } from './shared'
 
@@ -26,6 +27,7 @@ export const VirtualTourSection: React.FC<{
   fallbackImage?: MediaType | null
 }> = ({ block, fallbackImage }) => {
   const [started, setStarted] = useState(false)
+  const tr = useT()
   const url = (block.tourUrl || '').trim()
   if (!/^https:\/\//.test(url)) return null
   const cover = asMedia(block.coverImage) || fallbackImage || null
@@ -48,7 +50,7 @@ export const VirtualTourSection: React.FC<{
           rel="noopener noreferrer"
           target="_blank"
         >
-          Open full screen ↗
+          {tr('Open full screen ↗', 'পুরো স্ক্রিনে দেখুন ↗')}
         </a>
       </div>
 
@@ -59,7 +61,7 @@ export const VirtualTourSection: React.FC<{
             allowFullScreen
             className="absolute inset-0 size-full border-0"
             src={embedURL(url)}
-            title={block.heading || 'Virtual tour'}
+            title={block.heading || tr('Virtual tour', 'ভার্চুয়াল ট্যুর')}
           />
         ) : (
           <button
@@ -83,7 +85,7 @@ export const VirtualTourSection: React.FC<{
                 </svg>
               </span>
               <span className="rounded-full bg-[rgba(43,16,21,.6)] px-5 py-2.5 text-[15px] font-semibold backdrop-blur-md">
-                {block.buttonLabel || 'Start the 3D tour'}
+                {block.buttonLabel || tr('Start the 3D tour', 'থ্রিডি ট্যুর শুরু করুন')}
               </span>
             </span>
             <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold uppercase tracking-[.12em] text-ge-ink">

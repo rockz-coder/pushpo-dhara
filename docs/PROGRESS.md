@@ -3,6 +3,19 @@
 | Phase | What | Status | Tag |
 |---|---|---|---|
 | 1 | New land-only site from the Pushpo Homes code (Bay Icon layout, wine + red), GCL Phase 13 site tour, Pushpodhara logo, land home page, land demo seed | Done | `phase-1` |
+| 2 | Bangla front end: /bn pages, EN \| বাংলা switch, Bangla labels and digits, `npm run seed:bangla` | Done | `phase-2` |
+
+## Phase 2 — Bangla front end
+
+- **Addresses:** English stays at `/…`, Bangla is at `/bn/…` (`/bn`, `/bn/projects`, `/bn/projects/green-valley`, `/bn/about` …). Every page exists in both languages; `/bn` pages have `<html lang="bn">` and tell Google about the other language (hreflang).
+- **Language switch:** the EN | বাংলা buttons in the top bar (and at the top of the phone menu) open the same page in the other language. Links on a Bangla page stay on Bangla pages.
+- **Texts from the admin:** Bangla pages read the Bangla version of every text field (Pages, Properties, Header, Footer, Properties page, forms). An empty Bangla field shows the English text. To edit Bangla: open the item in the admin, switch the language at the top right to **বাংলা**, change the text, save.
+- **Fixed words in the code** (buttons, labels, calculator, plot map, form errors …) have a Bangla copy: `src/components/property/strings.ts` (property page) and `t('English', 'বাংলা')` pairs in the components.
+- **Numbers:** shown with Bangla digits on Bangla pages (৳৯.৫ লাখ, ১২০টির মধ্যে ৪৯টি). Phone numbers typed into forms are not changed.
+- **`npm run seed:bangla`** fills the EMPTY Bangla fields of Header, Footer, Properties page, the forms and the pages' SEO title / description from `scripts/seed-bangla-data.ts`. Already written Bangla is never changed. `-- --dry-run` shows what would change; `-- --missing` lists English texts that have no Bangla yet. After it runs, clear the site cache (or save Header / Footer once in the admin).
+- **Code:** `src/i18n` (helpers, `LocaleProvider`, `Link` that keeps the language), `src/components/SiteDocument` (the `<html>` for both languages), `src/views` (pages shared by `app/(frontend)` and `app/(bangla)/bn`).
+- **Assumed:** the Header and Footer had never been saved (they showed built-in texts); the script saved them once in English and then in Bangla. Project names keep their Bangla spelling from the seed (গ্রিন ভ্যালি …). Plot codes (A-01) and block names (Block A) stay as typed.
+- **Dev note:** after a restart the dev server's automatic database sync fails on one old constraint name (`projects_blocks_plot_layouts_items…`) and project pages give a 500. Start the dev server with `$env:PAYLOAD_MIGRATING='true'; npm run dev` when the schema has not changed.
 
 ## Phase 1 — Pushpodhara setup (land only)
 
@@ -280,7 +293,7 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - **README**: step-by-step install on a new computer (Node 24, empty PostgreSQL, `.env`, first admin user, seed).
 
 ## Not built yet (plan the next steps)
-- **Front end**: the Bangla front end and language switch; header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
+- **Front end**: header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).
 - **Email** (no email adapter yet), **analytics**, **maps**, **payments**.
 - **Wishlist, share, compare** buttons and the listing map view from the design (removed for now by the owner).

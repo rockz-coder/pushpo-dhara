@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import React, { useState } from 'react'
 
 import type { Header, Project } from '@/payload-types'
@@ -11,6 +11,7 @@ import { telHref } from '@/utilities/linkHref'
 import { isValidPhone, useLeadForm } from './leads'
 import { usePlotSelection } from './PlotSelection'
 import { getPropertyStrings } from './strings'
+import { useLocale } from '@/i18n/client'
 
 const inputClass =
   'h-12 rounded-xl border border-ge-line bg-white px-3.5 text-[15px] font-normal text-ge-ink outline-none focus:border-ge-navy'
@@ -26,7 +27,8 @@ export const EnquiryCard: React.FC<{
   baseType: BaseType | null
   formId?: number | string | null
 }> = ({ project, contact, cta, baseType, formId }) => {
-  const t = getPropertyStrings(baseType)
+  const locale = useLocale()
+  const t = getPropertyStrings(baseType, locale)
   const { selected } = usePlotSelection()
   const total = project.totalCount || 0
   const left = project.availableCount || 0

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import React from 'react'
 
 import type { Project } from '@/payload-types'
@@ -9,6 +9,7 @@ import { ArrowIcon } from '@/Header/icons'
 import type { BaseType } from '@/lib/property/constants'
 
 import { getPropertyStrings } from './strings'
+import { getRequestLocale } from '@/i18n/server'
 
 const badgeStyles = [
   'bg-ge-cta text-white font-bold',
@@ -22,7 +23,7 @@ export const PropertyHero: React.FC<{
   hasPlots: boolean
   baseType: BaseType | null
 }> = ({ project, hasPlots, baseType }) => {
-  const t = getPropertyStrings(baseType)
+  const t = getPropertyStrings(baseType, getRequestLocale())
   const badges = project.heroBadges || []
 
   return (
@@ -47,7 +48,7 @@ export const PropertyHero: React.FC<{
       />
 
       <div className="ge-wrap relative flex w-full flex-1 flex-col pb-[120px] pt-8">
-        <nav aria-label="Breadcrumb" className="text-[13.5px] text-white/85">
+        <nav aria-label={t.home === 'হোম' ? 'ব্রেডক্রাম্ব' : 'Breadcrumb'} className="text-[13.5px] text-white/85">
           <Link className="no-underline hover:text-white" href="/">
             {t.home}
           </Link>{' '}

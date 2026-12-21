@@ -2,6 +2,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
+import type { Locale } from '@/i18n'
 import type { Media } from '@/payload-types'
 
 import {
@@ -38,7 +39,7 @@ export type ListingCard = {
  * Prices, availability and bedrooms are worked out live from the plot grid and the
  * categories, so a category price change shows here without saving every property.
  */
-export const getListingCards = cache(async (): Promise<ListingCard[]> => {
+export const getListingCards = cache(async (locale: Locale = 'en'): Promise<ListingCard[]> => {
   const payload = await getPayload({ config: configPromise })
 
   const result = await payload.find({
@@ -46,7 +47,7 @@ export const getListingCards = cache(async (): Promise<ListingCard[]> => {
     draft: false,
     depth: 1,
     limit: 500,
-    locale: 'en',
+    locale, // Pushpodhara: Bangla page → Bangla texts
     overrideAccess: false,
     pagination: false,
     sort: '-updatedAt',

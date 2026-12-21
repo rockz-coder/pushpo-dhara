@@ -2,11 +2,14 @@ import React from 'react'
 
 import type { Project } from '@/payload-types'
 
-import { propertyStrings as t } from './strings'
+import { getRequestLocale } from '@/i18n/server'
+
+import { getPropertyStrings } from './strings'
 
 /** Goldeneye: first content section (design: OVERVIEW) from Details → Second section. */
 export const Overview: React.FC<{ project: Project }> = ({ project }) => {
   const s = project.secondSection
+  const t = getPropertyStrings('land', getRequestLocale())
   const facts = s?.facts || []
   const amenities = s?.amenities || []
   if (!s?.title && !s?.text && !facts.length && !amenities.length) return null

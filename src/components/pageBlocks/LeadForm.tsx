@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import { useT } from '@/i18n/client'
 
 import { isValidPhone } from '@/components/property/leads'
 import { cn } from '@/utilities/ui'
@@ -94,6 +95,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   successTitle,
   successText,
 }) => {
+  const tr = useT()
   const [values, setValues] = useState<Record<string, string>>(() => initialValues(fields))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -118,12 +120,15 @@ export const LeadForm: React.FC<LeadFormProps> = ({
       if (f.required && !v)
         errs[f.name] =
           f.blockType === 'checkbox'
-            ? 'Please tick this box.'
-            : `Please fill in “${f.label || f.name}”.`
+            ? tr('Please tick this box.', 'অনুগ্রহ করে এই ঘরে টিক দিন।')
+            : tr(`Please fill in “${f.label || f.name}”.`, `অনুগ্রহ করে “${f.label || f.name}” পূরণ করুন।`)
       else if (v && f.name === 'phone' && !isValidPhone(v))
-        errs[f.name] = 'Enter a valid Bangladeshi mobile number.'
+        errs[f.name] = tr(
+          'Enter a valid Bangladeshi mobile number.',
+          'সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন।',
+        )
       else if (v && f.blockType === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))
-        errs[f.name] = 'That email doesn’t look right.'
+        errs[f.name] = tr('That email doesn’t look right.', 'ইমেইল ঠিকানাটি সঠিক মনে হচ্ছে না।')
     }
     setErrors(errs)
     if (Object.keys(errs).length) return
@@ -175,7 +180,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           </svg>
         </span>
         <h2 className="ge-disp m-0 text-[36px] font-semibold md:text-[40px]">
-          {(successTitle || 'Message received.').replace('{name}', first)}
+          {(successTitle || tr('Message received.', 'বার্তা পেয়েছি।')).replace('{name}', first)}
         </h2>
         <p className="m-0 max-w-[460px] text-[16.5px] text-ge-muted">
           {ref && (
@@ -183,7 +188,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               Reference <strong className="tabular-nums text-ge-ink">{ref}</strong>.{' '}
             </>
           )}
-          {successText || 'We will contact you soon.'}
+          {successText || tr('We will contact you soon.', 'আমরা শিগগিরই যোগাযোগ করব।')}
         </p>
         <button
           className="cursor-pointer self-start border-0 bg-transparent p-0 font-semibold text-ge-navy underline"
@@ -285,7 +290,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             onChange={(e) => set(f.name, e.target.value)}
             value={value}
           >
-            <option value="">Not sure yet</option>
+            <option value="">{tr('Not sure yet', 'এখনো ঠিক করিনি')}</option>
             {properties.map((p) => (
               <option key={p} value={p}>
                 {p}
@@ -429,7 +434,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
       )}
       {state === 'error' && (
         <p className="m-0 rounded-xl bg-[#FBE9E6] px-4 py-3 text-sm text-[#A33A2B]" role="alert">
-          Sorry, the message could not be sent. Please call or WhatsApp us instead.
+          {tr(
+            'Sorry, the message could not be sent. Please call or WhatsApp us instead.',
+            'দুঃখিত, বার্তাটি পাঠানো যায়নি। অনুগ্রহ করে কল বা হোয়াটসঅ্যাপ করুন।',
+          )}
         </p>
       )}
       <button
@@ -437,7 +445,9 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         disabled={state === 'sending'}
         type="submit"
       >
-        {state === 'sending' ? 'Sending…' : submitLabel || 'Send message'}
+        {state === 'sending'
+          ? tr('Sending…', 'পাঠানো হচ্ছে…')
+          : submitLabel || tr('Send message', 'বার্তা পাঠান')}
         <Arrow />
       </button>
       {note && <p className="m-0 text-[13px] text-ge-muted">{note}</p>}

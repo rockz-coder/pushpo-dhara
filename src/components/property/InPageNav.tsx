@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import { useT } from '@/i18n/client'
 
 import { cn } from '@/utilities/ui'
 
@@ -8,6 +9,7 @@ type Item = { id: string; label: string }
 
 /** Goldeneye: sticky "On this page" bar; the section in view gets a gold underline. */
 export const InPageNav: React.FC<{ items: Item[] }> = ({ items }) => {
+  const t = useT()
   const [current, setCurrent] = useState(items[0]?.id)
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export const InPageNav: React.FC<{ items: Item[] }> = ({ items }) => {
 
   return (
     <nav
-      aria-label="On this page"
+      aria-label={t('On this page', 'এই পাতায়')}
       className="sticky top-0 z-40 mt-10 border-b border-ge-line bg-[rgba(250,246,240,.94)] backdrop-blur-md"
     >
       <div className="ge-wrap flex gap-1.5 overflow-x-auto [scrollbar-width:none]">

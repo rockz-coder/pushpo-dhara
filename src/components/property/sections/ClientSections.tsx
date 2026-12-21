@@ -18,6 +18,7 @@ import { usePlotSelection } from '../PlotSelection'
 import type { BaseType } from '@/lib/property/constants'
 
 import { type PropertyStrings, getPropertyStrings } from '../strings'
+import { useLocale } from '@/i18n/client'
 import { asMedia, h2Class, mediaURL, sectionClass } from './shared'
 
 /* Goldeneye: property page sections with interaction (client components). */
@@ -146,7 +147,8 @@ export const MasterPlanSection: React.FC<{
   brochureFormId?: number | string | null
   baseType: BaseType | null
 }> = ({ block, projectTitle, brochureFormId, baseType }) => {
-  const t = getPropertyStrings(baseType)
+  const locale = useLocale()
+  const t = getPropertyStrings(baseType, locale)
   const image = asMedia(block.image)
   const spots = block.hotspots || []
   const brochure = asMedia(block.brochure)
@@ -274,7 +276,8 @@ export const PlotLayoutsSection: React.FC<{
   availableByCategory: Record<string, number>
   baseType: BaseType | null
 }> = ({ block, availableByCategory, baseType }) => {
-  const t = getPropertyStrings(baseType)
+  const locale = useLocale()
+  const t = getPropertyStrings(baseType, locale)
   // Pushpo: hide layouts whose size (category) is not in this property's grid
   const gridCats = Object.keys(availableByCategory)
   const items = (block.items || []).filter((it) => {
@@ -347,10 +350,10 @@ export const PlotLayoutsSection: React.FC<{
               style={{ width: `${width}%`, aspectRatio: `${item.frontFt} / ${item.depthFt}` }}
             >
               <span className="absolute -top-[26px] left-1/2 -translate-x-1/2 text-[13px] font-bold tabular-nums">
-                {item.frontFt} ft
+                {item.frontFt} {locale === 'bn' ? 'ফুট' : 'ft'}
               </span>
               <span className="absolute right-[-12px] top-1/2 -translate-y-1/2 translate-x-full text-[13px] font-bold tabular-nums">
-                {item.depthFt} ft
+                {item.depthFt} {locale === 'bn' ? 'ফুট' : 'ft'}
               </span>
               <div className="absolute inset-[14%_12%_12%_12%] grid place-items-center rounded-sm border-[1.5px] border-ge-gold-ink text-center text-[12.5px] font-semibold text-ge-gold-ink">
                 <span>
@@ -417,7 +420,8 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
   block,
   baseType,
 }) => {
-  const t = getPropertyStrings(baseType)
+  const locale = useLocale()
+  const t = getPropertyStrings(baseType, locale)
   const photos = useMemo(
     () =>
       (block.images || [])
@@ -475,7 +479,7 @@ export const GallerySection: React.FC<{ block: GalleryBlock; baseType: BaseType 
           {block.heading}
         </h2>
         {categories.length > 1 && (
-          <div aria-label="Category" className="flex flex-wrap gap-1.5" role="group">
+          <div aria-label={t.home === 'হোম' ? 'ধরন' : 'Category'} className="flex flex-wrap gap-1.5" role="group">
             {[[null, t.all] as const, ...categories].map(([c, label]) => (
               <button
                 aria-pressed={filter === c}
@@ -646,7 +650,8 @@ export const HoldPlotSection: React.FC<{
   formId?: number | string | null
   baseType: BaseType | null
 }> = ({ block, projectTitle, availableCount, formId, baseType }) => {
-  const t = getPropertyStrings(baseType)
+  const locale = useLocale()
+  const t = getPropertyStrings(baseType, locale)
   const { selected } = usePlotSelection()
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')

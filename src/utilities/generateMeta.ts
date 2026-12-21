@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 
 import type { Media, Page, Post, Config } from '../payload-types'
 
+import type { Locale } from '@/i18n'
+import { siteTitle } from '@/i18n/meta'
+
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
 
@@ -21,15 +24,14 @@ const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
 
 export const generateMeta = async (args: {
   doc: Partial<Page> | Partial<Post> | null
+  locale?: Locale // Pushpodhara: Bangla pages
 }): Promise<Metadata> => {
-  const { doc } = args
+  const { doc, locale = 'en' } = args
 
   const ogImage = getImageURL(doc?.meta?.image)
 
   // Goldeneye: site name instead of the template's name
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Pushpodhara'
-    : 'Pushpodhara'
+  const title = siteTitle(doc?.meta?.title, locale)
 
   return {
     description: doc?.meta?.description,

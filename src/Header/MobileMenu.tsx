@@ -1,10 +1,11 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import React, { useEffect } from 'react'
 
 import type { Header } from '@/payload-types'
 
+import { useT } from '@/i18n/client'
 import { linkHref } from '@/utilities/linkHref'
 
 type Props = {
@@ -14,6 +15,8 @@ type Props = {
   whatsappHref: string
   projectsHref: string
   onClose: () => void
+  /** Pushpodhara: EN | বাংলা switch */
+  languageSwitch?: React.ReactNode
 }
 
 /** Goldeneye: full-screen menu for tablets and phones. */
@@ -24,7 +27,9 @@ export const MobileMenu: React.FC<Props> = ({
   whatsappHref,
   projectsHref,
   onClose,
+  languageSwitch,
 }) => {
+  const t = useT()
   // Lock page scroll and allow closing with Escape while the menu is open
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -39,15 +44,16 @@ export const MobileMenu: React.FC<Props> = ({
 
   return (
     <div
-      aria-label="Menu"
+      aria-label={t('Menu', 'মেনু')}
       aria-modal="true"
       className="fixed inset-0 z-100 flex flex-col overflow-auto bg-ge-navy px-6 pb-8 pt-5 text-ge-paper"
       role="dialog"
     >
       <div className="flex items-center justify-between">
-        <span className="ge-disp text-[22px] font-bold">Pushpodhara</span>
+        <span className="ge-disp text-[22px] font-bold">{t('Pushpodhara', 'পুষ্পধারা')}</span>
+        {languageSwitch}
         <button
-          aria-label="Close menu"
+          aria-label={t('Close menu', 'মেনু বন্ধ করুন')}
           className="h-11 w-11 cursor-pointer rounded-full border border-[rgba(250,246,240,.25)] bg-transparent text-[22px] text-ge-paper"
           onClick={onClose}
           type="button"
@@ -56,7 +62,7 @@ export const MobileMenu: React.FC<Props> = ({
         </button>
       </div>
 
-      <nav aria-label="Mobile" className="mt-10 flex flex-col gap-1.5">
+      <nav aria-label={t('Mobile', 'মোবাইল মেনু')} className="mt-10 flex flex-col gap-1.5">
         {(navItems || []).map(({ link, opensProjectsMenu, id }, i) => {
           const href = opensProjectsMenu ? projectsHref || linkHref(link) : linkHref(link)
           if (!href) return null
@@ -79,7 +85,7 @@ export const MobileMenu: React.FC<Props> = ({
             className="grid h-[52px] place-items-center rounded-full border border-[rgba(250,246,240,.3)] font-semibold no-underline"
             href={phoneHref}
           >
-            Call
+            {t('Call', 'কল করুন')}
           </a>
         )}
         {whatsappHref && (

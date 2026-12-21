@@ -1,13 +1,14 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Media } from '@/components/Media'
 import type { ListingCard } from '@/lib/property/listingData'
 import type { BaseType } from '@/lib/property/constants'
-import { projectStatusOptions } from '@/lib/property/constants'
+import { projectStatusLabelsBn, projectStatusOptions } from '@/lib/property/constants'
+import { useLocalHref, useLocale, useT } from '@/i18n/client'
 import { formatTaka } from '@/lib/property/section'
 import type { Media as MediaType } from '@/payload-types'
 import { cn } from '@/utilities/ui'
@@ -26,6 +27,8 @@ export const HomeSearch: React.FC<{
   searchLabel?: string | null
 }> = ({ locations, budgets, projects, searchLabel }) => {
   const router = useRouter()
+  const tr = useT()
+  const localHref = useLocalHref()
   const [location, setLocation] = useState('')
   const [project, setProject] = useState('')
   const [budget, setBudget] = useState('')
@@ -33,14 +36,14 @@ export const HomeSearch: React.FC<{
   const go = (e: React.FormEvent) => {
     e.preventDefault()
     if (project) {
-      router.push(`/projects/${project}`)
+      router.push(localHref(`/projects/${project}`))
       return
     }
     const params = new URLSearchParams()
     if (location) params.set('q', location)
     if (budget) params.set('max', budget)
     const qs = params.toString()
-    router.push(`/projects${qs ? `?${qs}` : ''}`)
+    router.push(localHref(`/projects${qs ? `?${qs}` : ''}`))
   }
 
   const cell =
@@ -51,15 +54,15 @@ export const HomeSearch: React.FC<{
 
   return (
     <form
-      aria-label="Find a property"
+      aria-label={tr('Find a property', 'প্লট খুঁজুন')}
       className="flex flex-col items-stretch gap-1 rounded-[22px] bg-white p-2.5 text-ge-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,.5)] md:flex-row"
       onSubmit={go}
     >
       {locations.length > 0 && (
         <label className={cell}>
-          <span className={label}>Location</span>
+          <span className={label}>{tr('Location', 'এলাকা')}</span>
           <select className={select} onChange={(e) => setLocation(e.target.value)} value={location}>
-            <option value="">All of Dhaka</option>
+            <option value="">{tr('All of Dhaka', 'পুরো ঢাকা')}</option>
             {locations.map((l) => (
               <option key={l} value={l}>
                 {l}
@@ -69,9 +72,9 @@ export const HomeSearch: React.FC<{
         </label>
       )}
       <label className={cell}>
-        <span className={label}>Project</span>
+        <span className={label}>{tr('Project', 'প্রকল্প')}</span>
         <select className={select} onChange={(e) => setProject(e.target.value)} value={project}>
-          <option value="">Any project</option>
+          <option value="">{tr('Any project', 'যেকোনো প্রকল্প')}</option>
           {projects.map((p) => (
             <option key={p.slug} value={p.slug}>
               {p.title}
@@ -81,9 +84,9 @@ export const HomeSearch: React.FC<{
       </label>
       {budgets.length > 0 && (
         <label className={cn(cell, 'md:border-r-0')}>
-          <span className={label}>Budget</span>
+          <span className={label}>{tr('Budget', 'বাজেট')}</span>
           <select className={select} onChange={(e) => setBudget(e.target.value)} value={budget}>
-            <option value="">Any budget</option>
+            <option value="">{tr('Any budget', 'যেকোনো বাজেট')}</option>
             {budgets.map((b) => (
               <option key={b.max} value={b.max}>
                 {b.label}
@@ -108,7 +111,7 @@ export const HomeSearch: React.FC<{
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </svg>
-        {searchLabel || 'Search'}
+        {searchLabel || tr('Search', 'খুঁজুন')}
       </button>
     </form>
   )
@@ -117,6 +120,7 @@ export const HomeSearch: React.FC<{
 /* ------------------------------ Properties slider ------------------------------ */
 
 const TYPE_LABEL: Record<BaseType, string> = { land: 'Land', flat: 'Flat', hotel: 'Hotel share' }
+const TYPE_LABEL_BN: Record<BaseType, string> = { land: 'জমি', flat: 'ফ্ল্যাট', hotel: 'হোটেল শেয়ার' }
 /** Pushpo: coloured dot in the white status pill (Bay Icon style cards). */
 const STATUS_DOT: Record<string, string> = {
   ready: 'bg-ge-ok',
@@ -168,6 +172,7 @@ export const ProjectsSlider: React.FC<{
   link?: { label?: string | null; url?: string | null } | null
 }> = ({ cards, showTypeFilter, eyebrow, heading, link }) => {
   const [type, setType] = useState<BaseType | 'all'>('all')
+  const tr = useT()
   const drag = useDragScroll()
   const types = useMemo(
     () =>
@@ -224,7 +229,7 @@ export const ProjectsSlider: React.FC<{
                   onClick={() => setType(t)}
                   type="button"
                 >
-                  {TYPE_LABEL[t]}{' '}
+                  {tr(TYPE_LABEL[t], TYPE_LABEL_BN[t])}{' '}
                   <span className="ml-1 opacity-60">
                     {cards.filter((c) => c.baseType === t).length}
                   </span>
@@ -234,7 +239,7 @@ export const ProjectsSlider: React.FC<{
           )}
           <div className="hidden gap-2 md:flex">
             <button
-              aria-label="Previous"
+              aria-label={tr('Previous', 'আগেরটি')}
               className="grid size-[42px] cursor-pointer place-items-center rounded-full border border-ge-line bg-white"
               onClick={() => scrollBy(-1)}
               type="button"
@@ -242,7 +247,7 @@ export const ProjectsSlider: React.FC<{
               ‹
             </button>
             <button
-              aria-label="Next"
+              aria-label={tr('Next', 'পরেরটি')}
               className="grid size-[42px] cursor-pointer place-items-center rounded-full border border-ge-line bg-white"
               onClick={() => scrollBy(1)}
               type="button"
@@ -284,17 +289,23 @@ export const ProjectsSlider: React.FC<{
 
 const SliderCard: React.FC<{ card: ListingCard }> = ({ card }) => {
   const href = `/projects/${card.slug}`
+  const tr = useT()
+  const bn = useLocale() === 'bn'
   const status = card.status
-    ? projectStatusOptions.find((o) => o.value === card.status)?.label
+    ? bn
+      ? projectStatusLabelsBn[card.status]
+      : projectStatusOptions.find((o) => o.value === card.status)?.label
     : null
   const beds = card.bedrooms.length
     ? Math.min(...card.bedrooms) === Math.max(...card.bedrooms)
-      ? `${card.bedrooms[0]} beds`
-      : `${Math.min(...card.bedrooms)}–${Math.max(...card.bedrooms)} beds`
+      ? `${card.bedrooms[0]} ${tr('beds', 'বেড')}`
+      : `${Math.min(...card.bedrooms)}–${Math.max(...card.bedrooms)} ${tr('beds', 'বেড')}`
     : null
   const chips = [
     beds,
-    card.status !== 'ready' && card.handoverYear ? `Handover ${card.handoverYear}` : null,
+    card.status !== 'ready' && card.handoverYear
+      ? `${tr('Handover', 'হস্তান্তর')} ${card.handoverYear}`
+      : null,
   ].filter(Boolean) as string[]
   return (
     <article className="ge-lift flex w-[413px] max-w-[84vw] snap-start flex-col overflow-hidden rounded-[28px] border border-ge-line bg-white">
@@ -321,8 +332,11 @@ const SliderCard: React.FC<{ card: ListingCard }> = ({ card }) => {
         <span className="absolute bottom-[18px] right-[18px] rounded-full bg-[rgba(43,16,21,.85)] px-[13px] py-[7px] text-[13px] font-extrabold text-white">
           {card.availableCount > 0
             // Pushpodhara: plots, not flats
-            ? `${card.availableCount} ${card.availableCount === 1 ? 'plot' : 'plots'} left`
-            : 'Sold out'}
+            ? tr(
+                `${card.availableCount} ${card.availableCount === 1 ? 'plot' : 'plots'} left`,
+                `${card.availableCount}টি প্লট বাকি`,
+              )
+            : tr('Sold out', 'সব বিক্রি হয়েছে')}
         </span>
       </Link>
       <div className="flex flex-1 flex-col p-[26px]">
@@ -353,14 +367,14 @@ const SliderCard: React.FC<{ card: ListingCard }> = ({ card }) => {
         <div className="mt-auto flex items-end justify-between border-t border-ge-line pt-[18px]">
           <div>
             <span className="block text-[11.5px] font-extrabold uppercase tracking-[.14em] text-ge-muted">
-              Price from
+              {tr('Price from', 'দাম শুরু')}
             </span>
             <span className="ge-disp text-[28px] tabular-nums text-ge-brass">
               {card.minPrice !== null ? formatTaka(card.minPrice) : card.startingPrice || '—'}
             </span>
           </div>
           <Link
-            aria-label={`View ${card.title}`}
+            aria-label={tr(`View ${card.title}`, `${card.title} দেখুন`)}
             className="ge-btn grid size-12 place-items-center rounded-full bg-ge-navy-2 text-white no-underline"
             draggable={false}
             href={href}
@@ -437,6 +451,7 @@ const youTubeEmbed = (url: string): string | null => {
 
 export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title }) => {
   const [open, setOpen] = useState(false)
+  const tr = useT()
   const embed = youTubeEmbed(url)
 
   useEffect(() => {
@@ -456,7 +471,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
 
   if (!embed) {
     return (
-      <a aria-label={`Play: ${title}`} href={url} rel="noopener noreferrer" target="_blank">
+      <a aria-label={`${tr('Play', 'চালান')}: ${title}`} href={url} rel="noopener noreferrer" target="_blank">
         {button}
       </a>
     )
@@ -464,7 +479,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
   return (
     <>
       <button
-        aria-label={`Play: ${title}`}
+        aria-label={`${tr('Play', 'চালান')}: ${title}`}
         className="cursor-pointer border-0 bg-transparent p-0"
         onClick={() => setOpen(true)}
         type="button"
@@ -491,7 +506,7 @@ export const VideoPlay: React.FC<{ url: string; title: string }> = ({ url, title
               title={title}
             />
             <button
-              aria-label="Close video"
+              aria-label={tr('Close video', 'ভিডিও বন্ধ করুন')}
               className="absolute -top-12 right-0 grid size-10 cursor-pointer place-items-center rounded-full border-0 bg-white text-xl text-ge-ink"
               onClick={() => setOpen(false)}
               type="button"
@@ -523,6 +538,7 @@ export const TrackerTabs: React.FC<{ projects: TrackerProject[]; note?: string |
   note,
 }) => {
   const [active, setActive] = useState(0)
+  const tr = useT()
   const p = projects[active]
   if (!p) return null
   const R = 52
@@ -557,7 +573,7 @@ export const TrackerTabs: React.FC<{ projects: TrackerProject[]; note?: string |
           <div className="flex flex-wrap items-center gap-8">
             <div className="relative size-40 shrink-0">
               <svg
-                aria-label={`${p.percent} percent complete`}
+                aria-label={tr(`${p.percent} percent complete`, `${p.percent}% সম্পন্ন`)}
                 height="160"
                 role="img"
                 viewBox="0 0 120 120"
@@ -748,6 +764,7 @@ export const EmiCalculator: React.FC<{
   const [down, setDown] = useState(start.down)
   const [years, setYears] = useState(start.years)
   const [rate, setRate] = useState(start.rate)
+  const tr = useT()
 
   const loan = price * (1 - down / 100)
   const r = rate / 12 / 100
@@ -764,7 +781,7 @@ export const EmiCalculator: React.FC<{
         className="block text-[12.5px] font-extrabold uppercase tracking-[.18em] text-ge-gold-ink"
         htmlFor="ge-emi-price"
       >
-        Price
+        {tr('Price', 'দাম')}
       </label>
       <p className="ge-disp m-0 mt-1 text-[52px] leading-none tabular-nums text-ge-navy-2 md:text-[76px]">
         {formatTaka(price)}
@@ -780,19 +797,19 @@ export const EmiCalculator: React.FC<{
         value={price}
       />
       <div className="mt-1 flex justify-between text-[13px] font-semibold text-ge-muted">
-        <span>৳50 Lakh</span>
-        <span>৳3 Crore</span>
+        <span>{formatTaka(5_000_000)}</span>
+        <span>{formatTaka(30_000_000)}</span>
       </div>
       <div className="mb-6 mt-5 flex flex-col gap-2.5">
-        <Picks label="Down payment" onChange={setDown} options={uniq([10, 20, 30, start.down])} suffix="%" value={down} />
-        <Picks label="Years" onChange={setYears} options={uniq([10, 15, 20, 25, start.years])} suffix="" value={years} />
-        <Picks label="Interest" onChange={setRate} options={uniq([9, 10, 11, 12, start.rate])} suffix="%" value={rate} />
+        <Picks label={tr('Down payment', 'ডাউন পেমেন্ট')} onChange={setDown} options={uniq([10, 20, 30, start.down])} suffix="%" value={down} />
+        <Picks label={tr('Years', 'বছর')} onChange={setYears} options={uniq([10, 15, 20, 25, start.years])} suffix="" value={years} />
+        <Picks label={tr('Interest', 'সুদ')} onChange={setRate} options={uniq([9, 10, 11, 12, start.rate])} suffix="%" value={rate} />
       </div>
       <div className="rounded-[24px] bg-ge-navy p-6 text-white md:px-[30px] md:py-7">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#d6aea8]">
-              Every month
+              {tr('Every month', 'প্রতি মাসে')}
             </p>
             <p aria-live="polite" className="ge-disp m-0 mt-1 text-[40px] leading-[1.05] tabular-nums md:text-[46px]">
               {taka(emi)}
@@ -800,7 +817,7 @@ export const EmiCalculator: React.FC<{
           </div>
           <div className="text-right">
             <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#d6aea8]">
-              Down payment
+              {tr('Down payment', 'ডাউন পেমেন্ট')}
             </p>
             <p className="ge-disp m-0 mt-1 text-[26px] tabular-nums text-ge-gold-light">
               {formatTaka((price * down) / 100)}
@@ -812,8 +829,10 @@ export const EmiCalculator: React.FC<{
           <span className="flex-1 bg-white/25" />
         </div>
         <p className="m-0 mt-3 text-sm text-[#e0c9c5]">
-          Loan {formatTaka(loan)} at {rate}% for {years} years · total interest{' '}
-          {formatTaka(interest)}
+          {tr(
+            `Loan ${formatTaka(loan)} at ${rate}% for ${years} years · total interest ${formatTaka(interest)}`,
+            `ঋণ ${formatTaka(loan)}, ${rate}% সুদে ${years} বছর · মোট সুদ ${formatTaka(interest)}`,
+          )}
         </p>
       </div>
       {note && <p className="m-0 mt-4 text-[13.5px] text-ge-muted">{note}</p>}
@@ -844,13 +863,14 @@ export const InstallmentCalculator: React.FC<{
 }> = ({ start, sizes, monthOptions, range, note, link }) => {
   const [katha, setKatha] = useState(start.katha)
   const [months, setMonths] = useState(start.months)
+  const tr = useT()
   const price = katha * start.perKatha
   const upfront = (price * (start.booking + start.down)) / 100
   const rest = Math.max(0, price - upfront)
   const monthly = months > 0 ? rest / months : rest
   const upPct = price > 0 ? Math.round((upfront / price) * 100) : 0
   const uniq = (list: number[]) => [...new Set(list)].sort((a, b) => a - b)
-  const kathaText = (k: number) => `${+k.toFixed(1)} katha`
+  const kathaText = (k: number) => `${+k.toFixed(1)} ${tr('katha', 'কাঠা')}`
 
   return (
     <div className="rounded-[32px] border border-ge-line bg-ge-paper p-6 md:p-[38px]">
@@ -858,7 +878,7 @@ export const InstallmentCalculator: React.FC<{
         className="block text-[12.5px] font-extrabold uppercase tracking-[.18em] text-ge-gold-ink"
         htmlFor="ge-inst-katha"
       >
-        Plot price
+        {tr('Plot price', 'প্লটের দাম')}
       </label>
       <p className="m-0 mt-[18px] flex flex-wrap items-baseline gap-x-4">
         <span className="ge-disp text-[52px] leading-none tabular-nums text-ge-navy-2 md:text-[76px]">
@@ -882,9 +902,15 @@ export const InstallmentCalculator: React.FC<{
         <span>{kathaText(range[1])}</span>
       </div>
       <div className="mb-6 mt-5 flex flex-col gap-2.5">
-        <Picks label="Size" onChange={setKatha} options={uniq(sizes)} suffix=" katha" value={katha} />
         <Picks
-          label="Months"
+          label={tr('Size', 'মাপ')}
+          onChange={setKatha}
+          options={uniq(sizes)}
+          suffix={tr(' katha', ' কাঠা')}
+          value={katha}
+        />
+        <Picks
+          label={tr('Months', 'মাস')}
           onChange={setMonths}
           options={uniq([...monthOptions, start.months])}
           suffix=""
@@ -895,7 +921,7 @@ export const InstallmentCalculator: React.FC<{
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#d6aea8]">
-              Every month
+              {tr('Every month', 'প্রতি মাসে')}
             </p>
             <p aria-live="polite" className="ge-disp m-0 mt-1 text-[40px] leading-[1.05] tabular-nums md:text-[46px]">
               {taka(monthly)}
@@ -903,7 +929,7 @@ export const InstallmentCalculator: React.FC<{
           </div>
           <div className="text-right">
             <p className="m-0 text-[11.5px] font-extrabold uppercase tracking-[.14em] text-[#d6aea8]">
-              Booking + down
+              {tr('Booking + down', 'বুকিং + ডাউন')}
             </p>
             <p className="ge-disp m-0 mt-1 text-[26px] tabular-nums text-ge-gold-light">
               {formatTaka(upfront)}
@@ -915,8 +941,10 @@ export const InstallmentCalculator: React.FC<{
           <span className="flex-1 bg-white/25" />
         </div>
         <p className="m-0 mt-3 text-sm text-[#e0c9c5]">
-          {formatTaka(rest)} over {months} months · {start.booking}% booking, {start.down}% down ·
-          price {formatTaka(start.perKatha)} per katha
+          {tr(
+            `${formatTaka(rest)} over ${months} months · ${start.booking}% booking, ${start.down}% down · price ${formatTaka(start.perKatha)} per katha`,
+            `বাকি ${formatTaka(rest)} ${months} মাসে · ${start.booking}% বুকিং, ${start.down}% ডাউন · প্রতি কাঠা ${formatTaka(start.perKatha)}`,
+          )}
         </p>
       </div>
       {note && <p className="m-0 mt-4 text-[13.5px] text-ge-muted">{note}</p>}
@@ -957,6 +985,7 @@ export const TestimonialsSwitcher: React.FC<{ heading?: string | null; items: Te
   items,
 }) => {
   const [active, setActive] = useState(0)
+  const tr = useT()
   const t = items[active]
   if (!t) return null
   const avatar = (x: Testimonial, big: boolean) =>
@@ -1010,7 +1039,7 @@ export const TestimonialsSwitcher: React.FC<{ heading?: string | null; items: Te
         </figure>
         {items.length > 1 && (
           <div
-            aria-label="Choose a testimonial"
+            aria-label={tr('Choose a testimonial', 'একটি মতামত বেছে নিন')}
             className="flex flex-[1_1_320px] flex-col gap-2.5"
             role="tablist"
           >
@@ -1063,6 +1092,7 @@ export const TourPanel: React.FC<{
   stops: { id?: string | null; label?: string | null }[]
 }> = ({ url, image, label, title, stops }) => {
   const [started, setStarted] = useState(false)
+  const tr = useT()
   return (
     <div className="relative h-[340px] overflow-hidden rounded-[28px] bg-ge-navy md:h-[520px]">
       {started ? (
@@ -1071,11 +1101,11 @@ export const TourPanel: React.FC<{
           allowFullScreen
           className="absolute inset-0 size-full border-0"
           src={tourEmbed(url)}
-          title={title || '360° site tour'}
+          title={title || tr('360° site tour', '৩৬০° সাইট ট্যুর')}
         />
       ) : (
         <button
-          aria-label={`Start the 360° tour${label ? `: ${label}` : ''}`}
+          aria-label={`${tr('Start the 360° tour', '৩৬০° ট্যুর শুরু করুন')}${label ? `: ${label}` : ''}`}
           className="group absolute inset-0 cursor-pointer border-0 bg-transparent p-0 text-left text-white"
           onClick={() => setStarted(true)}
           type="button"
@@ -1118,7 +1148,7 @@ export const TourPanel: React.FC<{
                       i === 0 ? 'text-ge-gold-ink' : 'text-ge-gold-light',
                     )}
                   >
-                    Stop {i + 1}
+                    {tr('Stop', 'স্টপ')} {i + 1}
                   </small>
                   {s.label}
                 </span>

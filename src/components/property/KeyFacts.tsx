@@ -5,6 +5,7 @@ import type { Project } from '@/payload-types'
 import type { BaseType } from '@/lib/property/constants'
 
 import { getPropertyStrings } from './strings'
+import { getRequestLocale } from '@/i18n/server'
 
 /** "৳40 Lakh / katha" → main "৳40 Lakh" + small " / katha" (like the design). */
 const splitUnit = (text: string) => {
@@ -17,7 +18,7 @@ export const KeyFacts: React.FC<{ project: Project; baseType: BaseType | null }>
   project,
   baseType,
 }) => {
-  const t = getPropertyStrings(baseType)
+  const t = getPropertyStrings(baseType, getRequestLocale())
   const total = project.totalCount || 0
   const available = project.availableCount || 0
   const soldShare = total ? Math.round(((total - available) / total) * 100) : 0

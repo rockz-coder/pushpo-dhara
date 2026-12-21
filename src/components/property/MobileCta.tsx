@@ -11,7 +11,7 @@ export const MobileCta: React.FC<{
   const wa = whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g, '')}` : ''
   return (
     <nav
-      aria-label="Quick actions"
+      aria-label={t.home === 'হোম' ? 'দ্রুত যোগাযোগ' : 'Quick actions'}
       className="fixed inset-x-3 bottom-3 z-50 flex items-center gap-2 rounded-[22px] bg-ge-ink p-2 shadow-[0_20px_40px_-16px_rgba(0,0,0,.5)] min-[861px]:hidden"
     >
       <span className="flex-1 pl-2 text-white">

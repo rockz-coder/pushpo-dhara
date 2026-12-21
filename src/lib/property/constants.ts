@@ -57,6 +57,13 @@ export const projectStatusOptions: { label: string; value: ProjectStatus }[] = [
   { label: 'Launching soon', value: 'upcoming' },
 ]
 
+/** Pushpodhara: project status words on the Bangla pages */
+export const projectStatusLabelsBn: Record<ProjectStatus, string> = {
+  ready: 'প্রস্তুত প্লট',
+  construction: 'উন্নয়ন চলছে',
+  upcoming: 'শিগগিরই আসছে',
+}
+
 /** First 4-digit year in a text: "June 2027" → 2027, "Q4 2026" → 2026, "জুন ২০২৭" → 2027. */
 export const yearFromText = (text?: string | null): number | null => {
   if (!text) return null

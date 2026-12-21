@@ -1,7 +1,8 @@
 import { getCachedGlobal } from '@/utilities/getGlobals'
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
 import React from 'react'
 
+import { type Locale, pick } from '@/i18n'
 import type { Footer as FooterType } from '@/payload-types'
 
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
@@ -28,8 +29,10 @@ const socialNames: Record<Platform, string> = {
 }
 
 /** Goldeneye footer (design: project-sources Footer.dc.html). Content: Admin → Globals → Footer. */
-export async function Footer() {
-  const footerData = await getCachedGlobal('footer', 1)()
+export async function Footer({ locale = 'en' }: { locale?: Locale }) {
+  // Pushpodhara: Bangla pages read the Bangla footer texts (fallback English)
+  const footerData = await getCachedGlobal('footer', 1, locale)()
+  const t = pick(locale)
 
   const { newsletter, about, social, columns, headOffice, copyright, wordmark } = footerData || {}
   const navItems = footerData?.navItems || []
@@ -53,9 +56,9 @@ export async function Footer() {
               )}
             </div>
             {/* The form is not connected yet (newsletter service comes later). */}
-            <form aria-label="Newsletter" className="flex flex-[0_1_460px] flex-wrap gap-2.5">
+            <form aria-label={t('Newsletter', 'নিউজলেটার')} className="flex flex-[0_1_460px] flex-wrap gap-2.5">
               <label className="sr-only" htmlFor="ge-nl-email">
-                Email address
+                {t('Email address', 'ইমেইল ঠিকানা')}
               </label>
               <input
                 className="h-[54px] flex-[1_1_240px] rounded-full border border-[rgba(224,201,197,.28)] bg-white/[.04] px-[22px] text-[15px] text-white placeholder:text-[#b89f9b]"
@@ -67,7 +70,7 @@ export async function Footer() {
                 className="ge-btn h-[54px] rounded-full border-0 bg-ge-cta px-[26px] text-[15px] font-bold text-white"
                 type="button"
               >
-                {newsletter?.buttonLabel || 'Subscribe'}
+                {newsletter?.buttonLabel || t('Subscribe', 'সাবস্ক্রাইব')}
               </button>
             </form>
           </div>
@@ -142,7 +145,11 @@ export async function Footer() {
                 </a>
               )}
               {headOffice.email && (
-                <a className="no-underline hover:text-white" href={`mailto:${headOffice.email}`}>
+                <a
+                  className="no-underline hover:text-white"
+                  data-latin-digits
+                  href={`mailto:${headOffice.email}`}
+                >
                   {headOffice.email}
                 </a>
               )}

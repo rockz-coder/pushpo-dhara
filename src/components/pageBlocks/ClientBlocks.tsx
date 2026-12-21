@@ -1,6 +1,7 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/i18n/client' // Pushpodhara: keeps Bangla visitors on /bn pages
+import { useT } from '@/i18n/client'
 import React, { useState } from 'react'
 
 import { Media } from '@/components/Media'
@@ -97,6 +98,11 @@ const STATUS = {
   completed: { label: 'Completed', cls: 'bg-ge-ok-bg text-ge-ok' },
   ongoing: { label: 'Ongoing', cls: 'bg-ge-warn-bg text-ge-warn' },
   upcoming: { label: 'Upcoming', cls: 'bg-white text-ge-ink' },
+}
+const STATUS_BN: Record<string, string> = {
+  completed: 'সম্পন্ন',
+  ongoing: 'চলমান',
+  upcoming: 'আসন্ন',
 } as const
 
 export const PortfolioGrid: React.FC<{
@@ -105,6 +111,7 @@ export const PortfolioGrid: React.FC<{
   items: PortfolioItem[]
 }> = ({ heading, showFilter, items }) => {
   const [filter, setFilter] = useState<'all' | PortfolioItem['status']>('all')
+  const tr = useT()
   if (!items.length) return null
   const statuses = (['completed', 'ongoing', 'upcoming'] as const).filter((s) =>
     items.some((i) => i.status === s),
@@ -121,7 +128,7 @@ export const PortfolioGrid: React.FC<{
         )}
         {showFilter !== false && statuses.length > 1 && (
           <div
-            aria-label="Filter by status"
+            aria-label={tr('Filter by status', 'অবস্থা অনুযায়ী দেখুন')}
             className="flex flex-wrap gap-1 rounded-full bg-ge-paper-2 p-1"
             role="group"
           >
@@ -136,7 +143,7 @@ export const PortfolioGrid: React.FC<{
                 onClick={() => setFilter(s)}
                 type="button"
               >
-                {s === 'all' ? 'All' : STATUS[s].label}
+                {s === 'all' ? tr('All', 'সব') : tr(STATUS[s].label, STATUS_BN[s])}
               </button>
             ))}
           </div>
@@ -223,6 +230,7 @@ type ContactFormProps = LeadFormProps & { offices: Office[] }
 export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...form }) => {
   const [office, setOffice] = useState(0)
   const o = offices[office]
+  const tr = useT()
   const embed =
     o?.mapEmbedUrl && /^https:\/\/www\.google\.com\/maps\/embed/.test(o.mapEmbedUrl)
       ? o.mapEmbedUrl
@@ -235,7 +243,7 @@ export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...for
       </div>
 
       {o && (
-        <aside aria-label="Offices" className="flex min-w-0 flex-[2_1_380px] flex-col gap-3.5">
+        <aside aria-label={tr('Offices', 'অফিস')} className="flex min-w-0 flex-[2_1_380px] flex-col gap-3.5">
           {offices.length > 1 && (
             <div
               className="flex flex-wrap gap-1 self-start rounded-full bg-ge-paper-2 p-1"
@@ -294,13 +302,13 @@ export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...for
               <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-[18px] gap-y-2 text-[14.5px]">
                 {o.hours && (
                   <>
-                    <dt className="text-ge-muted">Hours</dt>
+                    <dt className="text-ge-muted">{tr('Hours', 'সময়')}</dt>
                     <dd className="m-0">{o.hours}</dd>
                   </>
                 )}
                 {o.phone && (
                   <>
-                    <dt className="text-ge-muted">Phone</dt>
+                    <dt className="text-ge-muted">{tr('Phone', 'ফোন')}</dt>
                     <dd className="m-0">
                       <a className="text-ge-ink" href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>
                         {o.phone}
@@ -317,7 +325,7 @@ export const ContactFormSection: React.FC<ContactFormProps> = ({ offices, ...for
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                Get directions ↗
+                {tr('Get directions ↗', 'পথ দেখুন ↗')}
               </a>
             )}
           </div>
