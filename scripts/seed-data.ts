@@ -337,8 +337,8 @@ export const landSections = [
         size: 'normal',
       },
       {
-        image: img('towers'),
-        caption: l('Lake park concept', 'লেক পার্কের ধারণাচিত্র'),
+        image: img('masterplan'),
+        caption: l('Lake park and road layout', 'লেক পার্ক ও রাস্তার নকশা'),
         tag: tagRef('exterior'),
         size: 'normal',
       },
@@ -349,9 +349,9 @@ export const landSections = [
         size: 'normal',
       },
       {
-        image: img('interior'),
-        caption: l('Sample villa interior', 'নমুনা ভিলার ভেতর'),
-        tag: tagRef('interior'),
+        image: img('family'),
+        caption: l('A family on site visit day', 'সাইট ভিজিটের দিনে একটি পরিবার'),
+        tag: tagRef('handover'),
         size: 'wide',
       },
       {
@@ -604,7 +604,7 @@ export const greenValleyDetails = {
     ),
     facts: [
       { label: l('Land area', 'জমির পরিমাণ'), value: l('42 bigha', '৪২ বিঘা') },
-      { label: l('Total plots', 'মোট প্লট'), value: l('120 in 3 blocks', '৩ ব্লকে ১২০টি') },
+      { label: l('Total plots', 'মোট প্লট'), value: l('120 in 4 blocks', '৪ ব্লকে ১২০টি') },
       { label: l('Main road', 'প্রধান সড়ক'), value: l('40 ft avenue', '৪০ ফুট অ্যাভিনিউ') },
       { label: l('Open space', 'খোলা জায়গা'), value: l('38%', '৩৮%') },
       { label: l('Utilities', 'ইউটিলিটি'), value: l('Underground', 'ভূগর্ভস্থ') },
@@ -650,8 +650,8 @@ export const greenValleyGallery = {
       size: 'normal',
     },
     {
-      image: img('towers'),
-      caption: l('Lake park concept', 'লেক পার্কের ধারণাচিত্র'),
+      image: img('masterplan'),
+      caption: l('Lake park and road layout', 'লেক পার্ক ও রাস্তার নকশা'),
       tag: tagRef('exterior'),
       size: 'normal',
     },
@@ -662,9 +662,9 @@ export const greenValleyGallery = {
       size: 'normal',
     },
     {
-      image: img('interior'),
-      caption: l('Sample villa interior', 'নমুনা ভিলার ভেতর'),
-      tag: tagRef('interior'),
+      image: img('family'),
+      caption: l('A family on site visit day', 'সাইট ভিজিটের দিনে একটি পরিবার'),
+      tag: tagRef('handover'),
       size: 'wide',
     },
     {
@@ -734,7 +734,7 @@ export const lakeViewDetails = {
     ),
     facts: [
       { label: l('Land area', 'জমির পরিমাণ'), value: l('30 bigha', '৩০ বিঘা') },
-      { label: l('Total plots', 'মোট প্লট'), value: l('120 in 3 blocks', '৩ ব্লকে ১২০টি') },
+      { label: l('Total plots', 'মোট প্লট'), value: l('120 in 4 blocks', '৪ ব্লকে ১২০টি') },
       { label: l('Roads', 'রাস্তা'), value: l('30 ft', '৩০ ফুট') },
       { label: l('Handover', 'হস্তান্তর'), value: l('June 2027', 'জুন ২০২৭') },
     ],
@@ -823,12 +823,12 @@ export const riversideDetails = {
       'নদীর পাশে, উদ্বোধনী মূল্যে বুক করুন।',
     ),
     text: l(
-      'Riverside is our newest project in Savar: 80 plots of 5 and 10 katha with 25-ft roads, five minutes from the Dhaka–Aricha highway. Pre-booking is open at the launching price; land filling starts in 2026.',
-      'রিভারসাইড সাভারে আমাদের নতুন প্রকল্প: ২৫ ফুট রাস্তাসহ ৫ ও ১০ কাঠার ৮০টি প্লট, ঢাকা–আরিচা মহাসড়ক থেকে পাঁচ মিনিট। উদ্বোধনী মূল্যে প্রি-বুকিং চলছে; মাটি ভরাট শুরু ২০২৬ সালে।',
+      'Riverside is our newest project in Savar: 60 plots of 5 and 10 katha with 25-ft roads, five minutes from the Dhaka–Aricha highway. Pre-booking is open at the launching price; land filling starts in 2026.',
+      'রিভারসাইড সাভারে আমাদের নতুন প্রকল্প: ২৫ ফুট রাস্তাসহ ৫ ও ১০ কাঠার ৬০টি প্লট, ঢাকা–আরিচা মহাসড়ক থেকে পাঁচ মিনিট। উদ্বোধনী মূল্যে প্রি-বুকিং চলছে; মাটি ভরাট শুরু ২০২৬ সালে।',
     ),
     facts: [
       { label: l('Land area', 'জমির পরিমাণ'), value: l('28 bigha', '২৮ বিঘা') },
-      { label: l('Total plots', 'মোট প্লট'), value: l('80 in 2 blocks', '২ ব্লকে ৮০টি') },
+      { label: l('Total plots', 'মোট প্লট'), value: l('60 in 2 blocks', '২ ব্লকে ৬০টি') },
       { label: l('Roads', 'রাস্তা'), value: l('25 ft', '২৫ ফুট') },
       { label: l('Booking', 'বুকিং'), value: l('Open in 2026', '২০২৬ সালে চালু') },
     ],

@@ -36,6 +36,7 @@ Next.js 16 + Payload CMS 3 + PostgreSQL (Neon). Copied from the Pushpo Homes web
 
 ## Demo data
 - `npm run seed` (`scripts/seed.ts`, data `scripts/seed-data.ts`, pages `seed-home.ts` / `seed-pages.ts` / `seed-more.ts`, generated land projects `seed-extra.ts`, `-- --properties=N`, default 9). Remove with `npm run seed:remove` (`-- --all`, `-- --dry-run`). `npm run user:password` sets an admin password.
+- Plot map limit: max 6 rows × 6 columns per block (tab). Database is in Neon us-east-2 (slow from Dhaka): the dev table check takes ~5 min; seed with `$env:PAYLOAD_MIGRATING='true'; npm run seed` when the tables already exist, and don't edit collection/global config while a seed runs (deadlock).
 - One template (Land), three sizes (3 / 5 / 10 katha, ৳9.5 Lakh per katha), three detailed projects: Green Valley (`green-valley`, ready), Lake View (`lake-view`, under development), Riverside (`riverside`, launching).
 - **Placeholders the owner must replace:** phone numbers (+880 1700-00000x), `info@pushpodhara.com` and other emails, office addresses, prices, project facts, testimonials.
 

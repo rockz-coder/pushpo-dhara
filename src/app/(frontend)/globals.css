@@ -231,7 +231,7 @@ html[data-theme='light'] body {
 }
 
 /* ------------------------------------------------------------------
-   Pushpo design tokens — Phase 2: deep wine + logo red on warm linen
+   Pushpo design tokens (kept for Pushpodhara) — deep wine + red on warm linen
    (Bay Icon layout, owner-approved draft in project-sources/home-wine-red).
    The class names stay "ge-*" (shared code), e.g. bg-ge-ink, text-ge-gold.
      ge-ink   = dark wine (text, dark sections)   ge-navy = deepest wine (footer)

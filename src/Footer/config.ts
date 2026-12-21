@@ -45,7 +45,7 @@ export const Footer: GlobalConfig = {
                   label: 'Heading',
                   localized: true,
                   defaultValue:
-                    'Construction photos, launch prices and handover news, once a month.',
+                    'Site photos, launch prices and registry news, once a month.',
                 },
                 {
                   type: 'row',

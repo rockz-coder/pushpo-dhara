@@ -2,7 +2,7 @@
 
 | Phase | What | Status | Tag |
 |---|---|---|---|
-| 1 | New land-only site from the Pushpo Homes code (Bay Icon layout, wine + red), GCL Phase 13 site tour, Pushpodhara logo, land home page, land demo seed | In progress | `phase-1` |
+| 1 | New land-only site from the Pushpo Homes code (Bay Icon layout, wine + red), GCL Phase 13 site tour, Pushpodhara logo, land home page, land demo seed | Done | `phase-1` |
 
 ## Phase 1 — Pushpodhara setup (land only)
 
@@ -24,6 +24,11 @@
 **Assumptions / notes**
 - Phone numbers, emails (`info@pushpodhara.com` …), office addresses, prices, project facts and testimonials are **placeholders** — replace them in the admin.
 - Demo photos are the GCL demo photos (an aerial photo, a master plan, a villa, a family) until real land photos are added.
+
+**After the first run (database connected)**
+- Seed checked on the real database: 12 land projects + 10 pages. Plot maps redrawn to fit the builder (max 6 rows × 6 columns per block): Green Valley 120 plots in 4 blocks, Lake View 120 in 4 blocks, Riverside 60 in 2 blocks.
+- Fixed: Status filter counts on `/projects` (status now read for land), "plots left" on home cards, breadcrumb "Land projects", flat photos removed from the land galleries.
+- The database is far away (Neon us-east-2), so the first start takes ~5 minutes (table check). If the dev server already made the tables, run the seed without the table check: PowerShell `$env:PAYLOAD_MIGRATING='true'; npm run seed`.
 
 ---
 

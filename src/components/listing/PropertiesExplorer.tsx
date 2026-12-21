@@ -429,8 +429,9 @@ export const PropertiesExplorer: React.FC<Props> = ({
             Home
           </Link>{' '}
           <span aria-hidden="true">/</span>{' '}
+          {/* Pushpodhara: land wording */}
           <span aria-current="page" className="font-semibold text-ge-ink">
-            Properties
+            Land projects
           </span>
         </nav>
         <div className="mt-[18px] flex flex-wrap items-end justify-between gap-6">

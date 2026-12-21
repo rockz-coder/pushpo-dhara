@@ -320,7 +320,8 @@ const SliderCard: React.FC<{ card: ListingCard }> = ({ card }) => {
         )}
         <span className="absolute bottom-[18px] right-[18px] rounded-full bg-[rgba(43,16,21,.85)] px-[13px] py-[7px] text-[13px] font-extrabold text-white">
           {card.availableCount > 0
-            ? `${card.availableCount} ${card.availableCount === 1 ? 'flat' : 'flats'} left`
+            // Pushpodhara: plots, not flats
+            ? `${card.availableCount} ${card.availableCount === 1 ? 'plot' : 'plots'} left`
             : 'Sold out'}
         </span>
       </Link>

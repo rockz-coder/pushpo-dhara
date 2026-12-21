@@ -17,7 +17,7 @@ import { draftMode } from 'next/headers'
 import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
-// Pushpo fonts (Phase 2): Playfair Display headings (matches "The Art of Living"), Manrope text.
+// Pushpo fonts (Phase 2): Playfair Display headings, Manrope text — kept for Pushpodhara.
 const playfair = Playfair_Display({
   subsets: ['latin'],
   weight: ['500', '600'],

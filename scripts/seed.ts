@@ -465,13 +465,13 @@ const run = async () => {
     b: string,
     c: string,
   ): (string[] | 'ROAD')[] => [
-    [`${a}*`, a, a, a, a, a, a, `${a}*`],
-    [b, b, b, b, b, b, b, b],
+    // Pushpodhara: the builder allows at most 6 rows x 6 columns per tab → 30 plots per block
+    [`${a}*`, a, a, a, a, `${a}*`],
+    [b, b, b, b, b, b],
     'ROAD',
-    [c, c, c, c, c, c, c, c],
-    [`${a}*`, a, a, a, a, a, a, `${a}*`],
-    'ROAD',
-    [b, b, b, b, b, b, b, b],
+    [c, c, c, c, c, c],
+    [`${a}*`, a, a, a, a, `${a}*`],
+    [b, b, b, b, b, b],
   ]
   // 120 plots: 48 available, 12 reserved, 60 sold (pattern of 10)
   const gvPattern = ['sold', 'available', 'sold', 'available', 'reserved', 'sold', 'available', 'sold', 'available', 'sold']
@@ -498,16 +498,15 @@ const run = async () => {
             name: 'Block C',
             prefix: 'C',
             rows: [
-              ['land-10*', 'land-10', 'land-10!', 'land-10', 'land-10', 'land-10', 'land-10', 'land-10*'],
-              ['land-5', 'land-5', 'land-5', 'land-5', 'land-5', 'land-5', 'land-5', 'land-5'],
+              ['land-10*', 'land-10', 'land-10!', 'land-10', 'land-10', 'land-10*'],
+              ['land-5', 'land-5', 'land-5', 'land-5', 'land-5', 'land-5'],
               'ROAD',
-              ['land-3', 'land-3', 'land-3', 'road', 'road', 'land-3', 'land-3', 'land-3'],
-              ['land-5*', 'land-5', 'land-5', 'land-5', 'land-5', 'land-5', 'land-5', 'land-5*'],
-              'ROAD',
-              ['land-3', 'land-3', 'land-3', 'land-3', 'land-3', 'land-3', 'land-3', 'land-3'],
-              ['land-3', 'land-3', '-', '-', 'land-3', 'land-3', 'land-3', 'land-3'],
+              ['land-3', 'land-3', 'land-3', 'land-3', 'land-3', 'land-3'],
+              ['land-5*', 'land-5', 'land-5', 'land-5', 'land-5', 'land-5*'],
+              ['land-3', 'land-3', 'land-3', 'land-3', 'land-3', 'land-3'],
             ],
           },
+          { name: 'Block D', prefix: 'D', rows: block('land-5', 'land-3', 'land-5') },
         ],
         gvPattern,
       ),
@@ -540,6 +539,7 @@ const run = async () => {
           { name: 'North block', prefix: 'N', rows: block('land-3', 'land-5', 'land-3') },
           { name: 'Lake block', prefix: 'L', rows: block('land-5', 'land-3', 'land-5') },
           { name: 'South block', prefix: 'S', rows: block('land-3', 'land-3', 'land-5') },
+          { name: 'West block', prefix: 'W', rows: block('land-5', 'land-5', 'land-3') },
         ],
         lvPattern,
       ),
@@ -547,7 +547,7 @@ const run = async () => {
   )
   log(`property: Lake View (id ${lakeView.id}) — plots under development`)
 
-  // 80 plots, all open (launching)
+  // 60 plots, all open (launching)
   const riverside = await upsert(
     payload,
     'projects',

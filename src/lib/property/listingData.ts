@@ -4,7 +4,13 @@ import { cache } from 'react'
 
 import type { Media } from '@/payload-types'
 
-import { type BaseType, type PlotStatus, type ProjectStatus, yearFromText } from './constants'
+import {
+  type BaseType,
+  type PlotStatus,
+  type ProjectStatus,
+  SITE_BASE_TYPE,
+  yearFromText,
+} from './constants'
 import { type CategoryDefaults, countSection, normalizeSection, usedCategoryIds } from './section'
 
 /** One card on the All properties page (plain data, safe to pass to client components). */
@@ -16,7 +22,7 @@ export type ListingCard = {
   location: string | null
   image: Media | null
   baseType: BaseType | null
-  /** Flats only */
+  /** Pushpodhara: projects of the site's own type (land) */
   status: ProjectStatus | null
   /** Lowest price of an AVAILABLE plot / flat (null when unknown) */
   minPrice: number | null
@@ -107,7 +113,8 @@ export const getListingCards = cache(async (): Promise<ListingCard[]> => {
       location: doc.location || null,
       image: doc.featuredImage && typeof doc.featuredImage === 'object' ? doc.featuredImage : null,
       baseType,
-      status: baseType === 'flat' ? ((doc.projectStatus as ProjectStatus) ?? null) : null,
+      // Pushpodhara: status belongs to the site's own type (land)
+      status: baseType === SITE_BASE_TYPE ? ((doc.projectStatus as ProjectStatus) ?? null) : null,
       minPrice: counts.minPrice,
       startingPrice: doc.startingPrice || null,
       availableCount: counts.availableCount,
