@@ -35,6 +35,17 @@ export const demoImages = {
   },
   tower: { file: 'tower.jpg', fallback: 'image-post1.webp', alt: 'Demo · tower at sunset' },
   family: { file: 'family.jpg', fallback: 'image-post3.webp', alt: 'Demo · a family at home' },
+  // Pushpodhara: two more land photos (Unsplash, free licence) for galleries and cards
+  fields: {
+    file: 'fields.jpg',
+    fallback: 'image-hero1.webp',
+    alt: 'Demo · green fields divided into plots',
+  },
+  landfill: {
+    file: 'landfill.jpg',
+    fallback: 'image-hero1.webp',
+    alt: 'Demo · land being prepared for plots',
+  },
 } as const
 export type ImageKey = keyof typeof demoImages
 
@@ -338,7 +349,7 @@ export const landSections = [
         size: 'normal',
       },
       {
-        image: img('masterplan'),
+        image: img('fields'),
         caption: l('Lake park and road layout', 'লেক পার্ক ও রাস্তার নকশা'),
         tag: tagRef('exterior'),
         size: 'normal',
@@ -356,7 +367,7 @@ export const landSections = [
         size: 'wide',
       },
       {
-        image: img('aerial'),
+        image: img('landfill'),
         caption: l('Demarcated plots ready for handover', 'হস্তান্তরের জন্য প্রস্তুত সীমানা চিহ্নিত প্লট'),
         tag: tagRef('handover'),
         size: 'normal',
@@ -396,7 +407,7 @@ export const landSections = [
           'DESCO-approved electricity and water lines installed before paving — no road cutting later.',
           'রাস্তা পাকার আগেই ডেসকো অনুমোদিত বিদ্যুৎ ও পানির লাইন — পরে রাস্তা কাটতে হবে না।',
         ),
-        photo: img('masterplan'),
+        photo: img('landfill'),
       },
       {
         title: l('Land filling & compaction', 'মাটি ভরাট ও কম্প্যাকশন'),
@@ -645,13 +656,13 @@ export const greenValleyGallery = {
       size: 'normal',
     },
     {
-      image: img('aerial'),
+      image: img('landfill'),
       caption: l('Road paving, Oct 2026', 'রাস্তা পাকা, অক্টোবর ২০২৬'),
       tag: tagRef('construction'),
       size: 'normal',
     },
     {
-      image: img('masterplan'),
+      image: img('fields'),
       caption: l('Lake park and road layout', 'লেক পার্ক ও রাস্তার নকশা'),
       tag: tagRef('exterior'),
       size: 'normal',
@@ -669,7 +680,7 @@ export const greenValleyGallery = {
       size: 'wide',
     },
     {
-      image: img('aerial'),
+      image: img('fields'),
       caption: l('Demarcated plots ready for handover', 'হস্তান্তরের জন্য প্রস্তুত প্লট'),
       tag: tagRef('handover'),
       size: 'normal',
@@ -776,7 +787,7 @@ export const lakeViewSections = [
           '30-ft roads being paved; side drains 60% done.',
           '৩০ ফুট রাস্তা পাকা হচ্ছে; পাশের ড্রেন ৬০% সম্পন্ন।',
         ),
-        photo: img('masterplan'),
+        photo: img('landfill'),
       },
       {
         title: l('Power line & handover', 'বিদ্যুৎ লাইন ও হস্তান্তর'),

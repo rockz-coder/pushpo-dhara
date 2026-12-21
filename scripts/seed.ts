@@ -555,7 +555,7 @@ const run = async () => {
     {
       ...riversideDetails,
       slug: 'riverside',
-      featuredImage: { __img: 'villa' },
+      featuredImage: { __img: 'fields' },
       propertyType: types.land,
       sections: riversideSections,
     },

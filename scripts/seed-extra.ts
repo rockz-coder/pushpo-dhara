@@ -29,7 +29,7 @@ const POOL: { en: string; bn: string; area: [string, string] }[] = [
   { en: 'Airport View', bn: 'এয়ারপোর্ট ভিউ', area: ['Uttarkhan, Dhaka', 'উত্তরখান, ঢাকা'] },
 ]
 
-const IMAGES: ImageKey[] = ['aerial', 'masterplan', 'villa']
+const IMAGES: ImageKey[] = ['aerial', 'fields', 'masterplan', 'landfill', 'villa']
 const STATUSES = ['ready', 'construction', 'upcoming'] as const
 
 const MONTHS: [string, string][] = [

@@ -27,6 +27,7 @@
 
 **After the first run (database connected)**
 - Seed checked on the real database: 12 land projects + 10 pages. Plot maps redrawn to fit the builder (max 6 rows × 6 columns per block): Green Valley 120 plots in 4 blocks, Lake View 120 in 4 blocks, Riverside 60 in 2 blocks.
+- Sharp photos: the demo photos were tiny (≈385 px). Now 2400 px: 4 free Unsplash land photos (aerial with marked plots, top view of new roads, paddy fields, land preparation) + the GCL villa/family photos. `npm run seed:images` puts the files from `.seed-images/` into the existing demo Media items (same ids, every page keeps its image).
 - Fixed: Status filter counts on `/projects` (status now read for land), "plots left" on home cards, breadcrumb "Land projects", flat photos removed from the land galleries.
 - The database is far away (Neon us-east-2), so the first start takes ~5 minutes (table check). If the dev server already made the tables, run the seed without the table check: PowerShell `$env:PAYLOAD_MIGRATING='true'; npm run seed`.
 
