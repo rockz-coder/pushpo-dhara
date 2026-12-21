@@ -200,7 +200,8 @@ const stats = [
  * Owner: every land project uses the SAME open-space tour for now; change the link per
  * property in its Page Sections (Virtual tour) when real tours are made.
  */
-export const DEMO_TOUR_LAND = 'https://my.matterport.com/show/?m=SxQL3iGyoDo'
+// Owner's choice (2026-12-22): Matterport "J&G Lawn & Garden – O'Hara Landscape" (outdoor, Pro3)
+export const DEMO_TOUR_LAND = 'https://my.matterport.com/show/?m=y6AcARyqVDm'
 
 export const landTour = {
   blockType: 'virtualTour',
