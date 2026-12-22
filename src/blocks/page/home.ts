@@ -30,6 +30,25 @@ export const GeHomeHeroBlock: Block = {
   interfaceName: 'GeHomeHeroBlock',
   labels: { singular: 'Big hero with search', plural: 'Big heroes with search' },
   fields: [
+    // Pushpodhara: new hero design (HomeHeroNew.tsx); unticked = the classic hero
+    {
+      name: 'newDesign',
+      type: 'checkbox',
+      label: 'Use the new hero design',
+      admin: {
+        description:
+          'Ticked = aerial photo with marked plots and a wine text box. Unticked = the classic hero (large photo with the text on top).',
+      },
+    },
+    {
+      name: 'hidePlots',
+      type: 'checkbox',
+      label: 'Hide the drawn plots on the photo (new design)',
+      admin: {
+        description:
+          'The dashed plots are drawn for the demo aerial photo. Tick this when you use your own photo.',
+      },
+    },
     {
       name: 'image',
       type: 'upload',

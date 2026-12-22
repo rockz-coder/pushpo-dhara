@@ -1802,6 +1802,14 @@ export interface GeTextBlock {
  * via the `definition` "GeHomeHeroBlock".
  */
 export interface GeHomeHeroBlock {
+  /**
+   * Ticked = aerial photo with marked plots and a wine text box. Unticked = the classic hero (large photo with the text on top).
+   */
+  newDesign?: boolean | null;
+  /**
+   * The dashed plots are drawn for the demo aerial photo. Tick this when you use your own photo.
+   */
+  hidePlots?: boolean | null;
   image: number | Media;
   eyebrow?: string | null;
   /**
@@ -3025,6 +3033,8 @@ export interface GeTextBlockSelect<T extends boolean = true> {
  * via the `definition` "GeHomeHeroBlock_select".
  */
 export interface GeHomeHeroBlockSelect<T extends boolean = true> {
+  newDesign?: T;
+  hidePlots?: T;
   image?: T;
   eyebrow?: T;
   heading?: T;
@@ -4235,13 +4245,16 @@ export interface Header {
       }[]
     | null;
   /**
-   * The panel that opens from the "Projects" menu item. Later this can list properties automatically.
+   * The panel that opens from the "Projects" menu item. It lists your published projects automatically.
    */
   projectsMenu?: {
     eyebrow?: string | null;
     heading?: string | null;
     linkLabel?: string | null;
     linkUrl?: string | null;
+    /**
+     * Leave empty = your published projects are listed automatically. Add cards only to show your own list instead.
+     */
     items?:
       | {
           image?: (number | null) | Media;
