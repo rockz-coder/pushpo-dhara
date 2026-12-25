@@ -122,6 +122,22 @@ export const Pages: CollectionConfig<'pages'> = {
         position: 'sidebar',
       },
     },
+    {
+      // Pushpodhara: a complete other look for the home page (src/components/homeLand)
+      name: 'homeDesign',
+      type: 'select',
+      label: 'Home page design',
+      defaultValue: 'standard',
+      options: [
+        { label: 'Standard page', value: 'standard' },
+        { label: 'Survey map (one plot, from field to house)', value: 'land' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description:
+          'Only for home pages. The sections, texts, photos and prices stay the same; this changes how they look.',
+      },
+    },
     slugField(),
     demoField, // Goldeneye: marks pages made by `npm run seed`
     {

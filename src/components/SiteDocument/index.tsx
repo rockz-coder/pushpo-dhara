@@ -1,7 +1,7 @@
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import { Hind_Siliguri, Manrope, Playfair_Display } from 'next/font/google'
+import { Anek_Bangla, Hind_Siliguri, Manrope, Playfair_Display } from 'next/font/google'
 import { draftMode } from 'next/headers'
 import React from 'react'
 
@@ -15,6 +15,7 @@ import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 
 import '@/app/(frontend)/globals.css'
+import '@/app/(frontend)/home-land.css' // Pushpodhara: home design "Survey map"
 
 // Pushpo fonts (Phase 2): Playfair Display headings, Manrope text — kept for Pushpodhara.
 const playfair = Playfair_Display({
@@ -29,6 +30,15 @@ const manrope = Manrope({
   weight: 'variable',
   variable: '--font-manrope',
   display: 'swap',
+})
+// The home design "Survey map": one letter family for Bangla and English
+const anek = Anek_Bangla({
+  subsets: ['bengali', 'latin'],
+  weight: 'variable',
+  axes: ['wdth'],
+  variable: '--font-anek',
+  display: 'swap',
+  preload: false,
 })
 const hind = Hind_Siliguri({
   subsets: ['bengali', 'latin'],
@@ -59,6 +69,7 @@ export async function SiteDocument({
         playfair.variable,
         manrope.variable,
         hind.variable,
+        anek.variable,
       )}
       data-locale={locale}
       lang={htmlLang(locale)}

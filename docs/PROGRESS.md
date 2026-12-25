@@ -300,6 +300,12 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - To get the old hero back with its own text and photo: Admin → Pages → Home → Versions → open the older version → Restore. Git tag of the code before the change: `hero-before-redesign`.
 - `npm run hero:new` saves the new hero as a draft, `npm run hero:new -- --publish` publishes it.
 
+## Second home page: "Survey map"
+- New page **Home 2** (`/home-2`) with its own design. Everything is about one plot: red land map, the three places around Dhaka, plot sizes to scale (1 katha = 720 sq ft), one plot from rice field to house, installments that fill the plot. All drawings are SVG in `drawings.tsx` (no 3D library). Font Anek Bangla for both languages. Places on the Dhaka map are found by words in a project's Location (`AREAS`). Works at /home-2 and /bn/home-2.
+- Admin: **Pages → Home 2** (texts, photos), sidebar **Home page design** (Standard page / Survey map).
+- Put it in a database: `npm run dev` once (adds the new field), then `npm run home:land` (draft) or `npm run home:land -- --publish`. It copies the sections of the Home page; run again = nothing changes.
+- The first home page and all other pages are unchanged. Not on the live site yet: waits for the owner's review.
+
 ## Not built yet (plan the next steps)
 - **Front end**: header over the home hero (transparent header); floating WhatsApp / back-to-top buttons; other pages (Services, NRB desk, Careers …) — they can be built from the page blocks.
 - **Forms and leads**: newsletter, site-visit booking, email notifications for the property forms (needs an email service).
