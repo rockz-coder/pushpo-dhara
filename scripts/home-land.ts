@@ -152,6 +152,11 @@ const run = async () => {
         : b,
     )
 
+  // after `npm run home:switch` this page is the Home page itself
+  if ((await find('home'))?.homeDesign === 'land') {
+    console.log('This page is the Home page now, nothing to add.')
+    process.exit(0)
+  }
   const old = await find('home-2')
   if (old && drawn(old.layout).some((b, i) => b !== old.layout[i])) {
     await payload.update({

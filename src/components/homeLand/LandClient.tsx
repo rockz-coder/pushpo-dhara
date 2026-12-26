@@ -1,5 +1,6 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
 
 import { LanguageSwitch } from '@/Header/Component.client'
@@ -19,6 +20,7 @@ export const LandHeader: React.FC<{
 }> = ({ links, phone, cta }) => {
   const t = useT()
   const locale = useLocale()
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -60,7 +62,7 @@ export const LandHeader: React.FC<{
       </nav>
       <div className="pd-hd-r">
         <div className="pd-lang">
-          <LanguageSwitch locale={locale} pathname={locale === 'bn' ? '/bn/home-2' : '/home-2'} />
+          <LanguageSwitch locale={locale} pathname={pathname} />
         </div>
         {cta?.label && cta.url && (
           <Link className="pd-btn" href={cta.url}>
