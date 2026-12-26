@@ -15,8 +15,17 @@ import { linkHref, telHref } from '@/utilities/linkHref'
 
 import { type ButtonItem, linkProps } from '../pageBlocks/buttons'
 import { asMedia, HeadingText, Paragraphs } from '../pageBlocks/text'
-import { DhakaMap, HeroMap, LandScene, placeOf } from './drawings'
-import { FridayCard, Journey, LandHeader, MapList, PayPlot, SizeScale, TourBox } from './LandClient'
+import { DhakaMap, HeroMap, LandScene, placeOf, RoadHome } from './drawings'
+import {
+  Checks,
+  FridayCard,
+  HeroZoom,
+  LandHeader,
+  MapTrip,
+  PayPlot,
+  SizeScale,
+  TourBox,
+} from './LandClient'
 
 /*
  * Pushpodhara: home design "Survey map" (Pages → sidebar "Home page design").
@@ -55,6 +64,9 @@ const Buttons: React.FC<{ items?: ButtonItem[] | null }> = ({ items }) => {
   ) : null
 }
 
+/** "A · B" reads better as "A, B" */
+const commas = (s?: string | null) => (s || '').replace(/ · /g, ', ')
+
 const slugOf = (v: unknown) =>
   v && typeof v === 'object' && 'slug' in v ? ((v as Project).slug ?? null) : null
 
@@ -64,7 +76,10 @@ const STATUS_BN: Record<string, string> = {
   upcoming: 'আসছে',
 }
 
-const Places: React.FC<{ block: Block<'geProjects'>; locale: Locale }> = async ({ block, locale }) => {
+const Places: React.FC<{ block: Block<'geProjects'>; locale: Locale }> = async ({
+  block,
+  locale,
+}) => {
   const t = pick(locale)
   const cards = await getListingCards(locale)
   const chosen = (block.properties || []).map(slugOf).filter(Boolean)
@@ -76,34 +91,48 @@ const Places: React.FC<{ block: Block<'geProjects'>; locale: Locale }> = async (
     return p ? [{ slug: c.slug, title: c.title, x: p[0], y: p[1] }] : []
   })
   return (
-    <section className="pd-sec pd-where">
-      <H2 text={block.heading} />
-      <MapList map={<DhakaMap locale={locale} pins={pins} />}>
-        {list.map((c) => (
-          <li data-project={c.slug} key={c.id}>
+    <section className="pd-where">
+      <MapTrip
+        head={<H2 text={block.heading} />}
+        map={<DhakaMap locale={locale} pins={pins} />}
+        pins={list.map(
+          (c) => pins.find((p) => p.slug === c.slug) || { slug: c.slug, x: 450, y: 410 },
+        )}
+      >
+        {list.map((c, i) => (
+          <li data-n={i + 1} key={c.id}>
             <Link href={`/projects/${c.slug}`}>
               <span className="pd-pic">
                 {c.image && (
-                  <Media fill imgClassName="pd-cover" resource={c.image} size="(max-width: 900px) 90vw, 420px" />
+                  <Media
+                    fill
+                    imgClassName="pd-cover"
+                    resource={c.image}
+                    size="(max-width: 900px) 92vw, 620px"
+                  />
+                )}
+                {c.status && (
+                  <span className="pd-flag">
+                    {t(
+                      projectStatusOptions.find((o) => o.value === c.status)?.label || '',
+                      STATUS_BN[c.status] || '',
+                    )}
+                  </span>
                 )}
               </span>
               <span className="pd-what">
                 <b>{c.title}</b>
-                <span>{c.location}</span>
                 <strong>
                   {c.minPrice
                     ? t(`From ${formatTaka(c.minPrice)}`, `${formatTaka(c.minPrice)} থেকে`)
                     : c.startingPrice || t('Price on request', 'দাম জানতে ফোন করুন')}
                 </strong>
-                <span>
-                  {c.status &&
-                    t(
-                      projectStatusOptions.find((o) => o.value === c.status)?.label || '',
-                      STATUS_BN[c.status] || '',
-                    )}
-                  {c.availableCount > 0 &&
-                    t(`, ${c.availableCount} plots left`, `, ${c.availableCount}টি প্লট বাকি`)}
-                </span>
+                <span>{commas(c.location)}</span>
+                {c.availableCount > 0 && (
+                  <span>
+                    {t(`${c.availableCount} plots left`, `${c.availableCount}টি প্লট বাকি`)}
+                  </span>
+                )}
               </span>
             </Link>
           </li>
@@ -115,22 +144,22 @@ const Places: React.FC<{ block: Block<'geProjects'>; locale: Locale }> = async (
             </Link>
           </li>
         )}
-      </MapList>
+      </MapTrip>
     </section>
   )
 }
 
-const Section: React.FC<{ block: LayoutBlock; locale: Locale; offer?: string | null; tagline?: string | null }> = ({
-  block,
-  locale,
-  offer,
-  tagline,
-}) => {
+const Section: React.FC<{
+  block: LayoutBlock
+  locale: Locale
+  offer?: string | null
+  tagline?: string | null
+}> = ({ block, locale, offer, tagline }) => {
   const t = pick(locale)
   switch (block.blockType) {
     case 'geHomeHero':
       return (
-        <section className="pd-hero">
+        <HeroZoom>
           <HeroMap locale={locale} />
           <div className="pd-hero-t">
             <h1>
@@ -142,14 +171,14 @@ const Section: React.FC<{ block: LayoutBlock; locale: Locale; offer?: string | n
             <Buttons items={block.buttons} />
           </div>
           {offer && <p className="pd-offer">{offer}</p>}
-        </section>
+        </HeroZoom>
       )
     case 'geProjects':
       return <Places block={block} locale={locale} />
     case 'geFlatSizes': {
       const sizes = block.sizes || []
       return (
-        <section className="pd-sec pd-big">
+        <section className="pd-big">
           <SizeScale
             sizes={sizes.map((s) => ({
               size: s.size,
@@ -159,11 +188,17 @@ const Section: React.FC<{ block: LayoutBlock; locale: Locale; offer?: string | n
               url: s.url ?? null,
               facts: (s.facts || []).map((f) => ({
                 // "30 ft" and "৳47L" in Bangla words
-                value: locale === 'bn' ? (f.value || '').replace(/ ?ft$/, ' ফুট').replace(/L$/, ' লাখ') : f.value || '',
+                value:
+                  locale === 'bn'
+                    ? (f.value || '').replace(/ ?ft$/, ' ফুট').replace(/L$/, ' লাখ')
+                    : f.value || '',
                 label: f.label || '',
               })),
             }))}
-            start={Math.max(0, sizes.findIndex((s) => s.highlight))}
+            start={Math.max(
+              0,
+              sizes.findIndex((s) => s.highlight),
+            )}
           >
             <H2 text={block.heading} />
           </SizeScale>
@@ -173,23 +208,20 @@ const Section: React.FC<{ block: LayoutBlock; locale: Locale; offer?: string | n
     case 'geSteps':
       return (
         <section className="pd-check">
-          <Journey
-            panels={[
-              <H2 key="h" text={block.heading} />,
-              ...(block.steps || []).slice(0, 4).map((s, i) => (
-                <React.Fragment key={s.id || i}>
-                  <h3>{s.title}</h3>
-                  <Paragraphs text={s.text} />
-                </React.Fragment>
-              )),
-              <React.Fragment key="end">
+          <Checks
+            end={
+              <>
                 <h3>{tagline || t('Then you build.', 'তারপর বাড়ি।')}</h3>
                 <p>
                   <b className="pd-num">{block.badgeValue}</b> {block.badgeText}
                 </p>
-              </React.Fragment>,
-            ]}
+              </>
+            }
+            head={<H2 text={block.heading} />}
             scene={<LandScene locale={locale} />}
+            steps={(block.steps || [])
+              .slice(0, 4)
+              .map((s) => ({ title: s.title, text: <Paragraphs text={s.text} /> }))}
           />
         </section>
       )
@@ -219,20 +251,30 @@ const Section: React.FC<{ block: LayoutBlock; locale: Locale; offer?: string | n
       const image = asMedia(block.tourImage)
       const url = (block.tourUrl || '').trim()
       return (
-        <section className="pd-sec pd-look" id="site-tour">
-          <div className="pd-look-t">
-            <H2 text={block.heading} />
-            <Paragraphs text={block.text} />
-          </div>
-          {/^https:\/\//.test(url) && (
-            <TourBox label={block.tourLabel || t('360° site tour', '৩৬০° সাইট ট্যুর')} url={url}>
-              {image && <Media fill imgClassName="pd-cover" resource={image} size="100vw" />}
+        <section className="pd-look" id="site-tour">
+          {/^https:\/\//.test(url) ? (
+            <TourBox
+              label={block.tourLabel || t('360° site tour', '৩৬০° সাইট ট্যুর')}
+              url={url}
+              words={
+                <>
+                  <H2 text={block.heading} />
+                  <Paragraphs text={block.text} />
+                </>
+              }
+            >
+              {image && <Media fill imgClassName="pd-cover" resource={image} size="110vw" />}
             </TourBox>
+          ) : (
+            <div className="pd-look-t">
+              <H2 text={block.heading} />
+              <Paragraphs text={block.text} />
+            </div>
           )}
           {block.quote && (
             <blockquote>
               <p>{block.quote}</p>
-              {block.quoteBy && <cite>{block.quoteBy}</cite>}
+              {block.quoteBy && <cite>{commas(block.quoteBy)}</cite>}
             </blockquote>
           )}
         </section>
@@ -249,6 +291,7 @@ const Section: React.FC<{ block: LayoutBlock; locale: Locale; offer?: string | n
             </div>
             <Buttons items={block.links} />
           </div>
+          <RoadHome locale={locale} />
         </section>
       )
     case 'geStats':
@@ -263,7 +306,10 @@ const Section: React.FC<{ block: LayoutBlock; locale: Locale; offer?: string | n
   }
 }
 
-export const HomeLand: React.FC<{ blocks: LayoutBlock[]; locale: Locale }> = async ({ blocks, locale }) => {
+export const HomeLand: React.FC<{ blocks: LayoutBlock[]; locale: Locale }> = async ({
+  blocks,
+  locale,
+}) => {
   const [header, footer] = await Promise.all([
     getCachedGlobal('header', 1, locale)(),
     getCachedGlobal('footer', 1, locale)(),
