@@ -14,6 +14,7 @@
 import path from 'path'
 
 import config from '@payload-config'
+import { head } from '@vercel/blob'
 import { getPayload } from 'payload'
 
 import type { Page } from '@/payload-types'
@@ -65,6 +66,24 @@ const copy = (v: unknown): unknown =>
         )
       : v
 
+/** Uploads to Vercel Blob go on in the background: wait until every file is really there. */
+const uploaded = async (names: (string | null | undefined)[]) => {
+  const token = process.env.BLOB_READ_WRITE_TOKEN
+  if (!token) return
+  const missing = new Set(names.filter((n): n is string => Boolean(n)))
+  for (let i = 0; i < 120 && missing.size; i++) {
+    for (const name of missing) {
+      const there = await head(name, { token }).then(
+        () => true,
+        () => false,
+      )
+      if (there) missing.delete(name)
+    }
+    if (missing.size) await new Promise((r) => setTimeout(r, 2000))
+  }
+  if (missing.size) throw new Error(`Not in Blob: ${[...missing].join(', ')}`)
+}
+
 const run = async () => {
   const payload = await getPayload({ config })
   const find = async (slug: string, locale: 'en' | 'bn' = 'en') =>
@@ -101,6 +120,7 @@ const run = async () => {
       locale: 'bn',
       context,
     })
+    await uploaded([made.filename, ...Object.values(made.sizes || {}).map((s) => s?.filename)])
     console.log(`Picture added: ${alt}`)
     return made.id
   }
