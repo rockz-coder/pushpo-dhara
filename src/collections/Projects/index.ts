@@ -100,6 +100,17 @@ export const Projects: CollectionConfig<'projects'> = {
               relationTo: 'media',
               admin: { description: 'Hero background and listing card image.' },
             },
+            // Pushpodhara: picture for the home design "Survey map" (src/components/homeLand)
+            {
+              name: 'homePicture',
+              type: 'upload',
+              label: 'Picture for the "Survey map" home page',
+              relationTo: 'media',
+              admin: {
+                description:
+                  'Optional. A drawn picture that fits that page (about 2400 × 1800 px). Empty = the featured image is shown.',
+              },
+            },
             {
               name: 'propertyType',
               type: 'relationship',

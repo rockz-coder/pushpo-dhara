@@ -354,7 +354,7 @@ body:has(.pd) .ge-footer {
 }
 .pd-trip {
   display: grid;
-  grid-template-columns: 57% minmax(0, 1fr);
+  grid-template-columns: 52% minmax(0, 1fr);
 }
 .pd-trip-m {
   --mx: 0px;
@@ -366,30 +366,29 @@ body:has(.pd) .ge-footer {
   overflow: hidden;
 }
 .pd-trip-t {
-  padding: 0 var(--pad) 0 clamp(28px, 4vw, 72px);
+  --in: clamp(28px, 4vw, 72px);
 }
 .pd-trip-h {
   display: flex;
   align-items: center;
-  min-height: 58vh;
+  min-height: 57vh;
+  padding: 0 var(--pad) 0 var(--in);
 }
-.pd-trip-t li:not(.pd-all) {
-  display: flex;
-  align-items: center;
-  min-height: 84vh;
-}
+/* the picture fills its half of the screen, the words stand below it */
 .pd-trip-t li:not(.pd-all) a {
-  display: block;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 80px);
+  min-height: 520px;
   text-decoration: none;
 }
-.pd-all {
-  padding-bottom: 11vh !important;
+.pd-trip-t .pd-all {
+  padding: 0 var(--pad) 40px var(--in);
 }
 .pd-pic {
   position: relative;
   display: block;
-  aspect-ratio: 1.24;
+  flex: 1;
   overflow: hidden;
   background: #cfe3a4;
 }
@@ -414,7 +413,7 @@ body:has(.pd) .ge-footer {
   grid-template-columns: 1fr auto;
   gap: 4px 20px;
   align-items: baseline;
-  margin-top: 20px;
+  padding: 26px var(--pad) 34px var(--in);
   font-size: 19px;
   font-weight: 500;
   line-height: 1.35;
@@ -1249,7 +1248,7 @@ body:has(.pd) .ge-footer {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #4a1a22 0%, #4a1a22a6 32%, #4a1a2200 66%);
+  background: linear-gradient(0deg, #4a1a22 0%, #4a1a2299 27%, #4a1a2200 52%);
   pointer-events: none;
 }
 .pd-tour-t {
@@ -1620,21 +1619,22 @@ body:has(.pd) .ge-footer {
     height: 38svh;
   }
   .pd-trip-t {
-    padding: 0 20px;
+    --in: 20px;
   }
   .pd-trip-h {
     min-height: 0;
-    padding: 34px 0 16px;
+    padding: 34px 20px 24px;
   }
-  .pd-trip-t li:not(.pd-all) {
+  .pd-trip-t li:not(.pd-all) a {
+    height: auto;
     min-height: 58svh;
-    padding: 18px 0;
   }
   .pd-pic {
-    aspect-ratio: 1.7;
+    flex: none;
+    aspect-ratio: 1.32;
   }
   .pd-what {
-    margin-top: 12px;
+    padding: 14px 20px 30px;
     font-size: 17px;
   }
   .pd-dhaka text {

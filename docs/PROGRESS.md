@@ -304,6 +304,7 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - New page **Home 2** (`/home-2`) with its own design. Everything is about one plot: red land map, the three places around Dhaka, plot sizes to scale (1 katha = 720 sq ft), one plot from rice field to house, installments that fill the plot. All drawings are SVG in `drawings.tsx` (no 3D library). Font Anek Bangla for both languages. Places on the Dhaka map are found by words in a project's Location (`AREAS`). Works at /home-2 and /bn/home-2.
 - Admin: **Pages → Home 2** (texts, photos), sidebar **Home page design** (Standard page / Survey map).
 - Version 2 (Dec 2026, after the owner's review): every section rebuilt with movement; same texts and blocks, nothing new to fill in the admin. Version 1 = tag `home-land-v1`.
+- Pictures (Dec 2026): the stock photos did not fit, so this page has four own 3D pictures in the same drawing style. Change them in **Projects → a project → Picture for the "Survey map" home page** and in **Pages → Home 2 → 360° section**. `npm run home:land` uploads and sets them (new field, so `npm run dev` once first).
 - Put it in a database: `npm run dev` once (adds the new field), then `npm run home:land` (draft) or `npm run home:land -- --publish`. It copies the sections of the Home page; run again = nothing changes.
 - The first home page and all other pages are unchanged. Not on the live site yet: waits for the owner's review.
 

@@ -103,12 +103,12 @@ const Places: React.FC<{ block: Block<'geProjects'>; locale: Locale }> = async (
           <li data-n={i + 1} key={c.id}>
             <Link href={`/projects/${c.slug}`}>
               <span className="pd-pic">
-                {c.image && (
+                {(c.homePicture || c.image) && (
                   <Media
                     fill
                     imgClassName="pd-cover"
-                    resource={c.image}
-                    size="(max-width: 900px) 92vw, 620px"
+                    resource={(c.homePicture || c.image)!}
+                    size="(max-width: 900px) 100vw, 50vw"
                   />
                 )}
                 {c.status && (

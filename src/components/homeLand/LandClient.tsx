@@ -133,7 +133,7 @@ const useStage = (box: React.RefObject<HTMLElement | null>, first: number, line 
 
 /* ---------------- projects: the map travels to the project you read about ---------------- */
 
-const [MAP_W, MAP_H, NEAR] = [900, 820, 1.75]
+const [MAP_W, MAP_H, NEAR] = [900, 820, 1.58]
 
 export const MapTrip: React.FC<{
   map: React.ReactNode

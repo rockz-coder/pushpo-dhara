@@ -35,7 +35,8 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ['.next/', 'src/payload-types.ts', 'src/payload-generated-schema.ts'],
+    // Pushpodhara: project-sources is git-ignored, not part of the site
+    ignores: ['.next/', 'project-sources/', 'src/payload-types.ts', 'src/payload-generated-schema.ts'],
   },
 ]
 

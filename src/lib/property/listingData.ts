@@ -22,6 +22,8 @@ export type ListingCard = {
   cardLabel: string | null
   location: string | null
   image: Media | null
+  /** Pushpodhara: drawn picture for the home design "Survey map" */
+  homePicture: Media | null
   baseType: BaseType | null
   /** Pushpodhara: projects of the site's own type (land) */
   status: ProjectStatus | null
@@ -57,6 +59,7 @@ export const getListingCards = cache(async (locale: Locale = 'en'): Promise<List
       cardLabel: true,
       location: true,
       featuredImage: true,
+      homePicture: true,
       propertyType: true,
       baseType: true,
       projectStatus: true,
@@ -113,6 +116,7 @@ export const getListingCards = cache(async (locale: Locale = 'en'): Promise<List
       cardLabel: doc.cardLabel || null,
       location: doc.location || null,
       image: doc.featuredImage && typeof doc.featuredImage === 'object' ? doc.featuredImage : null,
+      homePicture: doc.homePicture && typeof doc.homePicture === 'object' ? doc.homePicture : null,
       baseType,
       // Pushpodhara: status belongs to the site's own type (land)
       status: baseType === SITE_BASE_TYPE ? ((doc.projectStatus as ProjectStatus) ?? null) : null,

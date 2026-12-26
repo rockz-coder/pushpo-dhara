@@ -1213,6 +1213,10 @@ export interface Project {
    */
   featuredImage?: (number | null) | Media;
   /**
+   * Optional. A drawn picture that fits that page (about 2400 × 1800 px). Empty = the featured image is shown.
+   */
+  homePicture?: (number | null) | Media;
+  /**
    * The page template. It also decides which chips the plot builder shows.
    */
   propertyType: number | PropertyType;
@@ -3537,6 +3541,7 @@ export interface UsersSelect<T extends boolean = true> {
 export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
   featuredImage?: T;
+  homePicture?: T;
   propertyType?: T;
   baseType?: T;
   projectStatus?: T;
