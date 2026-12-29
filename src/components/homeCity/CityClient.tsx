@@ -262,7 +262,7 @@ export const CityStage: React.FC<{
             const left = x > w - 210
             p.classList.toggle('left', left)
             const wide = (sizes[i] ||= (p.lastElementChild as HTMLElement).offsetWidth)
-            const up = pin.high ? 62 : 0
+            const up = pin.high ? 92 : 0
             const me = [left ? x - wide : x, y - 92 - up, left ? x : x + wide, y - 34 - up]
             const free =
               on &&
