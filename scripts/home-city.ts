@@ -132,6 +132,11 @@ const layout = (photo: Photos, form: number) => [
   },
   {
     blockType: 'geSectors',
+    showHeading: b('The city,\n*sector by sector.*', 'পুরো শহর,\n*সেক্টর ধরে ধরে।*'),
+    showText: b(
+      'Look around each sector by day and in the evening. Prices, places and time to pay are next to the pictures.',
+      'দিনে ও সন্ধ্যায় প্রতিটি সেক্টর ঘুরে দেখুন। ছবির পাশেই আছে দাম, জায়গা আর কিস্তির সময়।',
+    ),
     heading: b('Find the plot\nthat *fits you.*', 'আপনার জন্য\n*মানানসই প্লট।*'),
     sectors: [
       {

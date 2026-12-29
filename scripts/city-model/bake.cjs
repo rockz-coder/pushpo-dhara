@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 /*
  * Paints the ground pictures of the city model (plan colours x soft real light) into public/city/.
  * Only needed after a change in src/components/homeCity/model (plan.json or world.js).
@@ -7,7 +8,7 @@ const http = require('http'), fs = require('fs'), path = require('path')
 const root = path.resolve(__dirname, '../..')
 const need = (m) => { for (const p of [root, 'D:/goldeneye-website', 'D:/The Bay Icon']) try { return require('module').createRequire(p + '/package.json')(m) } catch {} throw new Error(m) }
 const { chromium } = need('playwright'), sharp = need('sharp')
-const SUN = [-0.66, 0.46, 0.4]
+const SUN = [0.83, 0.48, 0.24]
 const TILES = { all: { x0: -6, y0: -2, w: 172, h: 108, px: 4096 }, s1: { x0: 96, y0: 16, w: 62, h: 67, px: 4096 }, s2: { x0: 58, y0: 16, w: 42, h: 71, px: 3000 }, s3: { x0: 0, y0: 17, w: 62, h: 64, px: 4096 } }
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' }
 ;(async () => {

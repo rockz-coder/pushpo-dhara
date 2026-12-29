@@ -16,12 +16,18 @@ import { linkHref, telHref } from '@/utilities/linkHref'
 
 import { type ButtonItem, linkProps } from '../pageBlocks/buttons'
 import { asMedia, HeadingText, Paragraphs } from '../pageBlocks/text'
-import { CityHeader, CityStage, Panels, PlotChooser, WayThere } from './CityClient'
+import { CityHeader, Panels } from './CityClient'
+import { CityStage } from './Explorer'
 import type { Sector } from './money'
+import { Motion } from './Motion'
+import { PlotChooser } from './PlotChooser'
+import { Route } from './Route'
+import { Showcase } from './Showcase'
+import { Wall } from './Wall'
 
 /*
  * Pushpodhara: home design "City model" (Pages → sidebar "Home page design").
- * The company's master plan as an architect's model in morning light. Works in English and Bangla.
+ * The company's master plan as a live 3D city (day and evening) with every sector as a project. Works in English and Bangla.
  * All words, numbers, prices and photos come from the blocks of the page.
  * Styles: src/app/(frontend)/home-city.css. Model: ./model and scripts/city-model.
  */
@@ -135,16 +141,13 @@ const Scenes: React.FC<{ block: Block<'geScenes'> }> = ({ block }) => {
       return (
         <section className="ct-sec ct-wall">
           {head}
-          <div className={`ct-photos n${items.length}`}>
-            {items.map((x, i) => (
-              <figure key={x.id || i}>
-                <div>
-                  <Photo image={x.image} size="(max-width: 900px) 100vw, 45vw" />
-                </div>
-                <figcaption>{x.title}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <Wall
+            items={items.map((x) => ({
+              title: x.title,
+              photo: <Photo image={x.image} size="(max-width: 900px) 86vw, 900px" />,
+              large: <Photo image={x.image} size="100vw" />,
+            }))}
+          />
         </section>
       )
     case 'papers':
@@ -277,21 +280,38 @@ const Section: React.FC<{
       )
     case 'geSectors':
       return sectors.length ? (
-        <section className="ct-sec ct-choose" id="plots">
-          <PlotChooser
-            button={block.buttonLabel}
-            down={block.downPercent ?? 20}
-            note={block.note}
-            sectors={sectors}
-          >
-            <H2 text={block.heading} />
-            {block.text && (
-              <div className="ct-text">
-                <Paragraphs text={block.text} />
-              </div>
-            )}
-          </PlotChooser>
-        </section>
+        <>
+          <Showcase sectors={sectors}>
+            <div className="ct-head">
+              <H2
+                text={
+                  block.showHeading ||
+                  t('The city,\n*sector by sector.*', 'পুরো শহর,\n*সেক্টর ধরে ধরে।*')
+                }
+              />
+              {block.showText && (
+                <div className="ct-text">
+                  <Paragraphs text={block.showText} />
+                </div>
+              )}
+            </div>
+          </Showcase>
+          <section className="ct-sec ct-choose" id="plots">
+            <PlotChooser
+              button={block.buttonLabel}
+              down={block.downPercent ?? 20}
+              note={block.note}
+              sectors={sectors}
+            >
+              <H2 text={block.heading} />
+              {block.text && (
+                <div className="ct-text">
+                  <Paragraphs text={block.text} />
+                </div>
+              )}
+            </PlotChooser>
+          </section>
+        </>
       ) : null
     case 'geRoad': {
       const [a, b] = [block.fromKm || 0, block.toKm || 0]
@@ -306,26 +326,14 @@ const Section: React.FC<{
           <div className="ct-road-pic">
             <Photo image={block.image} size="(max-width: 900px) 100vw, 1400px" />
           </div>
-          {a > 0 && b > 0 && (
-            <ol
-              className="ct-line"
-              style={{ '--a': `${a}fr`, '--b': `${b}fr` } as React.CSSProperties}
-            >
-              <li>{block.from}</li>
-              <li className="km">
-                {a} {t('km', 'কিমি')}
-              </li>
-              <li className="here">{block.project}</li>
-              <li className="km">
-                {b} {t('km', 'কিমি')}
-              </li>
-              <li>{block.to}</li>
-            </ol>
-          )}
           {!!block.stops?.length && (
-            <WayThere
+            <Route
+              fromKm={a}
+              project={block.project || 'Pushpo Eco City'}
               question={block.question || t('Where do you start from?', 'কোথা থেকে আসবেন?')}
               stops={block.stops.map((s) => ({ place: s.place, minutes: s.minutes }))}
+              to={block.to || ''}
+              toKm={b}
             />
           )}
         </section>
@@ -440,6 +448,7 @@ export const HomeCity: React.FC<{ blocks: LayoutBlock[]; locale: Locale }> = asy
         }}
         type="application/ld+json"
       />
+      <Motion />
       <CityHeader cta={header?.cta} links={links} phone={visit?.phone || header?.contact?.phone} />
       {blocks.map((block, i) =>
         block.blockType === 'geVisitForm' ? (

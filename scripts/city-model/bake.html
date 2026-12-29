@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><body style="margin:0;background:#888">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
 <script type="module">
-import { things, meshes, paint, band, random } from '/src/components/homeCity/model/world.js'
+import { things, meshes, paint, band, random, specials } from '/src/components/homeCity/model/world.js'
 const plan = await (await fetch('/src/components/homeCity/model/plan.json')).json()
 /** One ground picture: plan colours x real light (sun with soft edge + sky from all sides) */
 window.bake = async ({ x0, y0, w, h, px, sun, suns = 36, skies = 110 }) => {
@@ -17,6 +17,7 @@ window.bake = async ({ x0, y0, w, h, px, sun, suns = 36, skies = 110 }) => {
   const hide = new THREE.MeshLambertMaterial({ colorWrite: false, depthWrite: false })
   const { boxes, trees } = meshes(THREE, { boxes: all.boxes.filter((b) => near(b[0], b[1])), trees: all.trees.filter((b) => near(b[0], b[1])) }, hide, hide)
   boxes.castShadow = trees.castShadow = true
+  const extra = new THREE.Mesh(specials(THREE, plan), hide); extra.castShadow = true; extra.frustumCulled = false; scene.add(extra)
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial())
   ground.receiveShadow = true
   const light = new THREE.DirectionalLight(0xffffff, 1)
@@ -51,7 +52,7 @@ window.bake = async ({ x0, y0, w, h, px, sun, suns = 36, skies = 110 }) => {
   const tex = new THREE.CanvasTexture(p); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false
   quad.material = new THREE.ShaderMaterial({ depthTest: false, uniforms: { a: { value: tex }, s: { value: sum.sun.texture }, k: { value: sum.sky.texture } },
     vertexShader: add.vertexShader, fragmentShader: `uniform sampler2D a,s,k;varying vec2 v;void main(){vec3 c=pow(texture2D(a,v).rgb,vec3(2.2));float S=texture2D(s,v).r,K=texture2D(k,v).r;
-    vec3 l=S*vec3(1.0,.9,.74)*.86+pow(K,1.35)*vec3(.62,.72,.86)*.5; gl_FragColor=vec4(pow(c*l*1.02,vec3(1./2.2)),1.);}` })
+    vec3 l=S*vec3(1.0,.88,.68)*1.12+pow(K,1.35)*vec3(.55,.70,.95)*.62; gl_FragColor=vec4(pow(c*l,vec3(1./2.2)),1.);}` })
   re.setRenderTarget(null); re.clear(); re.render(flat, fc)
   const blob = await new Promise((r) => c.toBlob(r, 'image/png'))
   re.dispose(); re.forceContextLoss()

@@ -24,6 +24,14 @@ export const GeSectorsBlock: Block = {
     headingField('Choose your *plot.*'),
     textField('text', 'Text', undefined, 2),
     {
+      type: 'collapsible',
+      label: 'Section before it: the city, sector by sector',
+      fields: [
+        plainText('showHeading', 'Heading', { placeholder: 'The city, *sector by sector.*' }),
+        textField('showText', 'Text', undefined, 2),
+      ],
+    },
+    {
       name: 'sectors',
       type: 'array',
       label: 'Sectors',

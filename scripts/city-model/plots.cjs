@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 /*
  * Makes the six plot pictures of the plot chooser: public/city/plot-3.webp … plot-20.webp and plots.json (places of the measures).
  *   node scripts/city-model/plots.cjs [sizes…]      needs Google Chrome + playwright + sharp

@@ -2239,6 +2239,11 @@ export interface GeSectorsBlock {
    * Put words between **two stars** to make them bold.
    */
   text?: string | null;
+  showHeading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  showText?: string | null;
   /**
    * Row 1 = Sector 1 on the city model, row 2 = Sector 2, row 3 = Sector 3. The prices are also used by the plot chooser.
    */
@@ -3483,6 +3488,8 @@ export interface GeNewsBlockSelect<T extends boolean = true> {
 export interface GeSectorsBlockSelect<T extends boolean = true> {
   heading?: T;
   text?: T;
+  showHeading?: T;
+  showText?: T;
   sectors?:
     | T
     | {
