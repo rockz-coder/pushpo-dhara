@@ -1,6 +1,6 @@
 import type { Block, Field } from 'payload'
 
-import { headingField, plainText, textField } from './fields'
+import { buttonsField, headingField, plainText, textField } from './fields'
 
 /*
  * Pushpodhara: page blocks made for the home design "City model" (src/components/homeCity).
@@ -174,6 +174,12 @@ export const GeScenesBlock: Block = {
         { label: 'Lists without photos', value: 'lists' },
         { label: 'Photo wall', value: 'wall' },
         { label: 'Papers (title and proof)', value: 'papers' },
+        { label: 'Photo and text in turn', value: 'rows' },
+        { label: 'Lines: title left, text right', value: 'ledger' },
+        { label: 'Two large statements side by side', value: 'duo' },
+        { label: 'Large names', value: 'names' },
+        { label: 'Roads to scale (title = width in feet)', value: 'roads' },
+        { label: 'Brochure and maps (open large, download)', value: 'files' },
       ],
     },
     headingField(),
@@ -189,7 +195,7 @@ export const GeScenesBlock: Block = {
       type: 'array',
       label: 'Items',
       minRows: 1,
-      maxRows: 10,
+      maxRows: 16,
       admin: {
         initCollapsed: true,
         description: 'For "Lists": write every point of the text on its own line.',
@@ -203,4 +209,126 @@ export const GeScenesBlock: Block = {
   ],
 }
 
-export const cityBlocks: Block[] = [GeSectorsBlock, GeRoadBlock, GeScenesBlock]
+const SECTOR_CHOICES = ['1', '2', '3'].map((value) => ({ label: `Sector ${value}`, value }))
+
+/* ---------------- Top of a page ---------------- */
+export const GePageTopBlock: Block = {
+  slug: 'gePageTop',
+  interfaceName: 'GePageTopBlock',
+  labels: { singular: 'Top of a page', plural: 'Tops of a page' },
+  fields: [
+    headingField('A city *beside the highway.*', true),
+    textField('text', 'Text', undefined, 3),
+    {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Large photo (empty = only words)',
+    },
+    buttonsField(),
+    {
+      name: 'facts',
+      type: 'array',
+      label: 'Numbers under the photo',
+      maxRows: 4,
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            plainText('value', 'Number', { required: true, width: '40%', placeholder: '3,500' }),
+            plainText('label', 'Text', { required: true, width: '60%', placeholder: 'acres' }),
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+/* ---------------- One sector on the 3D city (top of a sector page) ---------------- */
+export const GeSectorStageBlock: Block = {
+  slug: 'geSectorStage',
+  interfaceName: 'GeSectorStageBlock',
+  labels: { singular: 'Sector on the 3D city', plural: 'Sectors on the 3D city' },
+  fields: [
+    {
+      name: 'sector',
+      type: 'select',
+      label: 'Sector',
+      required: true,
+      defaultValue: '1',
+      options: SECTOR_CHOICES,
+    },
+    headingField('Sector 1', true),
+    textField('text', 'Text', undefined, 3),
+    buttonsField(),
+  ],
+}
+
+/* ---------------- Prices, from the block "Sectors and plot prices" of the Home page ---------------- */
+export const GePriceListBlock: Block = {
+  slug: 'gePriceList',
+  interfaceName: 'GePriceListBlock',
+  labels: { singular: 'Prices of the plots', plural: 'Prices of the plots' },
+  fields: [
+    {
+      name: 'look',
+      type: 'select',
+      label: 'Look',
+      required: true,
+      defaultValue: 'table',
+      options: [
+        { label: 'Price table', value: 'table' },
+        { label: 'Three sectors with pictures and links', value: 'cards' },
+        { label: 'One sector: pictures, prices, places', value: 'pictures' },
+        { label: 'Plot chooser with a 3D house', value: 'chooser' },
+        { label: 'Plot sizes to scale', value: 'sizes' },
+      ],
+      admin: {
+        description:
+          'The prices are written only once: Pages → Home → Content → "Sectors and plot prices".',
+      },
+    },
+    {
+      name: 'sector',
+      type: 'select',
+      label: 'Sector',
+      options: SECTOR_CHOICES,
+      admin: {
+        condition: (_, s) => s?.look === 'pictures' || s?.look === 'chooser',
+        description: 'Pictures: this sector. Plot chooser: this sector is chosen first.',
+      },
+    },
+    headingField(),
+    textField('text', 'Text (optional)', undefined, 3),
+  ],
+}
+
+export const cityBlocks: Block[] = [
+  GeSectorsBlock,
+  GeRoadBlock,
+  GeScenesBlock,
+  GePageTopBlock,
+  GeSectorStageBlock,
+  GePriceListBlock,
+]
+
+/** The sections offered in Pages → Content. The older ones stay in the code, but cannot be added. */
+export const SITE_BLOCKS = [
+  'gePageTop',
+  'geHomeHero',
+  'geSectorStage',
+  'gePriceList',
+  'geSectors',
+  'geRoad',
+  'geScenes',
+  'geImageText',
+  'geSteps',
+  'geTeam',
+  'geTestimonials',
+  'geAccordion',
+  'geCtaBand',
+  'geContactForm',
+  'geVisitForm',
+  'geText',
+]

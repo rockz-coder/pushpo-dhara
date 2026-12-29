@@ -1,0 +1,417 @@
+/* Pushpodhara: the header. A white petal that floats over the page and unfolds. */
+.sh {
+  position: fixed;
+  z-index: 60;
+  top: 16px;
+  right: clamp(12px, 2.6vw, 48px);
+  left: clamp(12px, 2.6vw, 48px);
+  overflow: hidden;
+  border-radius: 38px 5px 38px 5px;
+  background: #fdfdfb;
+  box-shadow:
+    0 1px 0 rgb(32 38 31 / 0.06),
+    0 26px 50px -34px rgb(20 30 20 / 0.7);
+  color: var(--ink);
+  transition: top 0.4s;
+}
+.sh.down {
+  top: 8px;
+}
+.sh-shade {
+  position: fixed;
+  z-index: 59;
+  inset: 0;
+  background: rgb(28 36 32 / 0.46);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.sh-shade.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sh a {
+  text-decoration: none;
+}
+.sh-bar {
+  display: flex;
+  align-items: stretch;
+  height: 78px;
+  padding-left: clamp(18px, 2.2vw, 34px);
+  transition: height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sh.down .sh-bar {
+  height: 66px;
+}
+.sh-logo {
+  display: grid;
+  flex: none;
+  align-items: center;
+  transform-origin: left center;
+  transition: transform 0.4s;
+}
+.sh.down .sh-logo {
+  transform: scale(0.9);
+}
+.sh-nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+}
+.sh-nav > ul {
+  display: flex;
+}
+.sh-nav li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sh-nav li > a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 clamp(10px, 1.15vw, 20px);
+  font-size: 17px;
+  white-space: nowrap;
+}
+.sh-nav li > button {
+  position: relative;
+  width: 26px;
+  height: 44px;
+  margin-left: calc(clamp(10px, 1.15vw, 20px) * -1 + 2px);
+  margin-right: 4px;
+  border: 0;
+  background: none;
+}
+.sh-nav li > button::before {
+  position: absolute;
+  top: 17px;
+  left: 9px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  content: '';
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+.sh-nav li.on > button::before {
+  transform: translateY(4px) rotate(225deg);
+}
+/* a petal under the page you are on */
+.sh-nav li::after {
+  position: absolute;
+  bottom: 13px;
+  left: clamp(10px, 1.15vw, 20px);
+  width: 18px;
+  height: 7px;
+  border-radius: 7px 1px 7px 1px;
+  background: var(--red);
+  content: '';
+  opacity: 0;
+  transform: scaleX(0.2);
+  transform-origin: left;
+  transition:
+    opacity 0.25s,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sh.down .sh-nav li::after {
+  bottom: 8px;
+}
+.sh-nav li:is(.here, .on, :hover)::after {
+  opacity: 1;
+  transform: none;
+}
+.sh-side {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 26px);
+  padding-right: clamp(16px, 1.7vw, 28px);
+  white-space: nowrap;
+}
+.sh-side a:hover {
+  color: var(--red);
+}
+.sh-lang {
+  padding: 8px 0;
+  font-size: 16.5px;
+}
+.sh-tel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.sh-tel svg {
+  color: var(--red);
+}
+.sh-cta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 0 clamp(24px, 2.4vw, 40px);
+  border-radius: 38px 0 0 0;
+  background: var(--red);
+  color: #fff !important;
+  font-weight: 600;
+  transition:
+    background-color 0.25s,
+    border-radius 0.4s;
+}
+.sh-cta:hover {
+  background: var(--deep);
+  border-radius: 0;
+}
+.sh-menu {
+  position: relative;
+  display: none;
+  width: 64px;
+  border: 0;
+  background: none;
+}
+.sh-menu i {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  width: 25px;
+  height: 14px;
+  margin-top: -7px;
+}
+.sh-menu i::before,
+.sh-menu i::after {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 2px 0 2px 0;
+  background: var(--ink);
+  content: '';
+  transition: transform 0.35s;
+}
+.sh-menu i::before {
+  top: 1px;
+}
+.sh-menu i::after {
+  bottom: 1px;
+}
+.sh.open .sh-menu i::before {
+  transform: translateY(4.8px) rotate(45deg);
+}
+.sh.open .sh-menu i::after {
+  transform: translateY(-4.8px) rotate(-45deg);
+}
+
+/* the part that unfolds */
+.sh-more {
+  overflow: hidden;
+  transition: height 0.5s cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+.sh-more > div {
+  display: flow-root;
+}
+.sh-panel {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.8fr) minmax(0, 3fr);
+  gap: clamp(28px, 4vw, 76px);
+  padding: clamp(22px, 2.4vw, 38px) clamp(26px, 3vw, 48px) clamp(30px, 3vw, 46px);
+  border-top: 1px solid var(--stone);
+}
+.sh-panel[hidden],
+.sh-all[hidden] {
+  display: none;
+}
+.sh-panel-t {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  justify-items: start;
+}
+.sh-panel-t > p:first-child {
+  font-family: var(--show);
+  font-size: clamp(30px, 2.7vw, 44px);
+  line-height: 1.08;
+}
+.sh-panel-t > p + p {
+  color: var(--soft);
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+.sh-panel > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 6px clamp(20px, 2vw, 36px);
+  align-content: start;
+}
+.sh-panel > ul.photos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px clamp(12px, 1.2vw, 22px);
+}
+.sh-panel li > a {
+  display: grid;
+  padding: 14px 0 13px;
+  border-bottom: 1px solid var(--line);
+}
+.sh-panel li b {
+  font-size: 19px;
+  font-weight: 600;
+}
+.sh-panel li small {
+  color: var(--soft);
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+.sh-panel li > a:hover b,
+.sh-panel li > a[aria-current] b {
+  color: var(--red);
+}
+.sh-panel li.photo > a {
+  padding: 0;
+  border: 0;
+}
+.sh-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.75;
+  margin-bottom: 11px;
+  border-radius: 4px 34px 4px 34px;
+  background: var(--stone);
+}
+.sh-photo img {
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sh-panel li.photo > a:hover img {
+  transform: scale(1.06);
+}
+
+@media (max-width: 1400px) {
+  .sh-tel span {
+    display: none;
+  }
+}
+@media (max-width: 1080px) {
+  .sh {
+    top: 10px;
+    border-radius: 30px 5px 30px 5px;
+  }
+  .sh-bar,
+  .sh.down .sh-bar {
+    height: 64px;
+    padding-left: 16px;
+  }
+  .sh-logo,
+  .sh.down .sh-logo {
+    transform: scale(0.88);
+  }
+  .sh-nav,
+  .sh-cta,
+  .sh-bar .sh-lang {
+    display: none;
+  }
+  .sh-side {
+    margin-left: auto;
+    padding-right: 2px;
+  }
+  .sh-tel {
+    width: 44px;
+    justify-content: center;
+  }
+  .sh-menu {
+    display: block;
+  }
+  .sh-more {
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+  }
+  .sh-all {
+    padding: 4px 22px 28px;
+    border-top: 1px solid var(--stone);
+  }
+  .sh-all > ul > li {
+    border-bottom: 1px solid var(--line);
+  }
+  .sh-all > ul > li > div {
+    display: flex;
+    align-items: center;
+  }
+  .sh-all > ul > li > div a {
+    flex: 1;
+    padding: 13px 0;
+    font-family: var(--show);
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .sh-all > ul > li > div button {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 18px 3px 18px 3px;
+    background: var(--stone);
+  }
+  .sh-all > ul > li > div button::before,
+  .sh-all > ul > li > div button::after {
+    position: absolute;
+    top: 25px;
+    left: 18px;
+    width: 16px;
+    height: 2px;
+    background: var(--ink);
+    content: '';
+    transition: transform 0.3s;
+  }
+  .sh-all > ul > li > div button::after {
+    transform: rotate(90deg);
+  }
+  .sh-all > ul > li.on > div button::after {
+    transform: none;
+  }
+  .sh-all ul ul {
+    padding-bottom: 14px;
+  }
+  .sh-all ul ul a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 0;
+  }
+  .sh-all ul ul b {
+    display: block;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .sh-all ul ul small {
+    display: block;
+    color: var(--soft);
+    font-size: 14.5px;
+    line-height: 1.35;
+  }
+  .sh-all .sh-photo {
+    flex: none;
+    width: 78px;
+    margin: 0;
+    aspect-ratio: 1.3;
+    border-radius: 3px 16px 3px 16px;
+  }
+  .sh-all-b {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding-top: 22px;
+    font-weight: 600;
+  }
+  .sh-all-b .ct-btn {
+    width: 100%;
+  }
+  .sh-all-b a:not(.ct-btn) {
+    padding: 10px 0;
+  }
+}
+@media (min-width: 1081px) {
+  .sh-all {
+    display: none;
+  }
+}

@@ -12,6 +12,9 @@ export const placesOf = (sector: number) => PLACES.filter((p) => p.sector === se
 export const placeName = (p: Place, t: T) => t(p.en, p.bn)
 export const placeNote = (p: Place, t: T) => t(p.noteEn, p.noteBn)
 
+/** The page of a sector: /pushpo-eco-city-sector-1 … 3 */
+export const sectorUrl = (n: number) => `/pushpo-eco-city-sector-${n}`
+
 /** One part of the page asks another one: show a place on the model / choose this plot */
 export const SEE = 'ct-see'
 export const PICK = 'ct-pick'

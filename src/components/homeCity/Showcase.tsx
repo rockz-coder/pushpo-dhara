@@ -3,21 +3,23 @@
 import React, { useRef, useState } from 'react'
 
 import { num } from '@/i18n'
-import { useLocale, useT } from '@/i18n/client'
+import { Link, useLocale, useT } from '@/i18n/client'
 
 import { lakh, POSITIONS, positionName, type Sector } from './money'
-import { PICK, placeName, placeNote, placesOf, SEE, send } from './places'
+import { PICK, placeName, placeNote, placesOf, sectorUrl, SEE, send } from './places'
 
 /* Pushpodhara: every sector as a project of its own: pictures from the model, places, prices. */
 
-export const Showcase: React.FC<{ sectors: Sector[]; children: React.ReactNode }> = ({
-  sectors,
-  children,
-}) => {
+export const Showcase: React.FC<{
+  sectors: Sector[]
+  /** page of one sector: 0, 1 or 2 */
+  only?: number
+  children?: React.ReactNode
+}> = ({ sectors, only, children }) => {
   const t = useT()
   const locale = useLocale()
   const n = (v: string | number) => num(v, locale)
-  const [at, setAt] = useState(0)
+  const [at, setAt] = useState(only ?? 0)
   const [id, setId] = useState<string | null>(null)
   const [evening, setEvening] = useState(false)
   const [met, setMet] = useState<string[]>([])
@@ -43,44 +45,41 @@ export const Showcase: React.FC<{ sectors: Sector[]; children: React.ReactNode }
     <section className="ct-show" id="projects">
       <div className="ct-show-h">
         {children}
-        <div
-          aria-label={t('Sectors', 'সেক্টর')}
-          className="ct-show-tabs"
-          onKeyDown={(e) => {
-            const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-            if (!by) return
-            const to = (at + by + sectors.length) % sectors.length
-            show(to, null)
-            tabs.current[to]?.focus()
-          }}
-          role="tablist"
-        >
-          {sectors.map((x, i) => (
-            <button
-              aria-controls="ct-show-panel"
-              aria-selected={i === at}
-              id={`ct-show-tab-${i}`}
-              key={x.name}
-              onClick={() => show(i, null)}
-              ref={(el) => {
-                tabs.current[i] = el
-              }}
-              role="tab"
-              tabIndex={i === at ? 0 : -1}
-              type="button"
-            >
-              {x.name}
-              <small>{x.state}</small>
-            </button>
-          ))}
-        </div>
+        {only === undefined && (
+          <div
+            aria-label={t('Sectors', 'সেক্টর')}
+            className="ct-show-tabs"
+            onKeyDown={(e) => {
+              const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+              if (!by) return
+              const to = (at + by + sectors.length) % sectors.length
+              show(to, null)
+              tabs.current[to]?.focus()
+            }}
+            role="tablist"
+          >
+            {sectors.map((x, i) => (
+              <button
+                aria-controls="ct-show-panel"
+                aria-selected={i === at}
+                id={`ct-show-tab-${i}`}
+                key={x.name}
+                onClick={() => show(i, null)}
+                ref={(el) => {
+                  tabs.current[i] = el
+                }}
+                role="tab"
+                tabIndex={i === at ? 0 : -1}
+                type="button"
+              >
+                {x.name}
+                <small>{x.state}</small>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
-      <div
-        aria-labelledby={`ct-show-tab-${at}`}
-        className="ct-show-b"
-        id="ct-show-panel"
-        role="tabpanel"
-      >
+      <div aria-label={s.name} className="ct-show-b" id="ct-show-panel" role="tabpanel">
         <div className="ct-show-l">
           <div
             className="ct-show-pic"
@@ -198,6 +197,11 @@ export const Showcase: React.FC<{ sectors: Sector[]; children: React.ReactNode }
           <a className="ct-btn" href="#plots" onClick={() => send(PICK, { sector: at })}>
             {t(`Choose a plot in ${s.name}`, `${s.name}-এ প্লট বাছুন`)}
           </a>
+          {only === undefined && (
+            <Link className="ct-link" href={sectorUrl(at + 1)}>
+              {t(`More about ${s.name}`, `${s.name} নিয়ে আরও`)}
+            </Link>
+          )}
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import { useLocale, useT } from '@/i18n/client'
 
 import { isValidPhone } from '@/components/property/leads'
@@ -96,9 +96,12 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   successText,
 }) => {
   const tr = useT()
+  const uid = useId() // Pushpodhara: two forms can be on one page
   const locale = useLocale()
   const [values, setValues] = useState<Record<string, string>>(() => initialValues(fields))
   const [errors, setErrors] = useState<Record<string, string>>({})
+  // Pushpodhara: the form gets shorter after sending, so bring the answer into view (phones)
+  const done = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [ref, setRef] = useState<string | null>(null)
   const [days, setDays] = useState<Day[]>([])
@@ -124,6 +127,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
     setValues((v) => ({ ...v, [name]: value }))
     setErrors((e) => ({ ...e, [name]: '' }))
   }
+
+  useEffect(() => {
+    if (state === 'sent') done.current?.scrollIntoView({ block: 'center' })
+  }, [state])
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -156,7 +163,13 @@ export const LeadForm: React.FC<LeadFormProps> = ({
     try {
       const submissionData = Object.entries(values)
         .filter(([, v]) => String(v).trim() !== '')
-        .map(([field, value]) => ({ field, value: String(value).trim() }))
+        .map(([field, value]) => ({
+          field,
+          // Pushpodhara: the admin gets "Sector 2" from the Bangla page too
+          value: String(value)
+            .trim()
+            .replace(/^সেক্টর ([১-৯])/, (_, n) => `Sector ${'০১২৩৪৫৬৭৮৯'.indexOf(n)}`),
+        }))
       const res = await fetch('/api/form-submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -181,7 +194,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   if (state === 'sent') {
     const first = (values.name || '').trim().split(/\s+/)[0]
     return (
-      <div className="flex min-h-[420px] flex-col justify-center gap-4" role="status">
+      <div className="flex min-h-[420px] flex-col justify-center gap-4" ref={done} role="status">
         <span className="grid size-16 place-items-center rounded-full bg-ge-ok-bg">
           <svg
             aria-hidden="true"
@@ -201,7 +214,8 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         <p className="m-0 max-w-[460px] text-[16.5px] text-ge-muted">
           {ref && (
             <>
-              Reference <strong className="tabular-nums text-ge-ink">{ref}</strong>.{' '}
+              {tr('Reference', 'রেফারেন্স')}{' '}
+              <strong className="tabular-nums text-ge-ink">{ref}</strong>.{' '}
             </>
           )}
           {successText || tr('We will contact you soon.', 'আমরা শিগগিরই যোগাযোগ করব।')}
@@ -211,7 +225,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           onClick={reset}
           type="button"
         >
-          Send another
+          {tr('Send another', 'আরেকটি পাঠান')}
         </button>
       </div>
     )
@@ -235,7 +249,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
     )
 
   const renderField = (f: SimpleFormField) => {
-    const id = `ge-f-${f.name}`
+    const id = `ge-f-${uid}-${f.name}`
     const label = `${f.label || f.name}${f.required ? ' *' : ''}`
     const err = errors[f.name]
     const value = values[f.name] ?? ''
@@ -274,13 +288,13 @@ export const LeadForm: React.FC<LeadFormProps> = ({
       return (
         <fieldset className="m-0 border-0 p-0" key={f.name}>
           <legend className="mb-2.5 text-sm font-semibold">{label}</legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
             {days.map((d) => (
               <button
                 aria-pressed={value === d.value}
                 className={cn(
                   chip(value === d.value),
-                  'w-[72px] rounded-[14px] py-2.5 text-center',
+                  'rounded-[14px] py-2.5 text-center sm:w-[72px]',
                 )}
                 key={d.value}
                 onClick={() => set(f.name, d.value)}

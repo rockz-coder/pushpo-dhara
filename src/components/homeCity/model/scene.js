@@ -44,7 +44,7 @@ vec3 air(vec3 c, float sector){
 }
 vec3 show(vec3 c){ c=max(c,0.)*.60; c=(c*(2.51*c+.13))/(c*(2.43*c+.62)+.10); return pow(clamp(c,0.,1.), vec3(1./2.2)); }`
 
-export const createCity = ({ THREE, canvas, plan, small, picture, still, onFrame, onReady }) => {
+export const createCity = ({ THREE, canvas, plan, small, picture, still, home, onFrame, onReady }) => {
   const re = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' })
   const scene = new THREE.Scene()
   const cam = new THREE.PerspectiveCamera(30, 1, 0.5, 900)
@@ -448,7 +448,9 @@ export const createCity = ({ THREE, canvas, plan, small, picture, still, onFrame
   let t0 = 0
   let long = 1900
   const goal = () => {
-    const v = goalNow ? { ...VIEWS[shape][view], ...goalNow } : VIEWS[shape][view]
+    // the page of a sector starts at its own place (home)
+    const base = view === 'all' && home ? { ...VIEWS[shape].all, ...home } : VIEWS[shape][view]
+    const v = goalNow ? { ...base, ...goalNow } : base
     const k = shape === 'wide' ? Math.max(1, 1.62 / (size[0] / size[1])) : 1
     return { x: v.at[0], z: v.at[1], far: v.far * k, turn: v.turn, up: v.up, sx: v.shift[0], sy: v.shift[1] }
   }

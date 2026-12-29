@@ -249,6 +249,9 @@ export interface Page {
     | GeSectorsBlock
     | GeRoadBlock
     | GeScenesBlock
+    | GePageTopBlock
+    | GeSectorStageBlock
+    | GePriceListBlock
   )[];
   meta?: {
     title?: string | null;
@@ -2310,7 +2313,7 @@ export interface GeRoadBlock {
  * via the `definition` "GeScenesBlock".
  */
 export interface GeScenesBlock {
-  look: 'panels' | 'nature' | 'lists' | 'wall' | 'papers';
+  look: 'panels' | 'nature' | 'lists' | 'wall' | 'papers' | 'rows' | 'ledger' | 'duo' | 'names' | 'roads' | 'files';
   /**
    * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
    */
@@ -2337,6 +2340,90 @@ export interface GeScenesBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'geScenes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GePageTopBlock".
+ */
+export interface GePageTopBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading: string;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  image?: (number | null) | Media;
+  buttons?:
+    | {
+        label: string;
+        url: string;
+        style?: ('solid' | 'outline' | 'gold' | 'white' | 'green') | null;
+        id?: string | null;
+      }[]
+    | null;
+  facts?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gePageTop';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeSectorStageBlock".
+ */
+export interface GeSectorStageBlock {
+  sector: '1' | '2' | '3';
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading: string;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  buttons?:
+    | {
+        label: string;
+        url: string;
+        style?: ('solid' | 'outline' | 'gold' | 'white' | 'green') | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geSectorStage';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GePriceListBlock".
+ */
+export interface GePriceListBlock {
+  /**
+   * The prices are written only once: Pages → Home → Content → "Sectors and plot prices".
+   */
+  look: 'table' | 'cards' | 'pictures' | 'chooser' | 'sizes';
+  /**
+   * Pictures: this sector. Plot chooser: this sector is chosen first.
+   */
+  sector?: ('1' | '2' | '3') | null;
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gePriceList';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2694,6 +2781,9 @@ export interface PagesSelect<T extends boolean = true> {
         geSectors?: T | GeSectorsBlockSelect<T>;
         geRoad?: T | GeRoadBlockSelect<T>;
         geScenes?: T | GeScenesBlockSelect<T>;
+        gePageTop?: T | GePageTopBlockSelect<T>;
+        geSectorStage?: T | GeSectorStageBlockSelect<T>;
+        gePriceList?: T | GePriceListBlockSelect<T>;
       };
   meta?:
     | T
@@ -3551,6 +3641,63 @@ export interface GeScenesBlockSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GePageTopBlock_select".
+ */
+export interface GePageTopBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  image?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        style?: T;
+        id?: T;
+      };
+  facts?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeSectorStageBlock_select".
+ */
+export interface GeSectorStageBlockSelect<T extends boolean = true> {
+  sector?: T;
+  heading?: T;
+  text?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        style?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GePriceListBlock_select".
+ */
+export interface GePriceListBlockSelect<T extends boolean = true> {
+  look?: T;
+  sector?: T;
+  heading?: T;
+  text?: T;
   id?: T;
   blockName?: T;
 }
@@ -4414,7 +4561,7 @@ export interface Header {
     offerLinkUrl?: string | null;
   };
   /**
-   * Shown in the top bar and in the mobile menu.
+   * The phone number is shown in the header and in the phone menu.
    */
   contact?: {
     phone?: string | null;
@@ -4442,6 +4589,19 @@ export interface Header {
           label: string;
         };
         opensProjectsMenu?: boolean | null;
+        panelText?: string | null;
+        /**
+         * Empty = a plain menu item. Links with a picture are shown as large pictures.
+         */
+        subItems?:
+          | {
+              label: string;
+              url: string;
+              text?: string | null;
+              image?: (number | null) | Media;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -4674,6 +4834,16 @@ export interface HeaderSelect<T extends boolean = true> {
               label?: T;
             };
         opensProjectsMenu?: T;
+        panelText?: T;
+        subItems?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              text?: T;
+              image?: T;
+              id?: T;
+            };
         id?: T;
       };
   projectsMenu?:

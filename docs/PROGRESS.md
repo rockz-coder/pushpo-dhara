@@ -4,6 +4,23 @@
 |---|---|---|---|
 | 1 | New land-only site from the Pushpo Homes code (Bay Icon layout, wine + red), GCL Phase 13 site tour, Pushpodhara logo, land home page, land demo seed | Done | `phase-1` |
 | 2 | Bangla front end: /bn pages, EN \| বাংলা switch, Bangla labels and digits, `npm run seed:bangla` | Done | `phase-2` |
+| 3 | **Complete new website** in the "City model" design: new header, all pages with the content of pushpodhara.com, blog, old demo removed | Done | `phase-3` |
+
+## Phase 3 — Complete new website (30 Dec 2026)
+
+**Built**
+- **Header:** a floating white bar with the logo. "Pushpo Eco City" and "Company" unfold a panel with pictures and short texts. On the phone it is one sheet. Edit in Website → Header.
+- **Pages:** Home (3D city), Pushpo Eco City, one page per sector with its own 3D view, Plots and prices (table, sizes, calculator), About, Why choose us, Leadership, Authorized agents, Questions and answers, Brochure and maps, Contact, Blog with three articles, Privacy, Terms. All in English and Bangla.
+- **Content:** facts, numbers and names from pushpodhara.com, the brochure and the Sector maps; texts rewritten for people and for Google (title, description, structured data, sitemap in both languages, redirects from the old addresses).
+- **Prices in one place:** Pages → Home → "Sectors and prices". All pages and the calculator follow.
+- **Removed:** the demo projects, old pages, demo pictures and old forms. The old code is in git (tag `home-city-v2` and earlier). The property tables stay in the database, hidden in the admin.
+
+**Please check with the client**
+- Distance to Dhaka (the old website says 21, 22 and 23 km; this site says 22), the forest (32 bigha on the website, 43.85 on the Sector 2 map), the floor of the head office (level 7 or 11), the main phone number.
+- The Bangla spelling of the directors' names (written from the English names).
+- The order of the five buying steps. Privacy policy and Terms: a lawyer should read them.
+- The brochure has a separate "Phase 2" price list that is not on the old website: not used here.
+
 
 ## Phase 2 — Bangla front end
 

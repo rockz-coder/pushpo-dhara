@@ -8,9 +8,7 @@ import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
 import PageClient from '@/app/(frontend)/[slug]/page.client'
-import { RenderBlocks } from '@/blocks/RenderBlocks'
-import { HomeCity } from '@/components/homeCity' // Pushpodhara: home design
-import { HomeLand } from '@/components/homeLand' // Pushpodhara: home design
+import { CityPage } from '@/components/homeCity' // Pushpodhara: the design of the website
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RenderHero } from '@/heros/RenderHero'
 import type { Locale } from '@/i18n'
@@ -59,29 +57,18 @@ export async function CmsPage({ slug = 'home', locale }: { slug?: string; locale
   }
 
   const { hero, layout } = page
-  // Goldeneye: a page made only of our blocks gets the site look (cream background, no extra padding)
-  const goldeneyeOnly =
-    hero?.type === 'none' &&
-    layout.length > 0 &&
-    layout.every((b) => typeof b.blockType === 'string' && b.blockType.startsWith('ge'))
 
   return (
-    <article className={goldeneyeOnly ? 'bg-ge-paper font-body text-ge-ink' : 'pt-16 pb-24'}>
+    <article>
       <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />
 
       {draft && <LivePreviewListener />}
 
-      <RenderHero {...hero} />
-      {/* Pushpodhara: a home page can use the complete design: "City model" or "Survey map" */}
-      {page.homeDesign === 'city' ? (
-        <HomeCity blocks={layout} locale={locale} />
-      ) : page.homeDesign === 'land' ? (
-        <HomeLand blocks={layout} locale={locale} />
-      ) : (
-        <RenderBlocks blocks={layout} />
-      )}
+      {hero?.type && hero.type !== 'none' && <RenderHero {...hero} />}
+      {/* Pushpodhara: all pages have the design of the website */}
+      <CityPage blocks={layout} locale={locale} slug={decodedSlug} title={(locale === 'bn' && page.meta?.title) || page.title} />
     </article>
   )
 }

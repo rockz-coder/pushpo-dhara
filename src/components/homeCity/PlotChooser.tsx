@@ -7,18 +7,11 @@ import { useLocale, useT } from '@/i18n/client'
 
 import { lakh, type Position, POSITIONS, positionName, type Sector, taka } from './money'
 import { listen, PICK, type Pick } from './places'
+import { SIZES } from './Prices'
 import { loadThree } from './three'
 
 /* Pushpodhara: choose a plot. The land and the house are a live 3D model, the price follows. */
 
-const SIZES = [
-  [3, 36, 60],
-  [4, 40, 72],
-  [5, 50, 72],
-  [6, 60, 72],
-  [10, 72, 100],
-  [20, 144, 100],
-] as const
 type Model = {
   set: (w: number, d: number, k: number) => void
   evening: (on: boolean) => void
@@ -63,11 +56,13 @@ export const PlotChooser: React.FC<{
   down: number
   note?: string | null
   button?: string | null
-}> = ({ children, sectors, down, note, button }) => {
+  /** the sector that is chosen first: 0, 1 or 2 */
+  startAt?: number
+}> = ({ children, sectors, down, note, button, startAt = 1 }) => {
   const t = useT()
   const locale = useLocale()
   const n = (v: string | number) => num(v, locale)
-  const [at, setAt] = useState(Math.min(1, sectors.length - 1))
+  const [at, setAt] = useState(Math.min(startAt, sectors.length - 1))
   const [size, setSize] = useState<number>(5)
   const [where, setWhere] = useState<Position>('south')
   const [span, setSpan] = useState(1)

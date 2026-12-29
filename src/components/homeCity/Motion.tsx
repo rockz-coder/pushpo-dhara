@@ -1,5 +1,6 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 
 /*
@@ -7,7 +8,7 @@ import { useEffect } from 'react'
  * Without JavaScript, or when the visitor asked for less movement, everything simply stands there.
  */
 const WHAT =
-  '.ct-head, .ct-who-t, .ct-who-pic, .ct-who dl > div, .ct-show-tabs, .ct-show-b, .ct-plot-pic, .ct-plot-t, .ct-road-pic, .ct-route, .ct-panels > div, .ct-nature-pic, .ct-nature dl > div, .ct-lists > div, .ct-strip > li, .ct-papers dl > div, .ct-said blockquote, .ct-faq details, .ct-visit'
+  '.ct-head, .ct-who-t, .ct-who-pic, .ct-who dl > div, .ct-show-tabs, .ct-show-b, .ct-plot-pic, .ct-plot-t, .ct-road-pic, .ct-route, .ct-panels > div, .ct-nature-pic, .ct-nature dl > div, .ct-lists > div, .ct-strip > li, .ct-papers dl > div, .ct-said blockquote, .ct-faq details, .ct-visit, .cp-top dl > div, .cp-sectors > li, .cp-prices, .cp-sizes, .cp-rowx, .cp-ledger dl > div, .cp-duo > div > div, .cp-names li, .cp-roads li, .cp-files > li, .cp-steps li, .cp-people > li, .cp-band, .cp-offices, .cp-write, .cp-posts > li'
 const BN = '০১২৩৪৫৬৭৮৯'
 
 const count = (el: HTMLElement) => {
@@ -29,6 +30,7 @@ const count = (el: HTMLElement) => {
 }
 
 export const Motion: React.FC = () => {
+  const path = usePathname()
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return
     const all = [...document.querySelectorAll<HTMLElement>(`.ct :is(${WHAT})`)].filter(
@@ -60,6 +62,6 @@ export const Motion: React.FC = () => {
       io.disconnect()
       all.forEach((el) => el.classList.remove('ct-rise', 'up'))
     }
-  }, [])
+  }, [path])
   return null
 }

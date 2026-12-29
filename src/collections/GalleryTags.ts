@@ -23,6 +23,7 @@ export const GalleryTags: CollectionConfig<'gallery-tags'> = {
     update: authenticated,
   },
   admin: {
+    hidden: true, // Pushpodhara: not used by the new website (sectors and prices are in Pages → Home)
     group: PROPERTIES_GROUP,
     useAsTitle: 'title',
     defaultColumns: ['title', 'sortOrder', 'updatedAt'],

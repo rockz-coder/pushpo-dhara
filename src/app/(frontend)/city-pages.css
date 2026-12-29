@@ -1,0 +1,1169 @@
+/* Pushpodhara: the other pages of the website, in the look of home-city.css (everything inside .ct). */
+
+/* ---------------- top of a page ---------------- */
+.ct .cp-room {
+  padding-top: 90px;
+}
+.ct .cp-top {
+  padding: clamp(136px, 15vw, 226px) var(--pad) 0;
+}
+.ct .cp-top-t {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 24px clamp(32px, 6vw, 110px);
+  align-items: end;
+}
+.ct .cp-top h1 {
+  font-size: clamp(46px, 7vw, 128px);
+  line-height: 0.98;
+}
+html[lang='bn'] .cp-top h1 {
+  font-size: clamp(40px, 5.8vw, 104px);
+  line-height: 1.16;
+}
+.ct .cp-top .ct-row {
+  margin-top: 24px;
+}
+.ct .cp-top-p {
+  position: relative;
+  height: clamp(300px, 44vw, 780px);
+  margin: clamp(36px, 4.6vw, 80px) calc(var(--pad) * -1) 0;
+  overflow: hidden;
+  border-radius: 0 var(--petal) 0 var(--petal);
+  background: var(--stone);
+}
+.ct .cp-top dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px clamp(36px, 6vw, 110px);
+  padding-top: clamp(26px, 3vw, 48px);
+}
+.ct .cp-top dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.ct .cp-top dd {
+  font-family: var(--show);
+  font-size: clamp(38px, 4.4vw, 72px);
+  font-weight: 300;
+  line-height: 1.08;
+}
+.ct .cp-top dt {
+  color: var(--soft);
+}
+
+/* ---------------- the three sectors ---------------- */
+.ct .cp-sectors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 44px);
+  margin-top: clamp(32px, 4vw, 64px);
+}
+.ct .cp-sectors a {
+  display: grid;
+  text-decoration: none;
+}
+.ct .cp-sector-p {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 4px clamp(40px, 6vw, 96px) 4px clamp(40px, 6vw, 96px);
+}
+.ct .cp-sector-p img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity 0.9s,
+    transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* evening comes when you point at it */
+.ct .cp-sector-p .eve {
+  opacity: 0;
+}
+.ct .cp-sectors a:is(:hover, :focus-visible) .eve {
+  opacity: 1;
+}
+.ct .cp-sectors a:is(:hover, :focus-visible) img {
+  transform: scale(1.05);
+}
+.ct .cp-sector-t {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+}
+.ct .cp-sector-t b {
+  font-family: var(--show);
+  font-size: clamp(30px, 2.8vw, 46px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.ct .cp-sector-t small {
+  color: var(--red);
+  font-size: 17px;
+  font-weight: 600;
+}
+.ct .cp-sector-x {
+  margin-top: 4px;
+  color: var(--soft);
+}
+.ct .cp-sector-c {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.ct .cp-sector-c b {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+/* ---------------- price table ---------------- */
+.ct .cp-prices {
+  margin-top: clamp(32px, 4vw, 60px);
+}
+.ct .cp-prices-s {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 26px;
+}
+.ct .cp-prices table {
+  width: 100%;
+  margin-bottom: 20px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.ct .cp-prices :is(th, td) {
+  padding: 18px 16px 17px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: baseline;
+}
+.ct .cp-prices thead :is(th, td) {
+  padding-top: 0;
+  border: 0;
+}
+.ct .cp-prices thead th {
+  font-family: var(--show);
+  font-size: clamp(26px, 2.6vw, 42px);
+  line-height: 1.15;
+}
+.ct .cp-prices thead a {
+  text-decoration: none;
+}
+.ct .cp-prices thead a:hover {
+  color: var(--red);
+}
+.ct .cp-prices thead small {
+  display: block;
+  color: var(--red);
+  font-family: var(--font-hind), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ct .cp-prices tbody td {
+  font-size: clamp(20px, 1.9vw, 29px);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+}
+.ct .cp-prices tbody td span {
+  display: inline-block;
+  animation: cp-turn 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes cp-turn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.ct .cp-prices tbody .quiet td {
+  font-size: 18px;
+}
+.ct .cp-prices tbody tr {
+  transition: background-color 0.2s;
+}
+.ct .cp-prices tbody tr:hover {
+  background: rgb(255 255 255 / 0.5);
+}
+
+/* ---------------- plot sizes to scale ---------------- */
+.ct .cp-sizes {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(230px, 1fr);
+  gap: clamp(28px, 4vw, 80px);
+  align-items: end;
+  margin-top: clamp(36px, 4vw, 70px);
+}
+.ct .cp-land {
+  /* one foot in the drawing */
+  --ft: calc((100vw - var(--pad) * 2) * 0.00158);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ct .cp-land button {
+  position: relative;
+  display: block;
+  width: calc(var(--f) * var(--ft));
+  height: calc(var(--d) * var(--ft));
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ct .cp-land i {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 14px 3px 0;
+  background: #c4cfb4;
+  transition:
+    background-color 0.3s,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ct .cp-land button:hover i {
+  background: #b0c09b;
+}
+.ct .cp-land button[aria-pressed='true'] i {
+  background: var(--red);
+  transform: translateY(-8px);
+}
+.ct .cp-land b {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  font-family: var(--show);
+  font-size: clamp(22px, 2.6vw, 44px);
+  font-weight: 400;
+  line-height: 1;
+  transition: color 0.3s;
+}
+.ct .cp-land button[aria-pressed='true'] b {
+  color: #fff;
+}
+.ct .cp-lane {
+  height: 44px;
+  margin-top: 5px;
+  border-top: 5px solid var(--stone);
+  background: #5d645c;
+}
+.ct .cp-lane i {
+  display: block;
+  height: 2px;
+  margin-top: 18px;
+  background: repeating-linear-gradient(90deg, #e9e6d0 0 26px, transparent 26px 52px);
+}
+.ct .cp-sizes dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.ct .cp-sizes dl > .big {
+  display: block;
+  border: 0;
+}
+.ct .cp-sizes dt {
+  color: var(--soft);
+}
+.ct .cp-sizes dd {
+  font-weight: 600;
+}
+.ct .cp-sizes .big dd {
+  font-family: var(--show);
+  font-size: clamp(44px, 4.6vw, 76px);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+/* ---------------- photo and text in turn ---------------- */
+.ct .cp-rowx {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 92px);
+  align-items: center;
+  margin-top: clamp(36px, 4.6vw, 80px);
+}
+.ct .cp-rowx:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+}
+.ct .cp-rowx:nth-of-type(even) .cp-rowx-p {
+  order: 1;
+  border-radius: var(--petal) 4px var(--petal) 4px;
+}
+.ct .cp-rowx-p {
+  position: relative;
+  aspect-ratio: 16 / 9.4;
+  overflow: hidden;
+  border-radius: 4px var(--petal) 4px var(--petal);
+}
+.ct .cp-rowx h3 {
+  font-size: clamp(32px, 3.3vw, 54px);
+}
+.ct .cp-rowx p {
+  max-width: 46ch;
+  margin-top: 14px;
+  color: var(--soft);
+}
+
+/* ---------------- lines: title and text ---------------- */
+.ct .cp-ledger dl {
+  margin-top: clamp(30px, 4vw, 60px);
+}
+.ct .cp-ledger dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 6px clamp(32px, 7vw, 120px);
+  align-items: baseline;
+  padding: 22px 0 23px;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.3s;
+}
+.ct .cp-ledger dl > div:hover {
+  border-color: var(--red);
+}
+.ct .cp-ledger dt {
+  font-family: var(--show);
+  font-size: clamp(26px, 2.5vw, 40px);
+  line-height: 1.2;
+}
+.ct .cp-ledger dd {
+  max-width: 62ch;
+  color: var(--soft);
+}
+
+/* ---------------- two statements ---------------- */
+.ct .cp-duo > div:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.ct .cp-duo > div:last-child > div {
+  padding: clamp(36px, 5vw, 92px) clamp(26px, 4.6vw, 86px) clamp(40px, 5.4vw, 100px);
+  background: #fbfbf8;
+}
+.ct .cp-duo > div:last-child > div:first-child {
+  border-radius: var(--petal) 0 0 4px;
+  background: var(--night);
+  color: #f3f4ee;
+}
+.ct .cp-duo > div:last-child > div:last-child {
+  border-radius: 0 4px var(--petal) 0;
+}
+.ct .cp-duo h3 {
+  font-size: 24px;
+}
+.ct .cp-duo > div:last-child > div:first-child h3 {
+  color: #ff9d86;
+}
+.ct .cp-duo > div:last-child > div:last-child h3 {
+  color: var(--red);
+}
+.ct .cp-duo p {
+  margin-top: 16px;
+  font-family: var(--show);
+  font-size: clamp(25px, 2.5vw, 40px);
+  line-height: 1.24;
+}
+html[lang='bn'] .cp-duo p {
+  font-size: clamp(22px, 2.1vw, 33px);
+  line-height: 1.42;
+}
+.ct .cp-duo .ct-head + div {
+  margin-top: clamp(30px, 4vw, 60px);
+}
+
+/* ---------------- large names ---------------- */
+.ct .cp-names ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 7vw, 120px);
+  margin-top: clamp(24px, 3vw, 48px);
+}
+.ct .cp-names li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+  padding: 18px 0 17px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--show);
+  font-size: clamp(27px, 2.9vw, 47px);
+  line-height: 1.15;
+}
+.ct .cp-names small {
+  color: var(--soft);
+  font-family: var(--font-hind), sans-serif;
+  font-size: 16px;
+}
+
+/* ---------------- roads, all to one scale ---------------- */
+.ct .cp-roads ul {
+  margin-top: clamp(30px, 4vw, 60px);
+}
+.ct .cp-roads li {
+  display: grid;
+  grid-template-columns: clamp(110px, 12vw, 190px) minmax(0, 1fr) clamp(190px, 22vw, 330px);
+  gap: clamp(16px, 3vw, 52px);
+  align-items: center;
+  padding: 9px 0;
+}
+.ct .cp-roads b {
+  font-family: var(--show);
+  font-size: clamp(38px, 4.2vw, 68px);
+  font-weight: 300;
+  line-height: 1;
+}
+.ct .cp-roads b small {
+  color: var(--soft);
+  font-size: 20px;
+}
+/* the road itself: footpath, lanes, footpath */
+.ct .cp-roads i {
+  position: relative;
+  display: block;
+  height: calc(var(--w) * clamp(84px, 9.6vw, 156px));
+  border: solid #c9cdbf;
+  border-width: calc(var(--w) * 12px) 0;
+  background: #5d645c;
+}
+.ct .cp-roads i::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(90deg, #ece8cf 0 30px, transparent 30px 60px);
+  content: '';
+}
+.ct .cp-roads li:nth-child(-n + 2) i::before {
+  height: calc(var(--w) * 13px);
+  margin-top: calc(var(--w) * -6.5px);
+  background: #8aa372;
+}
+.ct .cp-roads span {
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+/* ---------------- brochure and maps ---------------- */
+.ct .cp-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: clamp(28px, 3vw, 52px);
+  margin-top: clamp(32px, 4vw, 64px);
+}
+.ct .cp-files button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.ct .cp-file-p {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.7;
+  border-radius: 4px 54px 4px 54px;
+  background: #fff;
+}
+.ct .cp-files .cp-file-p img {
+  object-position: top;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ct .cp-files button:hover img {
+  transform: scale(1.04);
+}
+.ct .cp-files.one .cp-file-p {
+  aspect-ratio: 16 / 9.4;
+  border-radius: 4px var(--petal) 4px var(--petal);
+}
+.ct .cp-files h3 {
+  margin-top: 18px;
+}
+.ct .cp-files p {
+  color: var(--soft);
+}
+.ct .cp-files .ct-link {
+  display: inline-block;
+  margin-top: 8px;
+}
+.ct .cp-view {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgb(18 24 20 / 0.96);
+  color: #fff;
+}
+.ct .cp-view[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.ct .cp-view::backdrop {
+  background: none;
+}
+.ct .cp-view-p {
+  display: grid;
+  overflow: auto;
+  place-items: center;
+  padding: 20px;
+}
+.ct .cp-view-p img {
+  max-width: 100%;
+  max-height: calc(100dvh - 130px);
+  width: auto;
+  height: auto;
+  cursor: zoom-in;
+  user-select: none;
+}
+.ct .cp-view-p.near {
+  display: block;
+  padding: 0;
+}
+.ct .cp-view-p.near img {
+  width: max(100%, 1900px);
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+.ct .cp-view-b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px clamp(16px, 3vw, 48px) 16px;
+  background: #121814;
+}
+.ct .cp-view-b p {
+  margin-right: auto;
+  font-family: var(--show);
+  font-size: 24px;
+  line-height: 1.2;
+}
+.ct .cp-view-b button:not(.ct-x) {
+  min-height: 44px;
+  padding: 6px 18px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 14px 3px 14px 3px;
+  background: none;
+}
+.ct .cp-view-b button:not(.ct-x):hover {
+  background: #fff;
+  color: var(--ink);
+}
+.ct .cp-view-b .ct-x {
+  position: relative;
+  inset: auto;
+  flex: none;
+}
+
+/* ---------------- steps ---------------- */
+.ct .cp-steps ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-top: clamp(36px, 4.4vw, 72px);
+  counter-reset: step;
+}
+.ct .cp-steps li {
+  position: relative;
+  padding: 30px clamp(20px, 2.4vw, 44px) 0 0;
+  border-top: 1.5px solid var(--ink);
+  counter-increment: step;
+}
+.ct .cp-steps li::before {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 26px;
+  height: 14px;
+  border-radius: 14px 2px 14px 2px;
+  background: var(--red);
+  content: '';
+}
+.ct .cp-steps p {
+  margin-top: 8px;
+  color: var(--soft);
+}
+
+/* ---------------- people ---------------- */
+.ct .cp-people {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(30px, 3.4vw, 60px) clamp(16px, 2vw, 36px);
+}
+.ct .cp-people li {
+  grid-column: span 2;
+}
+.ct .cp-people li:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.ct .cp-people button {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.ct .cp-face {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.6;
+  margin-bottom: 18px;
+  border-radius: 4px clamp(40px, 5vw, 80px) 4px clamp(40px, 5vw, 80px);
+  background: linear-gradient(#dfe5d6, #c6d0b9);
+}
+.ct .cp-people li:nth-child(-n + 2) .cp-face {
+  aspect-ratio: 4 / 4;
+}
+.ct .cp-face img {
+  object-position: 50% 12%;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ct .cp-people button:hover img {
+  transform: scale(1.04);
+}
+.ct .cp-people b {
+  font-family: var(--show);
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.ct .cp-people li:nth-child(-n + 2) b {
+  font-size: clamp(27px, 3vw, 48px);
+}
+.ct .cp-people small {
+  color: var(--soft);
+  font-size: 17px;
+}
+.ct .cp-people button:hover b {
+  color: var(--red);
+}
+.ct .cp-person {
+  width: min(980px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: clamp(44px, 7vw, 100px) 4px clamp(44px, 7vw, 100px) 4px;
+  background: #fbfbf8;
+  color: var(--ink);
+}
+.ct .cp-person::backdrop {
+  background: rgb(28 36 32 / 0.7);
+}
+.ct .cp-person > div:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: stretch;
+}
+.ct .cp-person .cp-face {
+  margin: 0;
+  min-height: 460px;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.ct .cp-person > div > div {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  padding: clamp(28px, 4vw, 60px);
+}
+.ct .cp-person h2 {
+  padding-right: 30px;
+  font-size: clamp(32px, 3.4vw, 50px);
+}
+
+/* ---------------- band before the footer ---------------- */
+.ct .cp-band {
+  display: grid;
+  margin: clamp(72px, 10vw, 168px) var(--pad);
+  overflow: hidden;
+  border-radius: var(--petal) 4px var(--petal) 4px;
+  background: var(--red);
+  color: #fff;
+}
+.ct .cp-band.photo {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.ct .cp-band-p {
+  position: relative;
+  min-height: 320px;
+}
+.ct .cp-band-t {
+  display: grid;
+  gap: 24px;
+  align-content: center;
+  padding: clamp(44px, 6vw, 112px) clamp(26px, 5vw, 92px);
+}
+.ct .cp-band :is(.ct-hl, .ct-text) {
+  color: inherit;
+}
+.ct .cp-band .ct-btn {
+  background: #fff;
+  color: var(--ink) !important;
+}
+.ct .cp-band .ct-btn:hover {
+  background: var(--night);
+  color: #fff !important;
+}
+.ct .cp-band .ct-link {
+  text-decoration-color: #fff;
+}
+.ct .cp-band .ct-link:hover {
+  color: #fff;
+  text-decoration-thickness: 3px;
+}
+.ct :focus-visible:is(.cp-band *, .ct-visit-t *) {
+  outline-color: #fff;
+}
+
+/* ---------------- contact ---------------- */
+.ct .cp-offices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(28px, 4.6vw, 86px);
+}
+.ct .cp-offices li {
+  border-bottom: 1px solid var(--line);
+}
+.ct .cp-offices li:first-child {
+  border-top: 1px solid var(--line);
+}
+.ct .cp-offices button {
+  position: relative;
+  width: 100%;
+  padding: 18px 34px 17px 0;
+  border: 0;
+  background: none;
+  font-family: var(--show) !important;
+  font-size: clamp(25px, 2.3vw, 36px) !important;
+  line-height: 1.2 !important;
+  text-align: left;
+}
+.ct .cp-offices button::after {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 18px;
+  height: 9px;
+  border-radius: 9px 1px 9px 1px;
+  background: var(--line);
+  content: '';
+  transition: background-color 0.3s;
+}
+.ct .cp-offices li.on button::after {
+  background: var(--red);
+}
+.ct .cp-offices button:hover {
+  color: var(--red);
+}
+.ct .cp-offices address {
+  display: none;
+  gap: 5px;
+  justify-items: start;
+  padding-bottom: 22px;
+}
+.ct .cp-offices li.on address {
+  display: grid;
+}
+.ct .cp-offices address span {
+  color: var(--soft);
+  white-space: pre-line;
+}
+.ct .cp-offices address a:not(.ct-link) {
+  font-weight: 600;
+  text-decoration: none;
+}
+.ct .cp-offices address .ct-link {
+  margin-top: 6px;
+}
+.ct .cp-offices iframe {
+  width: 100%;
+  height: 100%;
+  min-height: clamp(360px, 42vw, 640px);
+  border: 0;
+  border-radius: 4px var(--petal) 4px var(--petal);
+  background: var(--stone);
+}
+.ct .cp-write {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(20px, 5vw, 92px);
+}
+.ct .cp-write .ct-form {
+  padding: 0;
+}
+.ct .cp-write h2 {
+  align-self: start;
+}
+
+/* ---------------- text pages and articles ---------------- */
+.ct .cp-text {
+  max-width: calc(780px + var(--pad) * 2);
+  margin-inline: auto;
+}
+.ct .cp-top + .cp-text {
+  max-width: none;
+  margin-inline: 0;
+  padding-top: clamp(40px, 5vw, 80px);
+}
+.ct .cp-top + .cp-text > * {
+  max-width: 740px;
+}
+.ct .cp-text .payload-richtext > * + * {
+  margin-top: 1em;
+}
+.ct .cp-text h2 {
+  margin-top: 1.4em !important;
+  font-size: clamp(29px, 2.7vw, 42px);
+  line-height: 1.14;
+}
+.ct .cp-text h3 {
+  margin-top: 1.5em !important;
+}
+.ct .cp-text .payload-richtext > :first-child {
+  margin-top: 0 !important;
+}
+.ct .cp-text :is(ul, ol) {
+  display: grid;
+  gap: 8px;
+}
+.ct .cp-text ul > li {
+  position: relative;
+  padding-left: 30px;
+}
+.ct .cp-text ul > li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 16px;
+  height: 7px;
+  border-radius: 7px 1px 7px 1px;
+  background: var(--red);
+  content: '';
+}
+.ct .cp-text ol {
+  padding-left: 1.3em;
+  list-style: decimal;
+}
+.ct .cp-text table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ct .cp-text :is(th, td) {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.ct .cp-text a {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 5px;
+}
+
+/* ---------------- blog ---------------- */
+.ct .cp-posts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 4.4vw, 76px) clamp(24px, 3vw, 52px);
+  padding: clamp(36px, 5vw, 84px) var(--pad) clamp(72px, 10vw, 168px) !important;
+}
+.ct .cp-posts > li:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+.ct .cp-posts a {
+  display: grid;
+  text-decoration: none;
+}
+.ct .cp-post-p {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9.6;
+  margin-bottom: 20px;
+  border-radius: 4px var(--petal) 4px var(--petal);
+  background: var(--stone);
+}
+.ct .cp-posts img {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ct .cp-posts a:hover img {
+  transform: scale(1.03);
+}
+.ct .cp-posts h2 {
+  font-size: clamp(29px, 3vw, 48px);
+}
+.ct .cp-posts a:hover h2 {
+  color: var(--red);
+}
+.ct .cp-posts p {
+  max-width: 62ch;
+  margin-top: 10px;
+  color: var(--soft);
+}
+.ct .cp-posts > li:first-child:nth-last-child(odd) a {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  column-gap: clamp(28px, 4.4vw, 76px);
+  align-items: center;
+}
+.ct .cp-posts > li:first-child:nth-last-child(odd) .cp-post-p {
+  margin: 0;
+}
+.ct .cp-posts time {
+  color: var(--soft);
+  font-size: 16px;
+}
+.ct .cp-article h1 {
+  max-width: 19ch;
+  font-size: clamp(42px, 5.6vw, 96px);
+}
+html[lang='bn'] .cp-article h1 {
+  font-size: clamp(36px, 4.6vw, 78px);
+}
+.ct .cp-article .cp-top {
+  padding-bottom: 0;
+}
+.ct .cp-article .cp-top-m {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin-top: 22px;
+  color: var(--soft);
+}
+.ct .cp-article .cp-top + .cp-text {
+  max-width: calc(780px + var(--pad) * 2);
+  margin-inline: auto;
+}
+.ct .cp-after {
+  padding: clamp(60px, 8vw, 130px) var(--pad) 0;
+}
+.ct .cp-after + .cp-posts {
+  padding-top: 32px !important;
+}
+
+/* ---------------- page not found ---------------- */
+.ct .cp-404 {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  justify-items: start;
+  min-height: min(100svh, 940px);
+  padding: 180px var(--pad) clamp(60px, 8vw, 120px);
+  background:
+    linear-gradient(rgb(238 240 234) 52%, rgb(238 240 234 / 0) 84%),
+    url('/city/place-lake2-day.webp') center / cover;
+}
+.ct .cp-404 h1 {
+  font-size: clamp(46px, 7vw, 124px);
+}
+
+/* ---------------- footer: offices and links ---------------- */
+.ct-ft .ct-ft-t {
+  grid-template-columns: minmax(0, 1.5fr) repeat(auto-fit, minmax(170px, 1fr));
+}
+.ct-ft address {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+.ct-ft address p {
+  margin-bottom: 12px;
+  color: #fff;
+  font-weight: 600;
+}
+.ct-ft address span {
+  white-space: pre-line;
+}
+.ct-social {
+  display: flex;
+  gap: 18px;
+}
+
+@media (max-width: 1080px) {
+  .ct .cp-people li,
+  .ct .cp-people li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 900px) {
+  .ct .cp-top-t,
+  .ct .cp-sectors,
+  .ct .cp-sizes,
+  .ct .cp-rowx,
+  .ct .cp-rowx:nth-of-type(even),
+  .ct .cp-band.photo,
+  .ct .cp-offices,
+  .ct .cp-write,
+  .ct .cp-posts,
+  .ct .cp-posts > li:first-child:nth-last-child(odd) a,
+  .ct .cp-duo > div:last-child,
+  .ct .cp-names ul,
+  .ct .cp-ledger dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct .cp-rowx:nth-of-type(even) .cp-rowx-p {
+    order: 0;
+  }
+  .ct .cp-top {
+    padding-top: 124px;
+  }
+  .ct .cp-sector-p {
+    aspect-ratio: 4 / 3;
+  }
+  .ct .cp-duo > div:last-child > div:first-child {
+    border-radius: var(--petal) 4px 0 0;
+  }
+  .ct .cp-duo > div:last-child > div:last-child {
+    border-radius: 0 0 var(--petal) 4px;
+  }
+  .ct .cp-posts > li:first-child:nth-last-child(odd) .cp-post-p {
+    margin-bottom: 20px;
+  }
+  /* the price table: one sector under the other would hide the comparison, so it stays a table */
+  .ct .cp-prices :is(th, td) {
+    padding: 13px 8px 12px 0;
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+  .ct .cp-prices table {
+    table-layout: auto;
+  }
+  .ct .cp-prices thead th {
+    font-size: 21px;
+  }
+  .ct .cp-prices thead small {
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .ct .cp-prices tbody td {
+    font-size: 16.5px;
+  }
+  .ct .cp-prices tbody .quiet td {
+    font-size: 15px;
+  }
+  .ct .cp-land {
+    --ft: calc((100vw - var(--pad) * 2) * 0.00212);
+    gap: 4px;
+  }
+  .ct .cp-land b {
+    bottom: 5px;
+  }
+  .ct .cp-roads li {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 4px 16px;
+  }
+  .ct .cp-roads span {
+    grid-column: 2;
+    font-size: 16.5px;
+  }
+  .ct .cp-roads b small {
+    font-size: 16px;
+  }
+  .ct .cp-band-p {
+    min-height: 260px;
+  }
+  .ct .cp-person > div:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct .cp-person .cp-face {
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+  .ct .cp-person .ct-x {
+    background: #fff;
+  }
+  .ct .cp-view-b {
+    flex-wrap: wrap;
+  }
+  .ct .cp-view-b p {
+    width: 100%;
+    font-size: 21px;
+  }
+  .ct .cp-view-p img {
+    max-height: calc(100dvh - 170px);
+  }
+  .ct .cp-view-p.near img {
+    width: 1300px;
+  }
+  .ct-ft .ct-ft-t {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ct-ft address {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .ct .cp-people {
+    gap: 26px 14px;
+  }
+  .ct .cp-people b,
+  .ct .cp-people li:nth-child(-n + 2) b {
+    font-size: 22px;
+  }
+  .ct .cp-people small {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .ct .cp-view-b button:not(.ct-x) {
+    padding: 6px 12px;
+    font-size: 15.5px;
+  }
+}
+
+/* ---------------- spacing between parts ---------------- */
+.ct .cp-files:has(> li:nth-child(4):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+.ct .cp-text .ct-small {
+  margin-bottom: 20px;
+}
+.ct .cp-text:last-child {
+  padding-bottom: clamp(72px, 9vw, 150px);
+}
+.ct .ct-hero + .ct-show {
+  margin-top: 0;
+}
+@media (max-width: 640px) {
+  .ct .cp-prices table {
+    table-layout: fixed;
+  }
+  .ct .cp-prices tr > :first-child {
+    width: 27%;
+  }
+  .ct .cp-prices :is(th, td) {
+    padding-right: 4px;
+  }
+  .ct .cp-prices thead th {
+    font-size: 19px;
+    white-space: nowrap;
+  }
+  .ct .cp-prices thead small {
+    font-size: 12.5px;
+  }
+  .ct .cp-prices tbody tr:not(.quiet) td {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .ct .cp-steps ol {
+    row-gap: 30px;
+  }
+  .ct .cp-steps li {
+    padding-top: 22px;
+  }
+}

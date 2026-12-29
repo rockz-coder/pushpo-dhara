@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { num } from '@/i18n'
 import { useLocale, useT } from '@/i18n/client'
@@ -64,8 +64,21 @@ const pinOf = (p: Place, view: View): Pin => ({
   bigha: p.bigha,
   place: p,
 })
-const PINS: Pin[] = [
-  ...['mosque', 'park', 'lake2'].map((id) => pinOf(find(id), 'all')),
+/** Names on the first picture: of the Home page (0) and of each sector page. */
+const FIRST: Record<number, string[]> = {
+  0: ['mosque', 'park', 'lake2'],
+  1: ['work', 'fun', 'health'],
+  2: ['mosque', 'park', 'fire'],
+  3: ['stadium', 'medical', 'study3'],
+}
+/** Where the camera starts on a sector page. */
+const START: Record<number, object> = {
+  1: { at: [141, 50], far: 21, turn: 0.95, up: 0.2 },
+  2: { at: [82, 46], far: 25, turn: 0.55, up: 0.24 },
+  3: { at: [31, 47], far: 23, turn: 0.7, up: 0.24 },
+}
+const pinsOf = (start = 0): Pin[] => [
+  ...FIRST[start].map((id) => pinOf(find(id), 'all')),
   { view: 'free', at: [109, 60, 1], name: ['Sector 1', 'সেক্টর ১'], to: 1 },
   { view: 'free', at: [79, 50, 1], name: ['Sector 2', 'সেক্টর ২'], to: 2 },
   { view: 'free', at: [42, 52, 1], name: ['Sector 3', 'সেক্টর ৩'], to: 3 },
@@ -98,9 +111,12 @@ export const CityStage: React.FC<{
   children: React.ReactNode
   sectors: Sector[]
   chooser: boolean
-}> = ({ children, sectors, chooser }) => {
+  /** page of one sector: the model starts there */
+  start?: 1 | 2 | 3
+}> = ({ children, sectors, chooser, start }) => {
   const t = useT()
   const locale = useLocale()
+  const PINS = useMemo(() => pinsOf(start), [start])
   const n = (v: string | number) => num(v, locale)
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -169,7 +185,7 @@ export const CityStage: React.FC<{
       queueMicrotask(() => setState('photo'))
       return
     }
-    const start = async () => {
+    const begin = async () => {
       const [THREE, { createCity }, plan] = await Promise.all([
         loadThree(),
         import('./model/scene.js'),
@@ -182,6 +198,7 @@ export const CityStage: React.FC<{
         plan: plan.default,
         small,
         still,
+        home: start ? START[start] : undefined,
         picture: (name: string) => `/city/ground-${name}.webp`,
         onReady: () => !gone && setState('live'),
         onFrame: (
@@ -236,7 +253,7 @@ export const CityStage: React.FC<{
       if (waiting.current) city.current.look(waiting.current)
       else if (shown.current !== 'all') city.current.go(shown.current)
     }
-    const idle = window.setTimeout(() => start().catch(() => !gone && setState('photo')), 60)
+    const idle = window.setTimeout(() => begin().catch(() => !gone && setState('photo')), 60)
     const size = new ResizeObserver(() => city.current?.resize())
     size.observe(box)
     const seen = new IntersectionObserver(([e]) => city.current?.awake(e.isIntersecting))
@@ -249,7 +266,7 @@ export const CityStage: React.FC<{
       city.current?.destroy()
       city.current = null
     }
-  }, [])
+  }, [PINS, start])
 
   const hold = useRef<{ x: number; y: number; moved: number } | null>(null)
   const under = (e: React.PointerEvent) => {
@@ -574,7 +591,11 @@ export const CityStage: React.FC<{
               <span>{x.state}</span>
             </button>
           ))}
-          <button className="tour" onClick={() => open(place || PLACES[0])} type="button">
+          <button
+            className="tour"
+            onClick={() => open(place || (start ? placesOf(start)[0] : PLACES[0]))}
+            type="button"
+          >
             <b>{t('Take the tour', 'ঘুরে দেখুন')}</b>
             <span>
               {n(PLACES.length)} {t('places', 'টি জায়গা')}

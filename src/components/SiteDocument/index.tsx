@@ -15,8 +15,9 @@ import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 
 import '@/app/(frontend)/globals.css'
-import '@/app/(frontend)/home-land.css' // Pushpodhara: home design "Survey map"
-import '@/app/(frontend)/home-city.css' // Pushpodhara: home design "City model"
+import '@/app/(frontend)/home-city.css' // Pushpodhara: the design of the website
+import '@/app/(frontend)/city-pages.css' // … its other pages
+import '@/app/(frontend)/site-header.css' // … its header
 
 // Pushpo fonts (Phase 2): Playfair Display headings, Manrope text — kept for Pushpodhara.
 const playfair = Playfair_Display({
@@ -32,7 +33,7 @@ const manrope = Manrope({
   variable: '--font-manrope',
   display: 'swap',
 })
-// The home design "Survey map": one letter family for Bangla and English
+// Bangla headings
 const anek = Anek_Bangla({
   subsets: ['bengali', 'latin'],
   weight: 'variable',
@@ -41,7 +42,7 @@ const anek = Anek_Bangla({
   display: 'swap',
   preload: false,
 })
-// The home design "City model": thin, classic headings
+// English headings: thin, classic
 const ysabeau = Ysabeau({
   subsets: ['latin'],
   weight: 'variable',
@@ -99,9 +100,12 @@ export async function SiteDocument({
               }}
             />
 
-            <Header locale={locale} />
-            {children}
-            <Footer locale={locale} />
+            {/* Pushpodhara: .ct = the look of the website */}
+            <div className="ct">
+              <Header locale={locale} />
+              {children}
+              <Footer locale={locale} />
+            </div>
           </Providers>
         </LocaleProvider>
       </body>
