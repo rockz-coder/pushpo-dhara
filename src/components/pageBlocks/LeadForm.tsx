@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { useT } from '@/i18n/client'
+import { useLocale, useT } from '@/i18n/client'
 
 import { isValidPhone } from '@/components/property/leads'
 import { cn } from '@/utilities/ui'
@@ -59,13 +59,13 @@ const initialValues = (fields: SimpleFormField[]) =>
 type Day = { value: string; dow: string; num: string }
 
 /** The next 7 days (made in the browser, so the visitor's own "today"). */
-const nextDays = (): Day[] =>
+const nextDays = (locale: string): Day[] =>
   Array.from({ length: 7 }, (_, i) => {
     const d = new Date()
     d.setDate(d.getDate() + i + 1)
     return {
       value: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }),
-      dow: d.toLocaleDateString('en-GB', { weekday: 'short' }),
+      dow: d.toLocaleDateString(locale === 'bn' ? 'bn-BD' : 'en-GB', { weekday: 'short' }),
       num: String(d.getDate()),
     }
   })
@@ -96,6 +96,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   successText,
 }) => {
   const tr = useT()
+  const locale = useLocale()
   const [values, setValues] = useState<Record<string, string>>(() => initialValues(fields))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -104,8 +105,20 @@ export const LeadForm: React.FC<LeadFormProps> = ({
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- dates depend on the visitor's clock
-    if (fields.some(isDateField)) setDays(nextDays())
-  }, [fields])
+    if (fields.some(isDateField)) setDays(nextDays(locale))
+  }, [fields, locale])
+
+  // Pushpodhara: the plot chooser of the home page "City model" writes the chosen plot here
+  const [asked, setAsked] = useState<string | null>(null)
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const { detail } = e as CustomEvent<string>
+      setAsked(detail)
+      setValues((v) => ({ ...v, property: detail }))
+    }
+    window.addEventListener('pd-plot', onAsk)
+    return () => window.removeEventListener('pd-plot', onAsk)
+  }, [])
 
   const set = (name: string, value: string) => {
     setValues((v) => ({ ...v, [name]: value }))
@@ -121,7 +134,10 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         errs[f.name] =
           f.blockType === 'checkbox'
             ? tr('Please tick this box.', 'অনুগ্রহ করে এই ঘরে টিক দিন।')
-            : tr(`Please fill in “${f.label || f.name}”.`, `অনুগ্রহ করে “${f.label || f.name}” পূরণ করুন।`)
+            : tr(
+                `Please fill in “${f.label || f.name}”.`,
+                `অনুগ্রহ করে “${f.label || f.name}” পূরণ করুন।`,
+              )
       else if (v && f.name === 'phone' && !isValidPhone(v))
         errs[f.name] = tr(
           'Enter a valid Bangladeshi mobile number.',
@@ -291,7 +307,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             value={value}
           >
             <option value="">{tr('Not sure yet', 'এখনো ঠিক করিনি')}</option>
-            {properties.map((p) => (
+            {(asked ? [asked, ...properties] : properties).map((p) => (
               <option key={p} value={p}>
                 {p}
               </option>

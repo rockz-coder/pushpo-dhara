@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><canvas id="c" style="width:100vw;height:100vh;display:block"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module">
+import { createCity } from '/src/components/homeCity/model/scene.js'
+const plan = await (await fetch('/src/components/homeCity/model/plan.json')).json()
+window.city = createCity({ THREE, canvas: c, plan, small: innerWidth < 700, still: true, picture: (n) => `/public/city/ground-${n}.webp` })
+</script>

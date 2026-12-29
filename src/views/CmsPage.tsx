@@ -9,6 +9,7 @@ import { homeStatic } from '@/endpoints/seed/home-static'
 
 import PageClient from '@/app/(frontend)/[slug]/page.client'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
+import { HomeCity } from '@/components/homeCity' // Pushpodhara: home design
 import { HomeLand } from '@/components/homeLand' // Pushpodhara: home design
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RenderHero } from '@/heros/RenderHero'
@@ -73,8 +74,10 @@ export async function CmsPage({ slug = 'home', locale }: { slug?: string; locale
       {draft && <LivePreviewListener />}
 
       <RenderHero {...hero} />
-      {/* Pushpodhara: a home page can use the complete design "Survey map" */}
-      {page.homeDesign === 'land' ? (
+      {/* Pushpodhara: a home page can use the complete design: "City model" or "Survey map" */}
+      {page.homeDesign === 'city' ? (
+        <HomeCity blocks={layout} locale={locale} />
+      ) : page.homeDesign === 'land' ? (
         <HomeLand blocks={layout} locale={locale} />
       ) : (
         <RenderBlocks blocks={layout} />

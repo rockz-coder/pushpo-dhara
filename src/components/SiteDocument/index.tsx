@@ -1,7 +1,7 @@
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import { Anek_Bangla, Hind_Siliguri, Manrope, Playfair_Display } from 'next/font/google'
+import { Anek_Bangla, Hind_Siliguri, Manrope, Playfair_Display, Ysabeau } from 'next/font/google'
 import { draftMode } from 'next/headers'
 import React from 'react'
 
@@ -16,6 +16,7 @@ import { InitTheme } from '@/providers/Theme/InitTheme'
 
 import '@/app/(frontend)/globals.css'
 import '@/app/(frontend)/home-land.css' // Pushpodhara: home design "Survey map"
+import '@/app/(frontend)/home-city.css' // Pushpodhara: home design "City model"
 
 // Pushpo fonts (Phase 2): Playfair Display headings, Manrope text — kept for Pushpodhara.
 const playfair = Playfair_Display({
@@ -37,6 +38,14 @@ const anek = Anek_Bangla({
   weight: 'variable',
   axes: ['wdth'],
   variable: '--font-anek',
+  display: 'swap',
+  preload: false,
+})
+// The home design "City model": thin, classic headings
+const ysabeau = Ysabeau({
+  subsets: ['latin'],
+  weight: 'variable',
+  variable: '--font-ysabeau',
   display: 'swap',
   preload: false,
 })
@@ -70,6 +79,7 @@ export async function SiteDocument({
         manrope.variable,
         hind.variable,
         anek.variable,
+        ysabeau.variable,
       )}
       data-locale={locale}
       lang={htmlLang(locale)}

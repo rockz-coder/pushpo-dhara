@@ -1,5 +1,6 @@
 import type { Block } from 'payload'
 
+import { cityBlocks } from './city'
 import { FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 
 import {
@@ -989,4 +990,5 @@ export const goldeneyePageBlocks: Block[] = [
   GeCtaBandBlock,
   GeTextBlock,
   ...goldeneyeHomeBlocks,
+  ...cityBlocks, // Pushpodhara: home design "City model"
 ]

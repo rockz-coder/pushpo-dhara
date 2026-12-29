@@ -246,6 +246,9 @@ export interface Page {
     | GeMarqueeBlock
     | GeVisitFormBlock
     | GeNewsBlock
+    | GeSectorsBlock
+    | GeRoadBlock
+    | GeScenesBlock
   )[];
   meta?: {
     title?: string | null;
@@ -259,7 +262,7 @@ export interface Page {
   /**
    * Only for home pages. The sections, texts, photos and prices stay the same; this changes how they look.
    */
-  homeDesign?: ('standard' | 'land') | null;
+  homeDesign?: ('standard' | 'land' | 'city') | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -2225,6 +2228,113 @@ export interface GeNewsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeSectorsBlock".
+ */
+export interface GeSectorsBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  /**
+   * Row 1 = Sector 1 on the city model, row 2 = Sector 2, row 3 = Sector 3. The prices are also used by the plot chooser.
+   */
+  sectors?:
+    | {
+        name: string;
+        state?: string | null;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        corner?: number | null;
+        south?: number | null;
+        other?: number | null;
+        commercial?: number | null;
+        years?: string | null;
+        priceNote?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  downPercent?: number | null;
+  buttonLabel?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geSectors';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeRoadBlock".
+ */
+export interface GeRoadBlock {
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  image?: (number | null) | Media;
+  from?: string | null;
+  fromKm?: number | null;
+  to?: string | null;
+  toKm?: number | null;
+  project?: string | null;
+  question?: string | null;
+  stops?:
+    | {
+        place: string;
+        minutes: number;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geRoad';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeScenesBlock".
+ */
+export interface GeScenesBlock {
+  look: 'panels' | 'nature' | 'lists' | 'wall' | 'papers';
+  /**
+   * New line = new line on the website. Put a word between *stars* to colour it (red, in italics), e.g. "earning one word: *trust.*"
+   */
+  heading?: string | null;
+  /**
+   * Put words between **two stars** to make them bold.
+   */
+  text?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * For "Lists": write every point of the text on its own line.
+   */
+  items?:
+    | {
+        title: string;
+        /**
+         * Put words between **two stars** to make them bold.
+         */
+        text?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'geScenes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -2576,6 +2686,9 @@ export interface PagesSelect<T extends boolean = true> {
         geMarquee?: T | GeMarqueeBlockSelect<T>;
         geVisitForm?: T | GeVisitFormBlockSelect<T>;
         geNews?: T | GeNewsBlockSelect<T>;
+        geSectors?: T | GeSectorsBlockSelect<T>;
+        geRoad?: T | GeRoadBlockSelect<T>;
+        geScenes?: T | GeScenesBlockSelect<T>;
       };
   meta?:
     | T
@@ -3360,6 +3473,77 @@ export interface GeNewsBlockSelect<T extends boolean = true> {
         url?: T;
       };
   count?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeSectorsBlock_select".
+ */
+export interface GeSectorsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  sectors?:
+    | T
+    | {
+        name?: T;
+        state?: T;
+        text?: T;
+        corner?: T;
+        south?: T;
+        other?: T;
+        commercial?: T;
+        years?: T;
+        priceNote?: T;
+        id?: T;
+      };
+  downPercent?: T;
+  buttonLabel?: T;
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeRoadBlock_select".
+ */
+export interface GeRoadBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  image?: T;
+  from?: T;
+  fromKm?: T;
+  to?: T;
+  toKm?: T;
+  project?: T;
+  question?: T;
+  stops?:
+    | T
+    | {
+        place?: T;
+        minutes?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GeScenesBlock_select".
+ */
+export interface GeScenesBlockSelect<T extends boolean = true> {
+  look?: T;
+  heading?: T;
+  text?: T;
+  image?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

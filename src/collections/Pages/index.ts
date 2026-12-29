@@ -131,6 +131,7 @@ export const Pages: CollectionConfig<'pages'> = {
       options: [
         { label: 'Standard page', value: 'standard' },
         { label: 'Survey map (one plot, from field to house)', value: 'land' },
+        { label: 'City model (the master plan in 3D)', value: 'city' },
       ],
       admin: {
         position: 'sidebar',

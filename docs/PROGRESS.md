@@ -319,3 +319,11 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 ## New home page live (27 Dec 2026)
 - The new design is now the Home page `/`. The old home page is kept in Pages as **Home (old design)** (`/home-old`, not published).
 - `npm run home:switch -- --back` puts the old one back; the website shows it after the next deploy.
+
+## New home page "City model" (30 Dec 2026, waits for the owner's review)
+- New page **Home 3** (`/home-3`, `/bn/home-3`), home page design **City model**. The company's real master plan of Pushpo Eco City as a 3D architect's model, then: company, plot chooser (size, sector, kind, years → price, 20% first payment, monthly installment), the way there, four home zones, lake and forest, daily life, real site photos, papers, client words, questions, visit form.
+- Facts, prices and photos: pushpodhara.com, price list of July 2026, Sector maps. Photos in `scripts/home-city-pictures`.
+- Admin: **Pages → Home 3 → Content**. Prices and sectors: block **Sectors and plot prices** (also used by the cards on the model). New blocks: *Sectors and plot prices*, *Location: the way there*, *Photos and facts*.
+- The model: `src/components/homeCity/model` (`plan.json` was corrected by hand, do not make it again), ground pictures in `public/city` made with `node scripts/city-model/bake.cjs`, plot pictures with `node scripts/city-model/plots.cjs`. three.js r128 from cdnjs with checksum.
+- Put it in a database: `npm run dev` once (new tables), then `npm run home:city` (draft) or `-- --publish`.
+- The page `/` and all other pages are unchanged. They still show the demo projects (Green Valley, Lake View, Riverside).

@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
+<script type="module">
+import { things, meshes, paint, band, random } from '/src/components/homeCity/model/world.js'
+const plan = await (await fetch('/src/components/homeCity/model/plan.json')).json()
+/** One ground picture: plan colours x real light (sun with soft edge + sky from all sides) */
+window.bake = async ({ x0, y0, w, h, px, sun, suns = 36, skies = 110 }) => {
+  const W = px, H = Math.round((px * h) / w)
+  const c = Object.assign(document.createElement('canvas'), { width: W, height: H })
+  const re = new THREE.WebGLRenderer({ canvas: c, preserveDrawingBuffer: true, antialias: false })
+  re.setPixelRatio(1); re.setSize(W, H, false)
+  re.shadowMap.enabled = true; re.shadowMap.type = THREE.PCFShadowMap; re.autoClear = false
+  const scene = new THREE.Scene()
+  const cam = new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, 1, 100)
+  cam.position.set(x0 + w / 2, 50, y0 + h / 2); cam.up.set(0, 0, -1); cam.lookAt(x0 + w / 2, 0, y0 + h / 2)
+  const all = things(plan), near = (x, y) => x > x0 - 4 && x < x0 + w + 4 && y > y0 - 4 && y < y0 + h + 4
+  const hide = new THREE.MeshLambertMaterial({ colorWrite: false, depthWrite: false })
+  const { boxes, trees } = meshes(THREE, { boxes: all.boxes.filter((b) => near(b[0], b[1])), trees: all.trees.filter((b) => near(b[0], b[1])) }, hide, hide)
+  boxes.castShadow = trees.castShadow = true
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial())
+  ground.receiveShadow = true
+  const light = new THREE.DirectionalLight(0xffffff, 1)
+  const R = Math.hypot(w, h) / 2 + 2
+  Object.assign(light.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 260 })
+  light.castShadow = true; light.shadow.mapSize.set(4096, 4096); light.shadow.bias = -0.0004; light.shadow.radius = 1.5
+  light.target.position.set(x0 + w / 2, 0, y0 + h / 2)
+  scene.add(boxes, trees, ground, light, light.target)
+  const T = (o) => new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, ...o })
+  const one = T({ type: THREE.UnsignedByteType }), sum = { sun: T(), sky: T() }
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2))
+  const flat = new THREE.Scene(); flat.add(quad); const fc = new THREE.Camera()
+  const add = new THREE.ShaderMaterial({ depthTest: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+    uniforms: { t: { value: one.texture }, k: { value: 1 } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'uniform sampler2D t;uniform float k;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(t,v).rgb*k,1.);}' })
+  const rnd = random(11)
+  const shoot = async (dirs, to) => {
+    re.setRenderTarget(to); re.setClearColor(0, 1); re.clear()
+    const total = dirs.reduce((s, d) => s + d.y, 0)
+    for (const [i, d] of dirs.entries()) {
+      light.position.copy(light.target.position).addScaledVector(d, 120)
+      re.setRenderTarget(one); re.clear(); re.render(scene, cam)
+      quad.material = add; add.uniforms.k.value = 1 / total
+      re.setRenderTarget(to); re.render(flat, fc)
+      if (i % 12 === 0) await new Promise((r) => setTimeout(r))
+    }
+  }
+  const s0 = new THREE.Vector3(...sun).normalize()
+  await shoot(Array.from({ length: suns }, () => s0.clone().add(new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).multiplyScalar(.075)).normalize()), sum.sun)
+  await shoot(Array.from({ length: skies }, (_, i) => { const y = Math.sqrt((i + .5) / skies) * .97 + .03, a = i * 2.39996, r = Math.sqrt(Math.max(0, 1 - y * y)); return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r) }), sum.sky)
+  const p = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = p.getContext('2d')
+  paint(g, plan, x0, y0, W / w)
+  const tex = new THREE.CanvasTexture(p); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false
+  quad.material = new THREE.ShaderMaterial({ depthTest: false, uniforms: { a: { value: tex }, s: { value: sum.sun.texture }, k: { value: sum.sky.texture } },
+    vertexShader: add.vertexShader, fragmentShader: `uniform sampler2D a,s,k;varying vec2 v;void main(){vec3 c=pow(texture2D(a,v).rgb,vec3(2.2));float S=texture2D(s,v).r,K=texture2D(k,v).r;
+    vec3 l=S*vec3(1.0,.9,.74)*.86+pow(K,1.35)*vec3(.62,.72,.86)*.5; gl_FragColor=vec4(pow(c*l*1.02,vec3(1./2.2)),1.);}` })
+  re.setRenderTarget(null); re.clear(); re.render(flat, fc)
+  const blob = await new Promise((r) => c.toBlob(r, 'image/png'))
+  re.dispose(); re.forceContextLoss()
+  const b = new Uint8Array(await blob.arrayBuffer()); let o = ''
+  for (let i = 0; i < b.length; i += 32768) o += String.fromCharCode(...b.subarray(i, i + 32768))
+  return btoa(o)
+}
+window.count = (({ boxes, trees }) => [boxes.length, trees.length])(things(plan))
+window.ready = true
+</script>
