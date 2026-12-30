@@ -351,4 +351,4 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 ## Blossom colours for the city model (30 Dec 2026)
 - The first screen looked too much like Dhaka Western Valley (green land, blue water). Same layout and texts, new daylight: pale land, rose flowering trees (pushpo = flower), warm houses, rose sky. Colours are in `season()`, `HAZE_DAY`, `walls` and `leaves` in `src/components/homeCity/model/scene.js`.
 - New pictures: `public/city/city.webp`, `place-*`, `thumb-*` (`node scripts/city-model/pictures.cjs`). A soft light behind the heading keeps it readable when the city is turned.
-- Still in the old colours: the `model-*.webp` pictures in Media (menu, a few pages).
+- The `model-*.webp` pictures in Media (menu, a few pages) were replaced too: `scripts/website/new-files.ts <name>` puts a new version of a picture into the same Media entry; then deploy again.
