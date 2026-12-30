@@ -352,3 +352,10 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - The first screen looked too much like Dhaka Western Valley (green land, blue water). Same layout and texts, new daylight: pale land, rose flowering trees (pushpo = flower), warm houses, rose sky. Colours are in `season()`, `HAZE_DAY`, `walls` and `leaves` in `src/components/homeCity/model/scene.js`.
 - New pictures: `public/city/city.webp`, `place-*`, `thumb-*` (`node scripts/city-model/pictures.cjs`). A soft light behind the heading keeps it readable when the city is turned.
 - The `model-*.webp` pictures in Media (menu, a few pages) were replaced too: `scripts/website/new-files.ts <name>` puts a new version of a picture into the same Media entry; then deploy again.
+
+## Pictures served from the site (30 Dec 2026)
+
+Vercel Blob is blocked on the free (Hobby) plan until 29 Jan 2027: the account used more than 2,000 Blob "advanced operations" (uploads, lists) in 30 days. So every Media file the live site uses is also kept in `public/pictures` (same file names, committed). `next.config.ts` answers `/api/media/file/<name>` from that folder when the file is there (`SITE_PICTURES`); other files still go to Blob.
+- A picture uploaded in the admin now will not work until Blob opens again (or the plan is upgraded). After a new upload, copy its files (all sizes) into `public/pictures` and redeploy.
+- Brochure PDFs are not in git, so their downloads come back only with Blob.
+- Avoid scripts that upload media again: each upload counts.
