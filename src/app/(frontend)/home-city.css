@@ -232,12 +232,25 @@ html[lang='bn'] .ct-words h1 {
 .ct-hero.eve .ct-words .ct-link {
   color: #fff;
 }
+/* soft light behind the heading, also when the city is turned */
+.ct-hero:not(.near)::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 46%;
+  background: linear-gradient(rgb(248 236 231 / 0.66) 55%, transparent);
+  content: '';
+  pointer-events: none;
+}
+.ct-hero.eve:not(.near)::before {
+  background: linear-gradient(rgb(28 26 44 / 0.45) 50%, transparent);
+}
 .ct-hero.near::before {
   position: absolute;
   z-index: 1;
   inset: 0 0 auto;
   height: 150px;
-  background: linear-gradient(rgb(238 240 234 / 0.9), transparent);
+  background: linear-gradient(rgb(248 236 231 / 0.9), transparent);
   content: '';
   pointer-events: none;
 }
@@ -1873,7 +1886,8 @@ button.ct-pin span:hover {
   .ct-hero.eve {
     background: #1d1b2c;
   }
-  .ct-hero.near::before {
+  .ct-hero.near::before,
+  .ct-hero:not(.near)::before {
     display: none;
   }
   .ct-stage {

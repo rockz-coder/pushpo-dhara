@@ -2,6 +2,8 @@
  * Pushpodhara: the live model of Pushpo Eco City on the first screen (three.js r128).
  * The ground pictures (public/city) already hold the daylight and the shadows. Houses, trees, water,
  * sky, cars, boats and the evening are drawn live. Colours and sun here follow those pictures.
+ * The day is blossom time (pushpo = flower): season() turns the green ground of the pictures into pale
+ * land, and groups of trees are in rose bloom. So the city does not look like Dhaka Western Valley.
  */
 import { band, lamps, meshes, plotAt, random, smooth, specials, things, WHEEL, wheel } from './world.js'
 
@@ -27,7 +29,7 @@ export const VIEWS = {
 /** Colours of the filter buttons on the model */
 export const LAYERS = { 1: 0x2fae4a, 2: 0xe0303b, 3: 0xf0a21c, 4: 0x3a7be0, 5: 0x8a57d6, 6: 0xe56a2e, water: 0x18a5c9 }
 
-const HAZE_DAY = [0.87, 0.87, 0.82]
+const HAZE_DAY = [0.97, 0.91, 0.89]
 const HAZE_EVE = [0.63, 0.4, 0.33]
 
 const COMMON = `
@@ -36,6 +38,8 @@ float hh(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return
 float nn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y); }
 /* shadows of clouds that move over the city */
 float cloud(vec2 p){ float c=nn(p*.05+vec2(time*.012,time*.005))*.65+nn(p*.13+vec2(time*.02,0.))*.35; return mix(1.-.34*smoothstep(.52,.78,c),1.,night); }
+vec3 season(vec3 c){ float l=dot(c,vec3(.3,.6,.1)), g=smoothstep(0.,.12,(c.g-max(c.b*1.05,c.r*.97))/max(l,.12)*.35);
+  float k=smoothstep(.27,.48,l); vec3 s=mix(vec3(.36,.64,.22)*mix(.55,1.10,smoothstep(.05,.26,l)),vec3(.89,.88,.69)*mix(.80,1.04,smoothstep(.34,.62,l)),k); return mix(c,s,g*.94); }
 vec3 air(vec3 c, float sector){
   float w = sector < 1.5 ? focus.x : sector < 2.5 ? focus.y : focus.z;
   c = mix(mix(vec3(dot(c,vec3(.3,.6,.1))), mist, .35), c, w);
@@ -51,7 +55,7 @@ export const createCity = ({ THREE, canvas, plan, small, picture, still, home, o
   const U = {
     mist: { value: new THREE.Vector3(...HAZE_DAY) },
     focus: { value: new THREE.Vector4(1, 1, 1, 0) },
-    haze: { value: new THREE.Vector2(70, 150) },
+    haze: { value: new THREE.Vector2(42, 98) },
     grow: { value: still ? 1 : 0 },
     time: { value: 0 },
     night: { value: 0 },
@@ -77,7 +81,7 @@ export const createCity = ({ THREE, canvas, plan, small, picture, still, home, o
       vertexShader: 'varying vec3 vW;varying vec3 d;void main(){d=position;vW=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}',
       fragmentShader: `varying vec3 d;${COMMON}
         void main(){ vec3 v=normalize(d); float y=max(0.,v.y);
-          vec3 day=mix(mist,vec3(.40,.60,.76),smoothstep(0.,.34,y));
+          vec3 day=mix(mist,vec3(.58,.67,.80),smoothstep(0.,.34,y));
           vec3 eve=mix(mix(mist,vec3(.36,.25,.36),smoothstep(0.,.11,y)),vec3(.05,.08,.18),smoothstep(.06,.27,y));
           vec2 p=v.xz/(y+.11); float c=nn(p*vec2(.5,.9)+time*.006)*.42+nn(p*vec2(1.3,2.1)+time*.01)*.28+nn(p*vec2(3.1,4.7))*.17+nn(p*vec2(7.,10.))*.13;
           float cl=smoothstep(.44,.80,c)*smoothstep(.01,.10,y);
@@ -117,7 +121,7 @@ export const createCity = ({ THREE, canvas, plan, small, picture, still, home, o
           a*=.93+.14*nn(vW.xz*1.7); a=mix(vec3(.30,.42,.22),a,smoothstep(.498,.47,max(f.x,f.y)+nn(vW.xz*.8)*.012));
           a=mix(a,vec3(.27,.40,.20),smoothstep(.66,.74,nn(vW.xz*.045+9.)));
           c=mix(a,c,inside);
-          c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,.66); c=pow(c,vec3(1.42,1.38,1.36))*vec3(1.02,1.,.92); c*=cloud(vW.xz);
+          c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,.66); c=pow(c,vec3(1.42,1.38,1.36))*vec3(1.02,1.,.92); c=mix(season(c),c,night*.5); c=mix(c,vec3(.80,.78,.64)*(.78+.5*dot(c,vec3(.33))),(1.-inside)*.55*(1.-night)); c*=mix(1.,cloud(vW.xz),.8);
           float l=texture2D(lamp,clamp(u,0.,1.)).r*inside;
           vec3 k=pow(c,vec3(2.2))*vec3(.13,.15,.25)+l*l*vec3(1.,.55,.20)*.5+l*vec3(.10,.05,.02);
           c=mix(c,pow(k,vec3(1./2.2)),night);
@@ -177,9 +181,9 @@ export const createCity = ({ THREE, canvas, plan, small, picture, still, home, o
     extensions: { derivatives: true },
     fragmentShader: `uniform float dim;varying vec3 vN,vL,vR;varying vec4 vI;${COMMON}${LIGHT}
       void main(){ vec3 n=normalize(vN); float t=fract(vI.x*7.31), h=vR.y, tower=smoothstep(.55,.7,h);
-        vec3 a=t<.44?vec3(.84,.81,.75):t<.62?vec3(.74,.60,.42):t<.74?vec3(.52,.21,.13):t<.86?vec3(.50,.52,.52):t<.94?vec3(.42,.55,.62):vec3(.76,.50,.20);
+        vec3 a=t<.44?vec3(.84,.81,.75):t<.64?vec3(.80,.66,.54):t<.74?vec3(.60,.27,.20):t<.88?vec3(.74,.69,.65):t<.95?vec3(.86,.74,.68):vec3(.78,.55,.28);
         a=mix(a,mix(vec3(.62,.60,.56),vec3(.22,.33,.38),step(.45,t)),tower);
-        if(vI.z>.5) a=mix(a,vec3(.78),.45);
+        if(vI.z>.5) a=mix(a,vec3(.78),.45); a*=mix(1.17,1.,night);
         float side=1.-step(.5,n.y);
         float across=(abs(vL.x)>.499?vL.z*vR.z:vL.x*vR.x);
         float y=vW.y/.062, fy=fwidth(y); float fl=smoothstep(.16,.3,fract(y))*(1.-smoothstep(.78,.9,fract(y)));
@@ -213,7 +217,7 @@ export const createCity = ({ THREE, canvas, plan, small, picture, still, home, o
       float n3(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); vec2 e=vec2(0,1);
         return mix(mix(mix(h3(i),h3(i+e.yxx),f.x),mix(h3(i+e.xyx),h3(i+e.yyx),f.x),f.y),mix(mix(h3(i+e.xxy),h3(i+e.yxy),f.x),mix(h3(i+e.xyy),h3(i+e.yyy),f.x),f.y),f.z); }
       void main(){ float k=n3(vL*4.+vI.x*30.)*.6+n3(vL*10.+vI.x*70.)*.4; vec3 n=normalize(vN+(k-.5)*1.1);
-        vec3 a=mix(vec3(.06,.13,.04),vec3(.19,.27,.07),vI.x);
+        vec3 a=mix(vec3(.07,.13,.07),vec3(.20,.27,.12),vI.x); float t=fract(vI.x*17.3+.21), f=.34+.62*smoothstep(.36,.62,nn(vW.xz*.16+3.)); vec3 b=t<.55?vec3(.80,.38,.42):t<.90?vec3(.87,.60,.57):vec3(.70,.17,.20); a=mix(a,b,step(fract(vI.x*41.7),f*1.0)*(1.-night*.6));
         vec3 c=lit(a,n,1.)*(.62+.85*k); gl_FragColor=vec4(air(show(pick(c,vI.w)),vI.y),1.); }`,
   })
   const plain = shader({
@@ -250,7 +254,7 @@ export const createCity = ({ THREE, canvas, plan, small, picture, still, home, o
         void main(){ vec2 p=vW.xz*2.2; float far=1.-smoothstep(10.,55.,distance(vW,cameraPosition)); vec3 n=normalize(vec3((w(p+vec2(.06,0.))-w(p))*far*.8,1.,(w(p+vec2(0.,.06))-w(p))*far*.8));
           vec3 v=normalize(cameraPosition-vW); float f=pow(1.-max(0.,dot(n,v)),2.4);
           vec3 r=reflect(-v,n); float g=pow(max(0.,dot(r,${SUN})),90.);
-          vec3 day=mix(vec3(.05,.21,.23),vec3(.56,.70,.76),clamp(f*1.05,0.,.85))*cloud(vW.xz)+g*vec3(.9,.8,.6);
+          vec3 day=mix(vec3(.06,.20,.29),vec3(.72,.77,.81),clamp(f*1.05,0.,.85))*cloud(vW.xz)+g*vec3(.9,.8,.6);
           float gl=texture2D(lamp,vec2((vW.x+6.)/172.,1.-(vW.z+2.)/108.)).r; vec3 eve=mix(vec3(.07,.12,.21),vec3(.80,.50,.42),clamp(.10+f*1.1,0.,.8))+vec3(1.,.6,.25)*(gl*.5+.10*smoothstep(.62,.95,nn(p*3.+time*.5)));
           vec3 c=mix(day,eve,night); c=mix(c,mix(vec3(dot(c,vec3(.3,.6,.1))),mist,.25),dim*(layer>6.5?0.:.8));
           float s=vW.x<59.8?3.:vW.x<97.9?2.:1.;

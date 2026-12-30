@@ -347,3 +347,8 @@ Not checked by Claude in the browser: the admin Properties list (no admin login)
 - Places: `src/components/homeCity/model/places.json`. After a change: `node scripts/city-model/pictures.cjs <id>`. Blocks B, E and I of Sector 3 never show a plot size (map and table differ).
 - New fields in **Sectors and plot prices**: heading and text of the section before it.
 - The page `/` and all other pages are unchanged. They still show the demo projects (Green Valley, Lake View, Riverside).
+
+## Blossom colours for the city model (30 Dec 2026)
+- The first screen looked too much like Dhaka Western Valley (green land, blue water). Same layout and texts, new daylight: pale land, rose flowering trees (pushpo = flower), warm houses, rose sky. Colours are in `season()`, `HAZE_DAY`, `walls` and `leaves` in `src/components/homeCity/model/scene.js`.
+- New pictures: `public/city/city.webp`, `place-*`, `thumb-*` (`node scripts/city-model/pictures.cjs`). A soft light behind the heading keeps it readable when the city is turned.
+- Still in the old colours: the `model-*.webp` pictures in Media (menu, a few pages).
